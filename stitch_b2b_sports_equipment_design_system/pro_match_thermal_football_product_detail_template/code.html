@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"surface-variant":"#d3e4fe","error-container":"#ffdad6","on-background":"#0b1c30","outline":"#76777d","surface-tint":"#575e70","inverse-surface":"#213145","tertiary":"#000000","secondary":"#006c53","on-secondary":"#ffffff","surface-container-high":"#dce9ff","on-error-container":"#93000a","on-secondary-fixed-variant":"#00513e","inverse-primary":"#c0c6db","secondary-fixed":"#98f4d3","error":"#ba1a1a","on-primary-fixed":"#141b2b","inverse-on-surface":"#eaf1ff","surface-dim":"#cbdbf5","primary-container":"#141b2b","on-error":"#ffffff","surface-container":"#e5eeff","on-tertiary-container":"#e15721","on-primary":"#ffffff","surface-container-low":"#eff4ff","on-surface":"#0b1c30","on-primary-fixed-variant":"#404758","surface":"#f8f9ff","primary":"#000000","secondary-container":"#95f1d0","on-surface-variant":"#45464c","tertiary-fixed-dim":"#ffb59c","surface-container-lowest":"#ffffff","secondary-fixed-dim":"#7cd8b8","tertiary-container":"#390c00","tertiary-fixed":"#ffdbcf","primary-fixed-dim":"#c0c6db","surface-bright":"#f8f9ff","on-primary-container":"#7d8497","surface-container-highest":"#d3e4fe","on-secondary-fixed":"#002117","outline-variant":"#c6c6cd","on-tertiary-fixed-variant":"#822700","on-secondary-container":"#007057","primary-fixed":"#dce2f7","on-tertiary":"#ffffff","on-tertiary-fixed":"#390c00","background":"#f8f9ff"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"gutter":"1rem","margin":"1.5rem","space-lg":"1.25rem","space-xs":"0.25rem","space-sm":"0.5rem","gutter-mobile":"0.75rem","gutter-desktop":"1.5rem","space-md":"0.75rem","space-xl":"2rem","margin-mobile":"1rem","margin-desktop":"3rem"},"fontFamily":{"display-hero-mobile":["Space Grotesk"],"data-mono-sm":["JetBrains Mono"],"data-mono":["JetBrains Mono"],"label-caps":["Space Grotesk"],"headline-md":["Space Grotesk"],"headline-sm":["Space Grotesk"],"body-sm":["Inter"],"headline-lg":["Space Grotesk"],"body-lg":["Inter"],"headline-xl-mobile":["Space Grotesk"],"headline-xl":["Space Grotesk"],"body-md":["Inter"],"display-hero":["Space Grotesk"]},"fontSize":{"display-hero-mobile":["32px",{"lineHeight":"38px","letterSpacing":"-0.02em","fontWeight":"700"}],"data-mono-sm":["11px",{"lineHeight":"14px","fontWeight":"400"}],"data-mono":["13px",{"lineHeight":"18px","fontWeight":"500"}],"label-caps":["11px",{"lineHeight":"14px","letterSpacing":"0.08em","fontWeight":"700"}],"headline-md":["22px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-sm":["18px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"600"}],"body-sm":["12px",{"lineHeight":"16px","fontWeight":"400"}],"headline-lg":["28px",{"lineHeight":"34px","letterSpacing":"-0.01em","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"headline-xl-mobile":["26px",{"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"700"}],"headline-xl":["36px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"display-hero":["48px",{"lineHeight":"52px","letterSpacing":"-0.03em","fontWeight":"700"}]}}}}</script></head><body class="bg-background font-body-md text-on-surface antialiased"><header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-20 w-full px-gutter-desktop max-w-7xl mx-auto flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-lg"><a class="flex items-center gap-space-xs" data-path="products" href="#"><div class="w-8 h-8 bg-primary flex items-center justify-center rounded"><span class="material-symbols-outlined text-on-primary text-[18px]">precision_manufacturing</span></div><span class="font-headline-sm text-headline-sm uppercase tracking-tight text-on-surface font-bold">Kinetix<span class="text-secondary ml-1">MFG</span></span></a><nav class="hidden xl:flex items-center gap-space-xs" data-active-classes="bg-surface-container text-on-surface font-semibold"><a aria-current="page" class="px-space-md py-space-xs rounded transition-colors bg-surface-container text-on-surface font-semibold" data-path="products" href="#">Products</a><a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface px-space-md py-space-xs rounded transition-colors" data-path="oem-private-label" href="#">OEM &amp; Private Label</a><a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface px-space-md py-space-xs rounded transition-colors" data-path="wholesale-inquiries" href="#">Wholesale &amp; Inquiries</a><a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface px-space-md py-space-xs rounded transition-colors" data-path="about-us" href="#">About Us</a></nav></div><div class="flex items-center gap-space-md"><div class="hidden md:flex items-center gap-space-xs px-space-sm py-space-xs bg-surface-container rounded"><span class="material-symbols-outlined text-on-surface-variant text-[16px]">language</span><span class="font-data-mono-sm text-data-mono-sm uppercase text-on-surface-variant">EN / USD</span></div><a class="hidden sm:inline-flex items-center font-body-sm text-body-sm text-on-surface bg-surface-container-low hover:bg-surface-container hover:text-on-surface px-space-md py-space-sm rounded transition-colors" data-path="products" href="#">View Products</a><a class="inline-flex items-center font-body-sm text-body-sm text-on-primary bg-primary hover:bg-surface-tint hover:text-on-primary px-space-md py-space-sm rounded transition-colors" data-path="request-a-quote" href="#">Request a Quote</a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-20 bg-background"><div class="flex flex-col w-full">
+<!-- Top Utility Bar & Breadcrumbs -->
+<section class="w-full bg-surface-container-low py-space-sm px-gutter-desktop">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-space-sm">
+<nav class="flex items-center gap-space-xs text-on-surface-variant font-body-sm text-body-sm flex-wrap">
+<a class="hover:text-on-surface transition-colors" data-path="home" href="#">Home</a>
+<span class="text-outline-variant">/</span>
+<a class="hover:text-on-surface transition-colors" data-path="products" href="#">Products</a>
+<span class="text-outline-variant">/</span>
+<a class="hover:text-on-surface transition-colors" data-path="football-equipment" href="#">Football Equipment</a>
+<span class="text-outline-variant">/</span>
+<span class="text-on-surface font-semibold">Pro Match Thermal Football</span>
+</nav>
+<div class="flex items-center gap-space-md flex-wrap">
+<div class="flex items-center gap-space-xs font-data-mono-sm text-data-mono-sm bg-surface px-space-sm py-space-xs rounded">
+<span class="text-outline font-medium">SKU:</span>
+<span class="text-on-surface font-bold">FB-PRO-TB01</span>
+</div>
+<div class="flex items-center gap-space-xs bg-secondary-fixed text-on-secondary-fixed px-space-sm py-space-xs rounded font-label-caps text-label-caps uppercase">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+<span>Match Standard Compliant</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="inline-flex items-center gap-space-xs bg-surface-container hover:bg-surface-container-high text-on-surface px-space-sm py-space-xs rounded font-body-sm text-body-sm transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">download</span>
+<span>Spec Sheet (PDF)</span>
+</button>
+<a class="inline-flex items-center gap-space-xs bg-primary text-on-primary hover:bg-surface-tint px-space-sm py-space-xs rounded font-body-sm text-body-sm transition-colors" href="#quick-rfq">
+<span class="material-symbols-outlined text-[16px]">send</span>
+<span>Request Sample</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Main Product Commercial Overview -->
+<section class="w-full py-space-xl px-gutter-desktop">
+<div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-space-xl">
+<!-- Left Column: High-Density Media Gallery -->
+<div class="lg:col-span-7 flex flex-col gap-space-md">
+<div class="relative w-full aspect-square bg-surface-container-low rounded overflow-hidden shadow-sm flex items-center justify-center p-space-lg">
+<div class="absolute top-space-md left-space-md flex flex-col gap-space-xs z-10">
+<span class="bg-primary text-on-primary font-data-mono-sm text-data-mono-sm px-space-sm py-space-xs uppercase rounded">
+              Thermal Bonded // 0.0% Water
+            </span>
+<span class="bg-surface text-on-surface font-label-caps text-label-caps px-space-sm py-space-xs rounded shadow-sm">
+              1.2mm Japanese PU
+            </span>
+</div>
+<div class="absolute bottom-space-md right-space-md bg-surface/90 backdrop-blur text-on-surface font-data-mono-sm text-data-mono-sm px-space-sm py-space-xs rounded flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[14px] text-secondary">360</span>
+<span>360° Laser Scan Verified</span>
+</div>
+<img class="w-full h-full object-contain p-space-md transition-all duration-300" data-alt="Technical studio photograph of a premium Pro Match Thermal Football on an industrial neutral architectural concrete block. High contrast, sharp lighting highlighting seamless thermal bonded panels, subtle micro-geometric PU texture, and crisp black graphics on pure white casing." id="main-product-image" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCC42wV5cWMe-wYGp6hoWmaQPPrEp8Tx5fdQLA0qHI8qAv3i3t2TcnzwHUUmJ4xtPwsAmeyxDLuFzh54SskXby3j5rRjzQgPKXZ-geamlHDHEmfu5geGbgrme_ym5Ei85BaiGOwcbTSKX5a6_jo99UNt6tanURupDA-0jkWouovEIXm33YRwK12Swqjk-V7TCMGT61cn2tc84PWp0bcDEYACNC8gREOs5K6f5z9GWtdjT_0JANbVQ89"/>
+</div>
+<!-- Thumbnail Gallery Strip -->
+<div class="grid grid-cols-4 gap-space-sm">
+<button class="gallery-thumb flex flex-col items-start p-space-xs bg-surface-container rounded text-left transition-all ring-2 ring-primary" data-desc="Complete 32-panel symmetrical match ball view" onclick="updateMainView(0, this)" type="button">
+<div class="w-full aspect-video bg-surface-container-high rounded overflow-hidden mb-space-xs">
+<img class="w-full h-full object-cover" data-alt="High-resolution complete overview shot of the seamless thermal match ball isolated on pure neutral white background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAWwDT06mY2Ks4bz6KFnj0Y9qe1_KWRN8K6ts7fSdm0QIlb3P63U4l5VoAxmbigIhWxqBF5XQjm_8wF-9I2jue7FA__tUcN8DmyiI4XGMvtg5Ps6wj3lbyibraWyVe2ASzT8mf-khQ1LyUvWJp7Fcu8ZN7yi5u9qmu20HAFQQgOfB4m60LObzxuNYX29_QLWT0nacd5CVqj-VLUt7NtWON2grshqwVSIpdqRWiSPe-n6XqOuNlbh9_"/>
+</div>
+<span class="font-data-mono-sm text-data-mono-sm text-on-surface font-semibold truncate w-full">01. Overview</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate w-full">Isometric 45°</span>
+</button>
+<button class="gallery-thumb flex flex-col items-start p-space-xs bg-surface-container-low hover:bg-surface-container rounded text-left transition-all" data-desc="Extreme macro view of the heat-sealed thermal bonded seam with zero stitching lines" onclick="updateMainView(1, this)" type="button">
+<div class="w-full aspect-video bg-surface-container-high rounded overflow-hidden mb-space-xs">
+<img class="w-full h-full object-cover" data-alt="Microscopic extreme close-up of textured polyurethane football skin and sealed aerodynamic groove joint without stitching" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7ciX90XD5DLz1MjtvEb6qMaoiplI58ESovyYgj-SWQaXj7ItAObannI15RGD2sV6tG9LHJZg_gSBNQbecuLIIUEWxuOb5UF9bXjHD_hhFFdpS09T6kCDvtfsb-AGJA2vFhgaon4NV47IERwXf-1HUdLXAWhQ8MkVQYxNQXK_FPe1Md9eSnYZMDYswJYtokxQzjjcgOVVz_hdDm7crdq49N-jgiIMZp0Rv024eXkQtmQuz2nOenHFl"/>
+</div>
+<span class="font-data-mono-sm text-data-mono-sm text-on-surface font-semibold truncate w-full">02. Seam Micro</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate w-full">Groove Detail</span>
+</button>
+<button class="gallery-thumb flex flex-col items-start p-space-xs bg-surface-container-low hover:bg-surface-container rounded text-left transition-all" data-desc="Air retention butyl valve nozzle and winding inspection test" onclick="updateMainView(2, this)" type="button">
+<div class="w-full aspect-video bg-surface-container-high rounded overflow-hidden mb-space-xs">
+<img class="w-full h-full object-cover" data-alt="Macro photo of the flush air injection valve with airtight butyl inner core seal and manufacturing serial laser stamp" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDft8X5WM9mPSkI-GE-j__xicSoVBTTQbCXMh4QMIOmqO6ihTq2frEdSi72ptBMIjGQigZv09LgWKRrO9K93Sjj75Xoj0RS2epSzH6EzZAlLzX9I6hNiOrnzm7GBMw_LcYSdeWAXj3DkNV6rE0bwO6gJ9-SiZeOLBGdzJXnvEx-iDpv5Y70xNpyRKopHcCy1JD4cTgbXVvlql9-y6UkhUU7O-yv5W20yJ7waAO_d_vLlT3aVpcED1VP"/>
+</div>
+<span class="font-data-mono-sm text-data-mono-sm text-on-surface font-semibold truncate w-full">03. Valve Core</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate w-full">Taiwan Butyl</span>
+</button>
+<button class="gallery-thumb flex flex-col items-start p-space-xs bg-surface-container-low hover:bg-surface-container rounded text-left transition-all" data-desc="Export corrugated export master carton staging and barcode pallet layout" onclick="updateMainView(3, this)" type="button">
+<div class="w-full aspect-video bg-surface-container-high rounded overflow-hidden mb-space-xs">
+<img class="w-full h-full object-cover" data-alt="Industrial warehouse staging showing bulk export 5-ply cartons printed with barcode labels stacked uniformly on export shipping pallets" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJnUGxHfpazkkBlNJKfQXpbtGx2Su6cN3HNopM0T0J2Wl4DZS9xkYQ_nXqPdBbbA-EBWuj7Xsj-zkDLpYWAfbF9z4hh9uFoXLIG5SRmnL5a3QaVzXyUR17oKbtr6AJAB-f6P_a74XQTZsTIgR_sZXZZCVYKEC7OHRjX0oji7LColtXUuVWBUs3oLpfIJ3CYdnOpp0nbCS_iJHeu-Cs0A48wbNphMI2MJYarG9DseDdCUWXIOqFtEQe"/>
+</div>
+<span class="font-data-mono-sm text-data-mono-sm text-on-surface font-semibold truncate w-full">04. Logistics</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate w-full">Export Staging</span>
+</button>
+</div>
+<div class="p-space-sm bg-surface-container-low rounded flex items-center justify-between text-on-surface-variant font-data-mono-sm text-data-mono-sm">
+<span>Active Viewport: <strong class="text-on-surface font-mono" id="view-desc">Complete 32-panel symmetrical match ball view</strong></span>
+<span class="text-secondary font-bold">DIRECT FACTORY TIER 1</span>
+</div>
+</div>
+<!-- Right Column: Commercial Specifications & Ordering Block -->
+<div class="lg:col-span-5 flex flex-col justify-between gap-space-lg">
+<div>
+<!-- Category & Title -->
+<div class="flex items-center gap-space-xs mb-space-xs">
+<span class="font-label-caps text-label-caps text-secondary font-bold uppercase tracking-wider">Product Family: Match &amp; Competition</span>
+<span class="text-outline-variant">•</span>
+<span class="font-data-mono-sm text-data-mono-sm text-on-surface-variant">Standard Platform v4.2</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface uppercase tracking-tight font-bold mb-space-xs">
+            Pro Match Thermal Football
+          </h1>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-lg">
+            Engineered 32-panel seamless match ball featuring proprietary thermal fusion bonding. Delivers zero water uptake, absolute sphericity retention, and aerodynamic trajectory compliance for tier-1 tournaments and private label contracts.
+          </p>
+<!-- Core Attributes Grid -->
+<div class="grid grid-cols-2 gap-space-xs mb-space-lg">
+<div class="bg-surface-container p-space-sm rounded">
+<div class="font-label-caps text-label-caps uppercase text-on-surface-variant mb-1">Standard Size</div>
+<div class="font-headline-sm text-headline-sm text-on-surface font-semibold">Size 5 Official</div>
+<div class="font-data-mono-sm text-data-mono-sm text-on-surface-variant">68.5–69.5 cm | 420–445g</div>
+</div>
+<div class="bg-surface-container p-space-sm rounded">
+<div class="font-label-caps text-label-caps uppercase text-on-surface-variant mb-1">Construction</div>
+<div class="font-headline-sm text-headline-sm text-on-surface font-semibold">Thermal Bonded</div>
+<div class="font-data-mono-sm text-data-mono-sm text-on-surface-variant">100% Stitchless Fusion</div>
+</div>
+<div class="bg-surface-container p-space-sm rounded">
+<div class="font-label-caps text-label-caps uppercase text-on-surface-variant mb-1">Outer Material</div>
+<div class="font-headline-sm text-headline-sm text-on-surface font-semibold">1.2mm Textured PU</div>
+<div class="font-data-mono-sm text-data-mono-sm text-on-surface-variant">High-Density EVA Foam Core</div>
+</div>
+<div class="bg-surface-container p-space-sm rounded">
+<div class="font-label-caps text-label-caps uppercase text-on-surface-variant mb-1">Bladder Standard</div>
+<div class="font-headline-sm text-headline-sm text-on-surface font-semibold">Taiwan Butyl</div>
+<div class="font-data-mono-sm text-data-mono-sm text-on-surface-variant">Polyester Multi-Filament</div>
+</div>
+</div>
+<!-- B2B Procurement Summary Matrix -->
+<div class="bg-surface-container-low p-space-md rounded mb-space-lg space-y-space-sm">
+<div class="flex items-center justify-between pb-space-xs">
+<span class="font-body-md text-body-md text-on-surface-variant">Minimum Production Run (MOQ)</span>
+<span class="font-data-mono text-data-mono text-on-surface font-bold">500 Units / SKU</span>
+</div>
+<div class="flex items-center justify-between pb-space-xs">
+<span class="font-body-md text-body-md text-on-surface-variant">Counter-Sample Lead Time</span>
+<span class="font-data-mono text-data-mono text-on-surface font-bold">7–10 Business Days</span>
+</div>
+<div class="flex items-center justify-between pb-space-xs">
+<span class="font-body-md text-body-md text-on-surface-variant">Bulk Container Capability</span>
+<span class="font-data-mono text-data-mono text-on-surface font-bold">4,500 Pcs / 20ft GP (Deflated)</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-body-md text-body-md text-on-surface-variant">Standard Incoterms</span>
+<span class="font-data-mono text-data-mono text-secondary font-bold">FOB Ningbo / CIF / DDP</span>
+</div>
+</div>
+</div>
+<!-- CTA & Quick Conversion Block -->
+<div class="flex flex-col gap-space-sm">
+<div class="flex flex-col sm:flex-row gap-space-sm">
+<a class="flex-1 inline-flex items-center justify-center gap-space-xs bg-primary hover:bg-surface-tint text-on-primary py-space-md px-space-lg rounded font-headline-sm text-headline-sm transition-colors text-center" href="#quick-rfq">
+<span class="material-symbols-outlined text-[20px]">request_quote</span>
+<span>Request Commercial Quote</span>
+</a>
+<button class="inline-flex items-center justify-center gap-space-xs bg-surface-container hover:bg-surface-container-high text-on-surface py-space-md px-space-lg rounded font-headline-sm text-headline-sm transition-colors" onclick="document.getElementById('quick-rfq').scrollIntoView({behavior: 'smooth'})" type="button">
+<span class="material-symbols-outlined text-[20px]">science</span>
+<span>Sample Order</span>
+</button>
+</div>
+<div class="flex items-center gap-space-xs font-data-mono-sm text-data-mono-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary text-[16px]">schedule</span>
+<span>Quote generation time: 24–48 hours for verified global athletic distributors.</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Technical Spec & Laboratory Benchmarks -->
+<section class="w-full bg-surface-container-low py-space-xl px-gutter-desktop">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-space-lg">
+<div>
+<span class="font-label-caps text-label-caps text-secondary font-bold uppercase tracking-wider block mb-1">Laboratory Verified Parameters</span>
+<h2 class="font-headline-lg text-headline-lg uppercase font-bold text-on-surface">Technical Specifications &amp; Testing Data</h2>
+</div>
+<div class="font-data-mono-sm text-data-mono-sm text-on-surface-variant mt-space-xs md:mt-0">
+          Document Control ID: TS-FB01-REV8
+        </div>
+</div>
+<!-- Technical Spec Table -->
+<div class="bg-surface-container-lowest rounded overflow-hidden shadow-sm">
+<div class="grid grid-cols-1 md:grid-cols-2">
+<!-- Column 1 -->
+<div class="flex flex-col">
+<div class="flex items-center justify-between p-space-md bg-surface-container">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Metric Description</span>
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Certified Specification</span>
+</div>
+<div class="flex items-center justify-between p-space-md hover:bg-surface-container-low transition-colors">
+<span class="font-body-md text-body-md text-on-surface font-medium">Standard Allocation Tier</span>
+<span class="font-data-mono text-data-mono text-on-surface font-semibold text-right">FIFA Quality Pro Equivalent</span>
+</div>
+<div class="flex items-center justify-between p-space-md bg-surface-container-low/50 hover:bg-surface-container-low transition-colors">
+<span class="font-body-md text-body-md text-on-surface font-medium">Circumference Calibration</span>
+<span class="font-data-mono text-data-mono text-on-surface font-semibold text-right">68.5 – 69.5 cm (Size 5)</span>
+</div>
+<div class="flex items-center justify-between p-space-md hover:bg-surface-container-low transition-colors">
+<span class="font-body-md text-body-md text-on-surface font-medium">Dry Net Weight Range</span>
+<span class="font-data-mono text-data-mono text-on-surface font-semibold text-right">420 – 445 grams</span>
+</div>
+<div class="flex items-center justify-between p-space-md bg-surface-container-low/50 hover:bg-surface-container-low transition-colors">
+<span class="font-body-md text-body-md text-on-surface font-medium">Sphericity Tolerance</span>
+<span class="font-data-mono text-data-mono text-secondary font-bold text-right">&lt; 1.0% (16-Axis Scan)</span>
+</div>
+</div>
+<!-- Column 2 -->
+<div class="flex flex-col">
+<div class="hidden md:flex items-center justify-between p-space-md bg-surface-container">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Stress Metric</span>
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Threshold Result</span>
+</div>
+<div class="flex items-center justify-between p-space-md hover:bg-surface-container-low transition-colors">
+<span class="font-body-md text-body-md text-on-surface font-medium">Water Uptake (250 compressions)</span>
+<span class="font-data-mono text-data-mono text-secondary font-bold text-right">&lt; 0.4% Mass Gain</span>
+</div>
+<div class="flex items-center justify-between p-space-md bg-surface-container-low/50 hover:bg-surface-container-low transition-colors">
+<span class="font-body-md text-body-md text-on-surface font-medium">Vertical Rebound (2.0m onto steel)</span>
+<span class="font-data-mono text-data-mono text-on-surface font-semibold text-right">135 – 155 cm @ 20°C</span>
+</div>
+<div class="flex items-center justify-between p-space-md hover:bg-surface-container-low transition-colors">
+<span class="font-body-md text-body-md text-on-surface font-medium">Seam Burst Rupture Limit</span>
+<span class="font-data-mono text-data-mono text-on-surface font-semibold text-right">1.8 – 2.2 Bar Overpressure</span>
+</div>
+<div class="flex items-center justify-between p-space-md bg-surface-container-low/50 hover:bg-surface-container-low transition-colors">
+<span class="font-body-md text-body-md text-on-surface font-medium">High-Velocity Impact Fatigue</span>
+<span class="font-data-mono text-data-mono text-on-surface font-semibold text-right">5,000 strikes @ 50 km/h</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Industrial Telemetry Strip -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-space-md mt-space-md">
+<div class="p-space-md bg-surface-container rounded flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[28px]">speed</span>
+<div>
+<div class="font-headline-sm text-headline-sm font-bold text-on-surface">50 km/h</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Fatigue Strike Test</div>
+</div>
+</div>
+<div class="p-space-md bg-surface-container rounded flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[28px]">water_drop</span>
+<div>
+<div class="font-headline-sm text-headline-sm font-bold text-on-surface">0.4% Max</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Sealed Water Ingress</div>
+</div>
+</div>
+<div class="p-space-md bg-surface-container rounded flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[28px]">compress</span>
+<div>
+<div class="font-headline-sm text-headline-sm font-bold text-on-surface">2.2 Bar</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Internal Burst Rating</div>
+</div>
+</div>
+<div class="p-space-md bg-surface-container rounded flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[28px]">change_circle</span>
+<div>
+<div class="font-headline-sm text-headline-sm font-bold text-on-surface">&lt;1.0%</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">16-Axis Sphericity</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- OEM, Private Label & Customization Options -->
+<section class="w-full py-space-xl px-gutter-desktop">
+<div class="max-w-7xl mx-auto">
+<div class="mb-space-lg">
+<span class="font-label-caps text-label-caps text-secondary font-bold uppercase tracking-wider block mb-1">Manufacturing Flexibility</span>
+<h2 class="font-headline-lg text-headline-lg uppercase font-bold text-on-surface">OEM &amp; Custom Branding Capabilities</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl mt-space-xs">
+          Direct manufacturing execution for licensed sporting goods conglomerates, club suppliers, and retail brands requiring exact engineering compliance and bespoke visual execution.
+        </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- Card 1 -->
+<div class="bg-surface-container-low p-space-lg rounded flex flex-col justify-between hover:bg-surface-container transition-colors">
+<div>
+<div class="w-10 h-10 bg-primary text-on-primary rounded flex items-center justify-center mb-space-md">
+<span class="material-symbols-outlined text-[20px]">palette</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface uppercase mb-space-xs">01. Pantone Casing</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
+              Up to 8-color silk-screen and high-adhesion continuous heat-transfer foil. Color calibration matching with strict Delta E &lt; 0.8 tolerance.
+            </p>
+</div>
+<div class="font-data-mono-sm text-data-mono-sm text-on-surface font-semibold bg-surface px-space-sm py-space-xs rounded">
+            Foil &amp; Ink Chemistry: REACH Pass
+          </div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-low p-space-lg rounded flex flex-col justify-between hover:bg-surface-container transition-colors">
+<div>
+<div class="w-10 h-10 bg-primary text-on-primary rounded flex items-center justify-center mb-space-md">
+<span class="material-symbols-outlined text-[20px]">grain</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface uppercase mb-space-xs">02. Surface Texture</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
+              Multiple proprietary roller textures: Hexagonal aero-dimple, directional micro-grooves, or customized branded embossing tooling.
+            </p>
+</div>
+<div class="font-data-mono-sm text-data-mono-sm text-on-surface font-semibold bg-surface px-space-sm py-space-xs rounded">
+            Tooling Lead Time: 14 Days
+          </div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-low p-space-lg rounded flex flex-col justify-between hover:bg-surface-container transition-colors">
+<div>
+<div class="w-10 h-10 bg-primary text-on-primary rounded flex items-center justify-center mb-space-md">
+<span class="material-symbols-outlined text-[20px]">category</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface uppercase mb-space-xs">03. Panel Geometries</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
+              Compatible across 32-panel classic match ball cut, 24-panel hybrid aerodynamics, or minimalist 14-panel speed configurations.
+            </p>
+</div>
+<div class="font-data-mono-sm text-data-mono-sm text-on-surface font-semibold bg-surface px-space-sm py-space-xs rounded">
+            Pre-Calibrated Die-Cuts Available
+          </div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container-low p-space-lg rounded flex flex-col justify-between hover:bg-surface-container transition-colors">
+<div>
+<div class="w-10 h-10 bg-primary text-on-primary rounded flex items-center justify-center mb-space-md">
+<span class="material-symbols-outlined text-[20px]">inventory_2</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface uppercase mb-space-xs">04. Logistics Packing</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
+              Deflated bulk polybag cartons (50 pcs/carton) or individual custom-printed retail hexagon boxes palletized for optimal container cubic capacity.
+            </p>
+</div>
+<div class="font-data-mono-sm text-data-mono-sm text-on-surface font-semibold bg-surface px-space-sm py-space-xs rounded">
+            Standard: 5-Ply Master Carton
+          </div>
+</div>
+</div>
+</div>
+</section>
+<!-- Quality Control & Testing Protocol -->
+<section class="w-full bg-surface-container-low py-space-lg px-gutter-desktop">
+<div class="max-w-7xl mx-auto">
+<div class="bg-surface-container-highest/60 p-space-lg rounded">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
+<div class="flex items-start gap-space-sm">
+<div class="w-8 h-8 rounded bg-secondary text-on-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm font-bold text-on-surface">100% Inline Pressure Hold</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                Every thermal carcass undergoes a 72-hour air retention hold at 1.0 Bar prior to packing to eradicate micro-leakage risks.
+              </p>
+</div>
+</div>
+<div class="flex items-start gap-space-sm">
+<div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">biotech</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm font-bold text-on-surface">Independent Lab Auditing</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                Batch-level tensile testing, cold crack resistance (-15°C), and abrasion testing executed per ASTM and ISO test methodologies.
+              </p>
+</div>
+</div>
+<div class="flex items-start gap-space-sm">
+<div class="w-8 h-8 rounded bg-secondary text-on-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">assignment_turned_in</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm font-bold text-on-surface">Inspector Access Protocol</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                Facility accommodates SGS, Intertek, Bureau Veritas, and client QA teams with designated staging laboratories.
+              </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Fast Commercial RFQ & Procurement Form -->
+<section class="w-full py-space-xl px-gutter-desktop" id="quick-rfq">
+<div class="max-w-7xl mx-auto">
+<div class="bg-primary text-on-primary rounded p-space-lg lg:p-space-xl">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl">
+<div class="lg:col-span-5 flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-space-xs text-secondary-fixed font-data-mono-sm text-data-mono-sm uppercase mb-space-xs">
+<span class="w-2 h-2 rounded-full bg-secondary-fixed animate-pulse"></span>
+<span>Active Direct Quote Line</span>
+</div>
+<h2 class="font-headline-xl text-headline-xl uppercase font-bold text-on-primary tracking-tight mb-space-sm">
+                Request Production Allocation
+              </h2>
+<p class="font-body-md text-body-md text-on-primary-container mb-space-lg">
+                Submit target order volumes and technical OEM requirements for SKU FB-PRO-TB01. Production management will return pricing matrices and shipping schedules.
+              </p>
+</div>
+<div class="bg-primary-container p-space-md rounded space-y-space-xs font-data-mono-sm text-data-mono-sm text-on-primary-container">
+<div>TARGET MODEL: <span class="text-on-primary font-bold">PRO MATCH THERMAL (FB-PRO-TB01)</span></div>
+<div>PRODUCTION CAPACITY: <span class="text-on-primary font-bold">60,000 PCS / MONTH</span></div>
+<div>PORT OF ORIGIN: <span class="text-on-primary font-bold">NINGBO / SHANGHAI / ROTTERDAM HUB</span></div>
+</div>
+</div>
+<div class="lg:col-span-7 bg-surface text-on-surface p-space-lg rounded shadow-md">
+<form class="space-y-space-md" id="rfq-form" onsubmit="event.preventDefault(); alert('Commercial inquiry submitted for FB-PRO-TB01. An industrial export specialist will contact you within 24 hours with FOB/CIF rate cards.');">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div>
+<label class="block font-label-caps text-label-caps uppercase text-on-surface-variant mb-1">Target Volume Tier</label>
+<select class="w-full bg-surface-container-low text-on-surface font-body-md text-body-md p-space-sm rounded border-0 focus:ring-2 focus:ring-primary">
+<option value="500-1000">500 – 1,000 Pieces (Standard MOQ)</option>
+<option value="1000-5000">1,000 – 5,000 Pieces (Volume Discount Tier 1)</option>
+<option value="5000-10000">5,000 – 10,000 Pieces (Full Container Load)</option>
+<option value="10000+">10,000+ Pieces (Contract Multi-Year)</option>
+</select>
+</div>
+<div>
+<label class="block font-label-caps text-label-caps uppercase text-on-surface-variant mb-1">OEM / Custom Branding</label>
+<select class="w-full bg-surface-container-low text-on-surface font-body-md text-body-md p-space-sm rounded border-0 focus:ring-2 focus:ring-primary">
+<option value="custom">Yes — Full Custom Graphic &amp; Logo Print</option>
+<option value="factory">No — Standard Neutral / Factory Brand</option>
+<option value="sample">Sample Run First (Custom Logo)</option>
+</select>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div>
+<label class="block font-label-caps text-label-caps uppercase text-on-surface-variant mb-1">Destination Country &amp; Port</label>
+<input class="w-full bg-surface-container-low text-on-surface font-body-md text-body-md p-space-sm rounded border-0 focus:ring-2 focus:ring-primary" placeholder="e.g. Rotterdam, Netherlands / Los Angeles, USA" required="" type="text"/>
+</div>
+<div>
+<label class="block font-label-caps text-label-caps uppercase text-on-surface-variant mb-1">Target Delivery Quarter</label>
+<select class="w-full bg-surface-container-low text-on-surface font-body-md text-body-md p-space-sm rounded border-0 focus:ring-2 focus:ring-primary">
+<option>Q3 2024 (Express Window)</option>
+<option>Q4 2024</option>
+<option>Q1 2025</option>
+<option>Annual Program Scheduling</option>
+</select>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div>
+<label class="block font-label-caps text-label-caps uppercase text-on-surface-variant mb-1">Corporate Entity / Company Name</label>
+<input class="w-full bg-surface-container-low text-on-surface font-body-md text-body-md p-space-sm rounded border-0 focus:ring-2 focus:ring-primary" placeholder="Global Sports Distribution Corp." required="" type="text"/>
+</div>
+<div>
+<label class="block font-label-caps text-label-caps uppercase text-on-surface-variant mb-1">Work Email (Verified Trade Account)</label>
+<input class="w-full bg-surface-container-low text-on-surface font-body-md text-body-md p-space-sm rounded border-0 focus:ring-2 focus:ring-primary" placeholder="procurement@globalsports.com" required="" type="email"/>
+</div>
+</div>
+<div>
+<label class="block font-label-caps text-label-caps uppercase text-on-surface-variant mb-1">Technical or Packaging Notes (Optional)</label>
+<textarea class="w-full bg-surface-container-low text-on-surface font-body-md text-body-md p-space-sm rounded border-0 focus:ring-2 focus:ring-primary" placeholder="Specify requirements such as retail box design, custom deboss plate, or specific lab testing certs required." rows="2"></textarea>
+</div>
+<div class="pt-space-xs flex flex-col sm:flex-row items-center justify-between gap-space-md">
+<span class="font-data-mono-sm text-data-mono-sm text-on-surface-variant">
+                  ISO 9001 certified plant • NDA guaranteed
+                </span>
+<button class="w-full sm:w-auto inline-flex items-center justify-center gap-space-xs bg-primary hover:bg-surface-tint text-on-primary py-space-sm px-space-lg rounded font-headline-sm text-headline-sm font-semibold transition-colors" type="submit">
+<span class="material-symbols-outlined text-[18px]">send</span>
+<span>Submit RFQ for FB-PRO-TB01</span>
+</button>
+</div>
+</form>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Related Football Production Platforms (Catalog Cross-Discovery) -->
+<section class="w-full bg-surface py-space-xl px-gutter-desktop">
+<div class="max-w-7xl mx-auto">
+<div class="flex items-center justify-between mb-space-lg">
+<div>
+<span class="font-label-caps text-label-caps text-secondary font-bold uppercase tracking-wider block mb-1">Alternative Architectures</span>
+<h2 class="font-headline-lg text-headline-lg uppercase font-bold text-on-surface">Other Football Production Platforms</h2>
+</div>
+<a class="hidden sm:inline-flex items-center gap-space-xs text-on-surface hover:text-secondary font-headline-sm text-headline-sm transition-colors" data-path="products" href="#">
+<span>View All Ball SKUs</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Platform 1 -->
+<div class="bg-surface-container-low p-space-md rounded flex flex-col justify-between hover:bg-surface-container transition-colors shadow-sm">
+<div>
+<div class="w-full aspect-square bg-surface-container rounded overflow-hidden mb-space-sm p-space-sm flex items-center justify-center">
+<img class="w-full h-full object-contain" data-alt="Technical photography of a hybrid machine-stitched training football with high durability textured cover on pure neutral studio background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcTlufZ2mwcSNrRtn-wKTagZV5dvdjV2XLZyJdBGpabNC4MQiV0O_TUnpDZSmLDSwdAPkUpOOw9gLrLw6i4Gf5u2ayHyG3A9JMreJQuRA1kZnysnZDmQDqopLdM6p8AHbKFDIUatIMi9pyY7asdXuUGYIkIElXsOw_J2m6LUGH0vcCk9kBE_6KFUdSQG3v6CbvFWI0oX5WLCRA1ezcLqjGM_1d9tiEWlI0phG5LOy74AJXhbxLqB75"/>
+</div>
+<div class="flex items-center justify-between font-data-mono-sm text-data-mono-sm text-on-surface-variant mb-space-xs">
+<span>SKU: FB-HYB-TR02</span>
+<span class="text-secondary font-semibold">Hybrid Tech</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface uppercase mb-space-xs">Elite Academy Hybrid</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
+              Machine-stitched carcass backed with seam sealing adhesive. Built for rigorous all-weather club and university training programs.
+            </p>
+</div>
+<div class="pt-space-sm border-t-0 flex items-center justify-between">
+<span class="font-data-mono-sm text-data-mono-sm text-on-surface">Sizes: 4 &amp; 5 | MOQ: 1,000</span>
+<a class="inline-flex items-center gap-space-xs font-headline-sm text-headline-sm text-on-surface hover:text-secondary transition-colors" href="#">
+<span>View Spec</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+</div>
+</div>
+<!-- Platform 2 -->
+<div class="bg-surface-container-low p-space-md rounded flex flex-col justify-between hover:bg-surface-container transition-colors shadow-sm">
+<div>
+<div class="w-full aspect-square bg-surface-container rounded overflow-hidden mb-space-sm p-space-sm flex items-center justify-center">
+<img class="w-full h-full object-contain" data-alt="Classic hand-stitched leather grain tournament soccer ball with deep wax thread seams on pristine white catalog background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjAtUARJir1h7-ckdSpkosfVM62sdlLRN4lvU0FMEMbxuonMMqTneB3AOxZUDFaSdw5MtsD0XzjWuAAdH7gtGcXEj2HDszSW-CC_usCVGq4dML8NgXIFG7QqD5muHthqrA4yYDMTM2AQHEw1yXDbufMv-4JjR0h9eEcm0W8qEgVWsJ2GlS74jP9VA4oS5jc4b3sdBBNt2Rhl-QkUW-mvJx4xAWTmfHM7ThPXfVc9xTxrkisjuDof_n"/>
+</div>
+<div class="flex items-center justify-between font-data-mono-sm text-data-mono-sm text-on-surface-variant mb-space-xs">
+<span>SKU: FB-HST-CL03</span>
+<span class="text-on-surface font-semibold">Hand-Stitched</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface uppercase mb-space-xs">Classic Hand-Stitched Club</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
+              High-tensile polyester thread hand-tailored construction. Traditional artisan feel with reinforced 4-ply poly-cotton lining layers.
+            </p>
+</div>
+<div class="pt-space-sm border-t-0 flex items-center justify-between">
+<span class="font-data-mono-sm text-data-mono-sm text-on-surface">Size: 5 Official | MOQ: 500</span>
+<a class="inline-flex items-center gap-space-xs font-headline-sm text-headline-sm text-on-surface hover:text-secondary transition-colors" href="#">
+<span>View Spec</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+</div>
+</div>
+<!-- Platform 3 -->
+<div class="bg-surface-container-low p-space-md rounded flex flex-col justify-between hover:bg-surface-container transition-colors shadow-sm">
+<div>
+<div class="w-full aspect-square bg-surface-container rounded overflow-hidden mb-space-sm p-space-sm flex items-center justify-center">
+<img class="w-full h-full object-contain" data-alt="Official tournament low bounce futsal ball with dense textured synthetic cover and filled bladder on neutral architectural background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqlENBTq_3LXzjg_a2LVGoc7R-imaPOpI1QjxXtF9AqRkmA2bbKskpjYhQ0VaA5Dug8pWk37tygwR9lLtN4MJ-tm7nOk09YRPsGhRH4FKYvB2idcf5QYBymut1dMHar918bCyQ8N13XWWV8bykBRx0YkyudlBpSmcF3IGNFwUbSDTYxRQu0e4HWEpNL8h_7thIFIRTH6ftLH8GbjnjcrOAjdAZ6XmOCeAYqiWfaYfRnoXLbhDK05Ek"/>
+</div>
+<div class="flex items-center justify-between font-data-mono-sm text-data-mono-sm text-on-surface-variant mb-space-xs">
+<span>SKU: FB-FUT-LOW04</span>
+<span class="text-secondary font-semibold">Indoor Futsal</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface uppercase mb-space-xs">Low-Bounce Tournament Futsal</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
+              Filled dampening bladder core engineered for hard indoor surfaces. Low rebound rebound threshold (55–65 cm) certified to official court regulations.
+            </p>
+</div>
+<div class="pt-space-sm border-t-0 flex items-center justify-between">
+<span class="font-data-mono-sm text-data-mono-sm text-on-surface">Size: 4 Futsal | MOQ: 500</span>
+<a class="inline-flex items-center gap-space-xs font-headline-sm text-headline-sm text-on-surface hover:text-secondary transition-colors" href="#">
+<span>View Spec</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Image Viewer Script -->
+<script>
+    const descriptions = [
+      "Complete 32-panel symmetrical match ball view",
+      "Extreme macro view of the heat-sealed thermal bonded seam with zero stitching lines",
+      "Air retention butyl valve nozzle and winding inspection test",
+      "Export corrugated export master carton staging and barcode pallet layout"
+    ];
+
+    function updateMainView(index, element) {
+      const thumbs = document.querySelectorAll('.gallery-thumb');
+      thumbs.forEach(t => {
+        t.classList.remove('ring-2', 'ring-primary', 'bg-surface-container');
+        t.classList.add('bg-surface-container-low');
+      });
+
+      element.classList.remove('bg-surface-container-low');
+      element.classList.add('ring-2', 'ring-primary', 'bg-surface-container');
+
+      const descEl = document.getElementById('view-desc');
+      if (descEl && descriptions[index]) {
+        descEl.innerText = descriptions[index];
+      }
+
+      const mainImg = document.getElementById('main-product-image');
+      if (mainImg) {
+        mainImg.style.opacity = '0.4';
+        setTimeout(() => {
+          mainImg.style.opacity = '1';
+        }, 120);
+      }
+    }
+  </script>
+</div></main><footer class="w-full bg-surface-container-low py-space-xl mt-space-xl"><div class="w-full px-gutter-desktop max-w-7xl mx-auto"><div class="grid grid-cols-1 md:grid-cols-4 gap-space-xl pb-space-xl"><div class="space-y-space-sm md:col-span-1"><div class="flex items-center gap-space-xs"><div class="w-6 h-6 bg-primary flex items-center justify-center rounded"><span class="material-symbols-outlined text-on-primary text-[14px]">precision_manufacturing</span></div><span class="font-headline-sm text-headline-sm uppercase text-on-surface">Kinetix MFG</span></div><p class="font-body-sm text-body-sm text-on-surface-variant">Industrial B2B precision sporting goods manufacturing. Engineering FIFA-compliant, tournament-spec athletic hardware and scalable contract OEM production.</p></div><div><div class="font-label-caps text-label-caps uppercase text-on-surface-variant mb-space-sm">Product Lines</div><ul class="space-y-space-xs font-body-sm text-body-sm"><li class="text-on-surface-variant">Tournament Match Balls</li><li class="text-on-surface-variant">Carbon Fiber Racquets</li><li class="text-on-surface-variant">Athletic Field Hardware</li><li class="text-on-surface-variant">Protective Gear Units</li></ul></div><div><div class="font-label-caps text-label-caps uppercase text-on-surface-variant mb-space-sm">Procurement</div><ul class="space-y-space-xs font-body-sm text-body-sm"><li class="text-on-surface-variant">OEM Specifications</li><li class="text-on-surface-variant">Pallet &amp; Container Logistics</li><li class="text-on-surface-variant">Compliance &amp; Testing Reports</li><li class="text-on-surface-variant">Minimum Order Quantities</li></ul></div><div><div class="font-label-caps text-label-caps uppercase text-on-surface-variant mb-space-sm">Plant Operations</div><div class="p-space-md bg-surface-container rounded space-y-space-xs"><span class="font-data-mono-sm text-data-mono-sm uppercase text-secondary font-bold block">Facility Active // ISO 9001:2015</span><p class="font-body-sm text-body-sm text-on-surface-variant">Export Logistics Hub: Port of Ningbo &amp; Port of Rotterdam. Tier-1 certified raw material compliance.</p></div></div></div><div class="pt-space-lg flex flex-col md:flex-row items-center justify-between gap-space-md"><div class="font-data-mono-sm text-data-mono-sm text-on-surface-variant">© 2024 Kinetix Manufacturing Ltd. Direct-to-distributor wholesale operations only. Not intended for individual consumer retail.</div><div class="flex gap-space-md font-body-sm text-body-sm text-on-surface-variant"><a class="hover:text-on-surface transition-colors" data-path="compliance-terms" href="#">Compliance &amp; Terms</a><a class="hover:text-on-surface transition-colors" data-path="export-controls" href="#">Export Controls</a><a class="hover:text-on-surface transition-colors" data-path="supply-chain-transparency" href="#">Supply Chain Transparency</a></div></div></div></footer></body></html>
