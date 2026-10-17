@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
 import { Placeholder } from '@/components/ui/Placeholder';
+import { ProductCard } from '@/components/ProductCard';
+import { products, getFeaturedProducts } from '@/data/products';
 
 export default function Home() {
   return (
@@ -37,7 +39,7 @@ export default function Home() {
 
       {/* Quick category check */}
       <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
           <div className="p-8 bg-surface-container-lowest border border-outline-variant rounded flex flex-col justify-between gap-4">
             <div>
               <span className="text-xs font-mono text-secondary uppercase font-semibold">Category 01</span>
@@ -62,6 +64,24 @@ export default function Home() {
             <Link href="/badminton" className="text-sm font-headline font-semibold text-primary uppercase hover:underline">
               Browse Badminton Equipment →
             </Link>
+          </div>
+        </div>
+
+        {/* Featured Products Grid */}
+        <div className="flex flex-col gap-6">
+          <div className="flex items-center justify-between pb-3 border-b border-outline-variant">
+            <h2 className="font-headline font-bold text-xl uppercase tracking-tight text-primary">
+              Featured Wholesale Equipment
+            </h2>
+            <Link href="/products" className="text-sm font-headline font-semibold text-primary hover:underline">
+              View All ({products.length}) →
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {getFeaturedProducts(4).map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
           </div>
         </div>
       </section>
