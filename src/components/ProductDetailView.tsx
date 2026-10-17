@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
 import { Placeholder } from '@/components/ui/Placeholder';
 import { ProductCard } from '@/components/ProductCard';
+import { ProductJsonLd } from '@/components/seo/JsonLd';
 
 interface ProductDetailViewProps {
   product: Product;
@@ -24,6 +25,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
 
   return (
     <div className="w-full flex flex-col">
+      <ProductJsonLd product={product} />
       {/* Top Breadcrumbs & SKU Bar */}
       <section className="w-full bg-surface-container-low border-b border-outline-variant py-3 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono">

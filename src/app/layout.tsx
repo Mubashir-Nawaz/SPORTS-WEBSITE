@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Space_Grotesk, Inter, JetBrains_Mono } from 'next/font/google';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
+import { OrganizationJsonLd } from '@/components/seo/JsonLd';
 import './globals.css';
 
 const spaceGrotesk = Space_Grotesk({
@@ -43,6 +44,7 @@ export default function RootLayout({
       className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
       <body className="min-h-screen flex flex-col bg-surface text-on-surface antialiased font-body">
+        <OrganizationJsonLd />
         <Header />
         <main className="flex-1 pt-20">{children}</main>
         <Footer />
