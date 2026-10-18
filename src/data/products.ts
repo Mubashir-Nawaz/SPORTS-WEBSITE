@@ -16,13 +16,13 @@ export const products: Product[] = [
       'Engineered for competitive matches and tournament play. Constructed with calibrated thermal bonding to eliminate needle holes and moisture intake. The micro-dimple textured outer casing provides consistent aerodynamic drag and enhanced boot grip in wet or dry match conditions.',
     images: [
       {
-        src: '/images/products/football/speedshell-textured-match-ball.jpg',
+        src: '/images/products/football/speedshell-textured-match-ball.png',
         alt: 'Close-up studio view of pro match thermal-bonded football showcasing seamless panel construction and micro-textured dimpled PU surface',
         caption: 'Seamless thermal bonded 20-panel match ball',
         isPrimary: true,
       },
       {
-        src: '/images/products/football/speedshell-packaging.jpg',
+        src: '/images/products/football/speedshell-packaging.png',
         alt: 'Wholesale export polybag packaging and master carton staging for match footballs',
         caption: 'Wholesale polybag export packaging',
       },
@@ -41,7 +41,7 @@ export const products: Product[] = [
       'Pantone Color Matching on Panels',
       'Custom Barcode & Polybag Packaging',
     ],
-    minimumOrderQuantity: '2 Units',
+    minimumOrderQuantity: '50 Units',
     packagingOptions: [
       'Individual Deflated Polybag with Inflation Care Sheet',
       'Master Export Carton (25-50 Units per Carton)',
@@ -75,18 +75,18 @@ export const products: Product[] = [
       'Built with interlocking star-panel geometric architecture to optimize sphericity and balanced impact distribution. Features high-resilience composite backing for predictable rebound velocity during competitive league play.',
     images: [
       {
-        src: '/images/products/football/star-panel-match-football-white-red.jpg',
+        src: '/images/products/football/star-panel-match-football-white-red.png',
         alt: 'Star-panel competition match football in white and red graphic colorway with sealed seams',
         caption: 'Star-panel thermal bonded match football in white and red',
         isPrimary: true,
       },
       {
-        src: '/images/products/football/star-panel-match-football-green.jpg',
+        src: '/images/products/football/star-panel-match-football-green.png',
         alt: 'Star-panel competition match football in white and emerald green colorway',
         caption: 'White and green graphic star-panel edition',
       },
       {
-        src: '/images/products/football/star-panel-football-polybag.jpg',
+        src: '/images/products/football/star-panel-football-polybag.png',
         alt: 'Packaged star-panel footballs inside clear protective wholesale polybags',
         caption: 'Protected in individual export sleeves',
       },
@@ -100,7 +100,7 @@ export const products: Product[] = [
     materials: ['PU Synthetic Leather', 'Multi-Ply Cross-Laminated Backing', 'Reinforced Bladder'],
     colors: ['White / Red / Yellow', 'White / Emerald Green / Gold', 'Custom Brand Colorways'],
     customizationOptions: ['Custom Brand Printing', 'Debossed Tournament Markings', 'Custom Master Cartons'],
-    minimumOrderQuantity: '2 Units',
+    minimumOrderQuantity: '50 Units',
     packagingOptions: ['Individual Polybag with Barcode', '5-Ply Export Corrugated Master Cartons'],
     leadTime: 'Available upon Quote',
     confidence: 'generic',
@@ -120,7 +120,7 @@ export const products: Product[] = [
       'The classic 14-panel design minimizes seam intersection points, creating a rounder surface profile and consistent trajectory off the boot. Designed for collectors, academies, and competition organizers.',
     images: [
       {
-        src: '/images/products/football/teamgeist-style-thermal-football.jpg',
+        src: '/images/products/football/teamgeist-style-thermal-football.png',
         alt: 'Classic 14-panel thermal match ball with propeller curved panels and gold and black ribbons',
         caption: '14-panel curved propeller geometry match ball',
         isPrimary: true,
@@ -135,7 +135,7 @@ export const products: Product[] = [
     materials: ['Abrasion-Resistant PU', 'EVA Foam Cushioning', 'Reinforced Core'],
     colors: ['White / Black / Gold Ribbon Accent', 'Custom Tournament Layouts'],
     customizationOptions: ['Custom Event Typography', 'Federation Crest Printing'],
-    minimumOrderQuantity: '2 Units',
+    minimumOrderQuantity: '50 Units',
     packagingOptions: ['Individual Protective Sleeve', 'Palletized Container Master Cartons'],
     leadTime: 'Available upon Quote',
     confidence: 'generic',
@@ -155,7 +155,7 @@ export const products: Product[] = [
       'Engineered with high-contrast optic yellow casing and contrast graphics for rapid visual tracking under floodlights and winter weather conditions. Features molded aerodynamic surface channels to stabilize in-flight turbulence.',
     images: [
       {
-        src: '/images/products/football/hivis-winter-grooved-football.jpg',
+        src: '/images/products/football/hivis-winter-grooved-football.png',
         alt: 'High-visibility yellow and royal blue competition football with molded aerodynamic groove channels',
         caption: 'Optic yellow high-visibility match ball with aerodynamic grooves',
         isPrimary: true,
@@ -170,7 +170,7 @@ export const products: Product[] = [
     materials: ['Optic Pigment Polyurethane', 'Microfiber Composite', 'Reinforced Core'],
     colors: ['Optic Yellow / Deep Blue / Black', 'Custom Winter Color Schemes'],
     customizationOptions: ['League / Club Crest Placement', 'Custom Surface Colorway'],
-    minimumOrderQuantity: '2 Units',
+    minimumOrderQuantity: '50 Units',
     packagingOptions: ['Bulk Pack Export Cartons', 'Retail Display Ready Boxes'],
     leadTime: 'Available upon Quote',
     confidence: 'generic',
@@ -190,7 +190,7 @@ export const products: Product[] = [
       'Designed for competitive tournaments requiring vibrant aesthetics and consistent ball response. Features multi-layer synthetic casing with high shock absorption for responsive touch and strike control.',
     images: [
       {
-        src: '/images/products/football/trionda-seamless-match-ball.jpg',
+        src: '/images/products/football/trionda-seamless-match-ball.png',
         alt: 'Multi-panel seamless tournament ball featuring colorful geometric graphics and sealed seams',
         caption: 'Multi-panel tournament competition ball',
         isPrimary: true,
@@ -204,7 +204,7 @@ export const products: Product[] = [
     materials: ['Textured Synthetic PU', 'Layered Foam Cushion', 'Butyl Valve Core'],
     colors: ['White / Red / Blue / Green Accents', 'Custom Tournament Themes'],
     customizationOptions: ['Full Artwork Sublimation', 'Custom Foil Stamping'],
-    minimumOrderQuantity: '2 Units',
+    minimumOrderQuantity: '50 Units',
     packagingOptions: ['Standard Bulk Export Cartons', 'Custom Individual Boxing'],
     leadTime: 'Available upon Quote',
     confidence: 'generic',
@@ -239,7 +239,7 @@ export const products: Product[] = [
     materials: ['Heavy-Duty TPU / PVC', 'Reinforced Polyester Thread', 'Puncture-Resistant Bladder'],
     colors: ['White / Blue / Red', 'High-Contrast Academy Colorways'],
     customizationOptions: ['Academy Logo Printing', 'Custom Numbering and Batch Codes'],
-    minimumOrderQuantity: '2 Units',
+    minimumOrderQuantity: '50 Units',
     packagingOptions: ['50 Units per Master Carton (Deflated)'],
     leadTime: 'Available upon Quote',
     confidence: 'generic',
@@ -263,13 +263,13 @@ export const products: Product[] = [
       'Engineered for offensive players requiring high maneuverability and sharp repulsion power. The high-modulus carbon frame withstands high string tensions while maintaining structural torsional rigidity.',
     images: [
       {
-        src: '/images/products/badminton/nanoflare-carbon-racket-yellow.jpg',
+        src: '/images/products/badminton/nanoflare-carbon-racket-yellow.png',
         alt: 'High-modulus carbon badminton racket with yellow and black isometric frame on dark wood surface',
         caption: 'High-modulus carbon graphite frame in yellow and black',
         isPrimary: true,
       },
       {
-        src: '/images/products/badminton/nanoflare-isometric-frame.jpg',
+        src: '/images/products/badminton/nanoflare-isometric-frame.png',
         alt: 'Close-up of unstrung isometric badminton racket head frame showing grommet channels',
         caption: 'Isometric frame profile with precision grommets',
       },
@@ -288,7 +288,7 @@ export const products: Product[] = [
       'Branded Grip Wrap & Butt Cap Embossing',
       'Custom Zippered Racket Bags',
     ],
-    minimumOrderQuantity: '2 Units',
+    minimumOrderQuantity: '50 Units',
     packagingOptions: [
       'Individual Padded Zippered Bag',
       'Master Export Carton (25-50 Rackets with Bubble Protection)',
@@ -321,13 +321,13 @@ export const products: Product[] = [
       'A versatile competition series built for tournament players and club equipment rosters. Offers consistent power transfer through an integrated internal T-joint that prevents frame flutter during high-velocity smashes.',
     images: [
       {
-        src: '/images/products/badminton/tournament-carbon-rackets-multi.jpg',
+        src: '/images/products/badminton/tournament-carbon-rackets-multi.png',
         alt: 'Lineup of multiple tournament carbon badminton rackets with protective shaft covers and grip wraps',
         caption: 'Tournament carbon racket models staged with protective wraps',
         isPrimary: true,
       },
       {
-        src: '/images/products/badminton/isometric-strung-racket-cover.jpg',
+        src: '/images/products/badminton/isometric-strung-racket-cover.png',
         alt: 'Strung tournament badminton racket with full zippered padded carry case',
         caption: 'Includes padded full-length zippered cover',
       },
@@ -341,7 +341,7 @@ export const products: Product[] = [
     materials: ['Carbon Composite', 'Durable Nylon Grommets', 'Synthetic Grip'],
     colors: ['Flame Red / Black', 'Ice Blue / Silver', 'Custom Palette on Request'],
     customizationOptions: ['Custom Shaft Graphics', 'Custom Logo on Cover Case'],
-    minimumOrderQuantity: '2 Units',
+    minimumOrderQuantity: '50 Units',
     packagingOptions: ['Master Export Cartons (Reinforced Corrugated)'],
     leadTime: 'Available upon Quote',
     confidence: 'generic',
@@ -361,13 +361,13 @@ export const products: Product[] = [
       'Engineered specifically to survive high-frequency club and school training use. Features a reinforced frame capable of resisting clash damage while remaining light enough for junior and adult learners.',
     images: [
       {
-        src: '/images/products/badminton/saiwsai-club-racket-blue.jpg',
+        src: '/images/products/badminton/saiwsai-club-racket-blue.png',
         alt: 'Club training badminton racket in royal blue with lime green zippered carry case',
         caption: 'Durable club training racket with full carry bag',
         isPrimary: true,
       },
       {
-        src: '/images/products/badminton/vse-strung-racket-padded-cover.jpg',
+        src: '/images/products/badminton/vse-strung-racket-padded-cover.png',
         alt: 'Strung badminton racket with padded geometric print cover',
         caption: 'Padded carry case with shoulder strap',
       },
@@ -381,7 +381,7 @@ export const products: Product[] = [
     materials: ['Carbon-Alloy Hybrid', 'Steel/Carbon Composite Shaft', 'Cushioned Grip'],
     colors: ['Royal Blue / White', 'Lime Green / Black', 'Custom Colors'],
     customizationOptions: ['School / Academy Name Silkscreen', 'Custom Color Accents'],
-    minimumOrderQuantity: '2 Units',
+    minimumOrderQuantity: '50 Units',
     packagingOptions: ['Bulk Pack Cartons (50 units per master)'],
     leadTime: 'Available upon Quote',
     confidence: 'generic',
@@ -398,16 +398,16 @@ export const products: Product[] = [
     shortDescription:
       'Power-oriented offensive badminton racket with reinforced frame dynamics, complete with full zippered carry case.',
     description:
-      'Built for attacking singles and rear-court doubles players who demand steep downward smash angles. The stiff shaft design transfers arm velocity directly through the shuttlecock with minimal energy loss.',
+      'Built for attacking singles and rear-court doubles players who demand steep downward smash angles. The stiff shaft design transfers arm velocity directly into high-speed smashes with minimal energy loss.',
     images: [
       {
-        src: '/images/products/badminton/carbon-graphite-offensive-racket.jpg',
+        src: '/images/products/badminton/carbon-graphite-offensive-racket.png',
         alt: 'Offensive power badminton racket with full zippered protective cover',
         caption: 'Power-oriented offensive frame with matching carry bag',
         isPrimary: true,
       },
       {
-        src: '/images/products/badminton/carbon-racket-shaft-detail.jpg',
+        src: '/images/products/badminton/carbon-racket-shaft-detail.png',
         alt: 'Macro view of the carbon racket shaft showing multi-color paint and flex profile',
         caption: 'Slim carbon flex shaft with precision graphics',
       },
@@ -421,7 +421,7 @@ export const products: Product[] = [
     materials: ['Carbon Composite Matrix', 'Synthetic Wrap', 'Protective Polymer Grommets'],
     colors: ['High-Contrast Orange / Black', 'Custom Brand Finishes'],
     customizationOptions: ['Custom Weight Distribution', 'Custom Grip Printing'],
-    minimumOrderQuantity: '2 Units',
+    minimumOrderQuantity: '50 Units',
     packagingOptions: ['Individual Sleeve + 30-Pack Master Export Carton'],
     leadTime: 'Available upon Quote',
     confidence: 'generic',
@@ -436,19 +436,19 @@ export const products: Product[] = [
     category: 'badminton',
     subcategory: 'Racket Sets',
     shortDescription:
-      'Complete two-player badminton set including two factory-strung rackets, full zippered shoulder bag, and training shuttlecock.',
+      'Complete two-player badminton set including two factory-strung rackets and full zippered shoulder bag.',
     description:
-      'An ideal turnkey package for institutions, school athletic departments, sports halls, and retail distributors. Includes two matched strung rackets, high-visibility nylon shuttlecock, and full-length protective zipper bag.',
+      'An ideal turnkey package for institutions, school athletic departments, sports halls, and retail distributors. Includes two matched strung rackets and full-length protective zipper bag.',
     images: [
       {
-        src: '/images/products/badminton/shuttlecock-nylon-packaging.jpg',
-        alt: 'Twin badminton racket set with full-length orange zippered carry bag and yellow training shuttlecock',
+        src: '/images/products/badminton/shuttlecock-nylon-packaging.png',
+        alt: 'Twin badminton racket set with full-length orange zippered carry bag',
         caption: 'Complete twin racket set with shoulder-strap carry bag',
         isPrimary: true,
       },
     ],
     specifications: {
-      'Set Package': '2 Strung Rackets + Carry Bag + Shuttlecock',
+      'Set Package': '2 Strung Rackets + Full Zippered Carry Bag',
       'Frame Construction': 'Reinforced Alloy / Composite Frame',
       'Grip Wrap': 'Ergonomic Two-Tone Grip Wrap',
       'Carry Bag': 'Full-Length Heavy-Duty Zipper Bag',
@@ -460,13 +460,13 @@ export const products: Product[] = [
       'Custom Racket Decals',
       'Master Carton Packaging',
     ],
-    minimumOrderQuantity: '2 Units',
+    minimumOrderQuantity: '50 Units',
     packagingOptions: ['Master Export Carton (20-30 Sets per Carton)'],
     leadTime: 'Available upon Quote',
     confidence: 'generic',
     seoTitle: 'Twin Badminton Racket Set Wholesale Supplier & Export',
     seoDescription:
-      'Direct supplier of complete two-player badminton sets. Includes two strung rackets, durable zippered carry bag, and training shuttlecock.',
+      'Direct supplier of complete two-player badminton sets. Includes two strung rackets and durable zippered carry bag.',
   },
 ];
 
@@ -485,6 +485,13 @@ export function getProductBySlug(category: 'football' | 'badminton', slug: strin
 
 export function getFeaturedProducts(limit = 4): Product[] {
   return products.slice(0, limit);
+}
+
+export function getTop6Models(): Product[] {
+  const topIds = ['fb-01', 'fb-02', 'fb-04', 'bm-01', 'bm-02', 'bm-04'];
+  return topIds
+    .map((id) => products.find((p) => p.id === id))
+    .filter((p): p is Product => Boolean(p));
 }
 
 export function validateAllProducts() {

@@ -10,12 +10,6 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <div className="w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-      <nav className="flex items-center gap-2 text-xs font-mono uppercase text-slate-400 mb-6">
-        <Link href="/" className="hover:text-primary transition-colors">Home</Link>
-        <span>/</span>
-        <span className="text-primary font-semibold">Privacy Policy</span>
-      </nav>
-
       <h1 className="font-headline font-bold text-3xl uppercase tracking-tight text-primary mb-6">
         B2B Commercial Privacy Policy
       </h1>

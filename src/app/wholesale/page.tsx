@@ -8,7 +8,7 @@ import { Icons } from '@/components/ui/Icons';
 export const metadata: Metadata = {
   title: 'Wholesale & Global Export Terms | Elvantis Global',
   description:
-    'Commercial export terms from Elvantis Global: supported Incoterms (FOB, CIF, DDP), container loading, MOQ from 2 units, and quality inspection support.',
+    'Commercial export terms from Elvantis Global: supported Incoterms (FOB, CIF, DDP), container loading, MOQ from 50 units, and quality inspection support.',
 };
 
 export default function WholesalePage() {
@@ -17,19 +17,13 @@ export default function WholesalePage() {
       {/* Banner */}
       <section className="w-full bg-slate-950 text-white py-12 sm:py-16 border-b border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <nav className="flex items-center gap-2 text-xs font-mono uppercase text-slate-400 mb-4">
-            <Link href="/" className="hover:text-white transition-colors">Home</Link>
-            <span>/</span>
-            <span className="text-white font-semibold">Wholesale</span>
-          </nav>
-
           <div className="max-w-3xl flex flex-col gap-3">
             <Badge variant="emerald" className="self-start">WHOLESALE EXPORT</Badge>
             <h1 className="font-headline font-bold text-3xl sm:text-5xl uppercase tracking-tight text-white leading-tight">
               Export Terms &amp; Wholesale Supply
             </h1>
             <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-              Export supply from Elvantis Global for international distributors, clubs, and sports brands with order quantities starting from 2 units.
+              Export supply from Elvantis Global for international distributors, clubs, and sports brands with order quantities starting from 50 units.
             </p>
           </div>
         </div>
@@ -69,7 +63,7 @@ export default function WholesalePage() {
             <ul className="text-xs sm:text-sm text-on-surface-variant flex flex-col gap-2 pt-2">
               <li className="flex items-center gap-2">
                 <Icons.Check className="w-4 h-4 text-secondary shrink-0" />
-                <span><strong>Sample Order:</strong> MOQ from 2 Units</span>
+                <span><strong>Sample Order:</strong> MOQ from 50 Units</span>
               </li>
               <li className="flex items-center gap-2">
                 <Icons.Check className="w-4 h-4 text-secondary shrink-0" />

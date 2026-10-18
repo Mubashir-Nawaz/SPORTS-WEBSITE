@@ -58,7 +58,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         <div className="pt-3 border-t border-outline-variant flex items-center justify-between gap-2">
           <div className="text-xs font-mono">
             <span className="opacity-60 block text-[10px] uppercase">MOQ</span>
-            <span className="font-bold text-secondary">2 Units</span>
+            <span className="font-bold text-secondary">{product.minimumOrderQuantity || '50 Units'}</span>
           </div>
 
           <div className="flex items-center gap-1.5">

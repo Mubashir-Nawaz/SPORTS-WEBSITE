@@ -1,12 +1,11 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Product } from '@/data/schema';
 import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
-import { Placeholder } from '@/components/ui/Placeholder';
 import { ProductCard } from '@/components/ProductCard';
 import { ProductJsonLd, BreadcrumbJsonLd, FAQJsonLd } from '@/components/seo/JsonLd';
 import { Icons } from '@/components/ui/Icons';
@@ -21,8 +20,47 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
   relatedProducts,
 }) => {
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
+  const [isZoomed, setIsZoomed] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [zoomPos, setZoomPos] = useState({ x: 50, y: 50 });
   const activeImage = product.images[selectedImageIndex] || product.images[0];
   const quoteUrl = `/contact?product=${encodeURIComponent(product.name)}&sku=${product.id}&category=${product.category}`;
+
+  useEffect(() => {
+    if (!isModalOpen) return;
+    document.body.style.overflow = 'hidden';
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsModalOpen(false);
+      if (e.key === 'ArrowRight' && product.images.length > 1) {
+        setSelectedImageIndex((prev) => (prev + 1) % product.images.length);
+      }
+      if (e.key === 'ArrowLeft' && product.images.length > 1) {
+        setSelectedImageIndex((prev) => (prev - 1 + product.images.length) % product.images.length);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isModalOpen, product.images.length]);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (typeof window !== 'undefined' && !window.matchMedia('(hover: hover)').matches) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+    const y = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+    setZoomPos({ x, y });
+  };
+
+  const handleMouseEnter = () => {
+    if (typeof window !== 'undefined' && !window.matchMedia('(hover: hover)').matches) return;
+    setIsZoomed(true);
+  };
+  const handleMouseLeave = () => {
+    setIsZoomed(false);
+    setZoomPos({ x: 50, y: 50 });
+  };
 
   const breadcrumbs = [
     { name: 'Home', url: '/' },
@@ -36,20 +74,16 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
       <BreadcrumbJsonLd items={breadcrumbs} />
       {product.faq && product.faq.length > 0 && <FAQJsonLd faq={product.faq} />}
 
-      {/* Top Breadcrumbs & SKU Bar */}
+      {/* Top SKU & Category Bar */}
       <section className="w-full bg-surface-container-low border-b border-outline-variant py-3 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono">
-          <nav className="flex items-center gap-2 uppercase text-on-surface-variant flex-wrap">
-            <Link href="/" className="hover:text-primary transition-colors">Home</Link>
-            <span>/</span>
-            <Link href={`/${product.category}`} className="hover:text-primary transition-colors capitalize">
-              {product.category}
-            </Link>
-            <span>/</span>
-            <span className="text-primary font-semibold truncate max-w-[200px] sm:max-w-none">
-              {product.name}
-            </span>
-          </nav>
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-3 text-xs font-mono">
+          <Link
+            href={`/${product.category}`}
+            className="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1.5 uppercase font-medium"
+          >
+            <Icons.ArrowRight className="w-3.5 h-3.5 rotate-180" />
+            <span>Back to {product.category}</span>
+          </Link>
 
           <div className="flex items-center gap-3 shrink-0">
             <div className="flex items-center gap-1.5 bg-surface-container-lowest px-2.5 py-1 rounded border border-outline-variant">
@@ -66,25 +100,64 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
       {/* Main Product Overview */}
       <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          {/* Left Column: Gallery with Smooth Hover Zoom */}
+          {/* Left Column: Gallery with Cursor-Tracking Interactive Hover Zoom */}
           <div className="lg:col-span-7 flex flex-col gap-4">
-            <div className="group relative w-full aspect-square bg-surface-container-lowest border border-outline-variant rounded overflow-hidden shadow-xs flex items-center justify-center p-2 sm:p-4">
-              <Image
-                src={activeImage.src}
-                alt={activeImage.alt}
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 55vw"
-                className="object-contain p-2 transition-transform duration-500 ease-out group-hover:scale-[1.08]"
-              />
-              <div className="absolute top-4 left-4 z-10">
+            <div
+              className="relative w-full aspect-square bg-surface-container-lowest border border-outline-variant rounded overflow-hidden shadow-xs flex items-center justify-center p-2 sm:p-4 cursor-pointer sm:cursor-crosshair select-none"
+              onClick={() => setIsModalOpen(true)}
+              onMouseMove={handleMouseMove}
+              onMouseEnter={handleMouseEnter}
+              onMouseLeave={handleMouseLeave}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setIsModalOpen(true);
+                }
+              }}
+              aria-label="Inspect product image full size"
+            >
+              <div
+                className="relative w-full h-full transition-transform duration-100 ease-out will-change-transform flex items-center justify-center"
+                style={{
+                  transformOrigin: `${zoomPos.x}% ${zoomPos.y}%`,
+                  transform: isZoomed ? 'scale(2.2)' : 'scale(1)',
+                }}
+              >
+                <Image
+                  src={activeImage.src}
+                  alt={activeImage.alt}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 55vw"
+                  className="object-contain p-2 pointer-events-none select-none"
+                />
+              </div>
+
+              <div className="absolute top-4 left-4 z-10 pointer-events-none">
                 <span className="px-2.5 py-1 text-xs font-mono uppercase font-bold bg-primary text-on-primary rounded shadow-xs">
                   {product.subcategory}
                 </span>
               </div>
-              <div className="absolute bottom-3 right-3 bg-surface-container-lowest/80 backdrop-blur-xs px-2.5 py-1 rounded border border-outline-variant text-[11px] font-mono text-on-surface-variant flex items-center gap-1.5 pointer-events-none opacity-80 group-hover:opacity-100 transition-opacity">
-                <Icons.ZoomIn className="w-3.5 h-3.5" />
-                <span>Hover to zoom</span>
+
+              {/* Responsive Zoom & Inspect Badges */}
+              <div className="absolute bottom-3 right-3 z-10 flex items-center gap-2">
+                {/* Desktop hover badge */}
+                <div
+                  className={`hidden sm:flex items-center gap-1.5 bg-surface-container-lowest/90 backdrop-blur-xs px-2.5 py-1 rounded border border-outline-variant text-[11px] font-mono text-on-surface-variant pointer-events-none transition-opacity ${
+                    isZoomed ? 'opacity-40' : 'opacity-90'
+                  }`}
+                >
+                  <Icons.ZoomIn className="w-3.5 h-3.5" />
+                  <span>{isZoomed ? 'Move cursor to inspect details' : 'Hover to zoom • Click to expand'}</span>
+                </div>
+
+                {/* Mobile tap badge */}
+                <span className="sm:hidden flex items-center gap-1.5 bg-primary text-on-primary px-3 py-1.5 rounded shadow-sm text-xs font-mono font-semibold">
+                  <Icons.ZoomIn className="w-3.5 h-3.5" />
+                  <span>Tap to expand</span>
+                </span>
               </div>
             </div>
 
@@ -96,11 +169,10 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                     key={img.src}
                     type="button"
                     onClick={() => setSelectedImageIndex(idx)}
-                    className={`relative aspect-square rounded overflow-hidden border transition-all cursor-pointer bg-surface-container-lowest p-1 ${
-                      selectedImageIndex === idx
+                    className={`relative aspect-square rounded overflow-hidden border transition-all cursor-pointer bg-surface-container-lowest p-1 ${selectedImageIndex === idx
                         ? 'border-primary ring-2 ring-primary/20'
                         : 'border-outline-variant hover:border-slate-400 opacity-70 hover:opacity-100'
-                    }`}
+                      }`}
                   >
                     <Image
                       src={img.src}
@@ -133,7 +205,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
             <div className="grid grid-cols-2 gap-3 p-4 bg-surface-container-low rounded border border-outline-variant font-mono text-xs">
               <div>
                 <span className="opacity-70 block text-[10px] uppercase">MOQ</span>
-                <span className="font-bold text-secondary text-sm">2 Units</span>
+                <span className="font-bold text-secondary text-sm">50 Units</span>
               </div>
               <div>
                 <span className="opacity-70 block text-[10px] uppercase">Lead Time</span>
@@ -171,11 +243,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                           {key}
                         </td>
                         <td className="py-2 px-3 text-primary font-bold w-1/2">
-                          {val.includes('[CONFIRM') ? (
-                            <Placeholder label={val.replace(/\[|\]/g, '')} />
-                          ) : (
-                            val
-                          )}
+                          {val}
                         </td>
                       </tr>
                     ))}
@@ -291,6 +359,116 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
           </div>
         </section>
       )}
+
+      {/* Fullscreen Lightbox Modal for Ultra-Smooth Inspection (Desktop & Mobile) */}
+{
+  isModalOpen && (
+    <div
+      className="fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex flex-col justify-between p-3 sm:p-6"
+      onClick={() => setIsModalOpen(false)}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Full-screen image inspector"
+    >
+      {/* Modal Header */}
+      <div
+        className="w-full max-w-7xl mx-auto flex items-center justify-between gap-4 text-white pb-3 border-b border-white/10"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-center gap-3">
+          <span className="font-headline font-bold text-sm sm:text-base uppercase tracking-tight text-white">
+            {product.name}
+          </span>
+          <span className="text-xs font-mono text-slate-400 bg-white/10 px-2 py-0.5 rounded">
+            {selectedImageIndex + 1} / {product.images.length}
+          </span>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setIsModalOpen(false)}
+          className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
+          aria-label="Close fullscreen view"
+        >
+          <Icons.Close className="w-5 h-5" />
+        </button>
+      </div>
+
+      {/* Modal Main Image Stage */}
+      <div
+        className="relative flex-1 w-full max-w-5xl mx-auto my-3 sm:my-6 flex items-center justify-center"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Previous Button */}
+        {product.images.length > 1 && (
+          <button
+            type="button"
+            onClick={() =>
+              setSelectedImageIndex((prev) => (prev - 1 + product.images.length) % product.images.length)
+            }
+            className="absolute left-2 sm:left-4 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/60 hover:bg-black/90 text-white border border-white/20 flex items-center justify-center transition-all cursor-pointer shadow-lg active:scale-95"
+            aria-label="Previous image"
+          >
+            <Icons.ArrowRight className="w-5 h-5 rotate-180" />
+          </button>
+        )}
+
+        {/* Center High-Resolution Image */}
+        <div className="relative w-full h-full max-h-[75vh] flex items-center justify-center select-none">
+          <Image
+            src={activeImage.src}
+            alt={activeImage.alt}
+            fill
+            sizes="100vw"
+            priority
+            className="object-contain p-2"
+          />
+        </div>
+
+        {/* Next Button */}
+        {product.images.length > 1 && (
+          <button
+            type="button"
+            onClick={() =>
+              setSelectedImageIndex((prev) => (prev + 1) % product.images.length)
+            }
+            className="absolute right-2 sm:right-4 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/60 hover:bg-black/90 text-white border border-white/20 flex items-center justify-center transition-all cursor-pointer shadow-lg active:scale-95"
+            aria-label="Next image"
+          >
+            <Icons.ArrowRight className="w-5 h-5" />
+          </button>
+        )}
+      </div>
+
+      {/* Modal Footer: Thumbnails and Caption */}
+      <div
+        className="w-full max-w-4xl mx-auto flex flex-col items-center gap-3 pt-2"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {product.images.length > 1 && (
+          <div className="flex items-center gap-2 overflow-x-auto p-1 max-w-full">
+            {product.images.map((img, idx) => (
+              <button
+                key={img.src}
+                type="button"
+                onClick={() => setSelectedImageIndex(idx)}
+                className={`relative w-14 h-14 sm:w-16 sm:h-16 rounded overflow-hidden border-2 transition-all shrink-0 cursor-pointer bg-slate-900 ${selectedImageIndex === idx
+                    ? 'border-[#3D8FE0] scale-105'
+                    : 'border-white/20 opacity-60 hover:opacity-100'
+                  }`}
+              >
+                <Image src={img.src} alt={img.alt} fill sizes="64px" className="object-contain p-1" />
+              </button>
+            ))}
+          </div>
+        )}
+        <p className="text-xs font-mono text-slate-400 text-center">
+          {activeImage.alt}
+        </p>
+      </div>
     </div>
+  )
+}
+    </div >
   );
 };

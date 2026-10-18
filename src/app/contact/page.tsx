@@ -13,14 +13,6 @@ export default function ContactPage() {
   return (
     <div className="w-full flex flex-col py-8 sm:py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-2xl mx-auto w-full flex flex-col gap-6">
-        {/* Navigation Breadcrumbs */}
-        <nav className="flex items-center gap-2 text-xs font-mono uppercase text-on-surface-variant">
-          <Link href="/" className="hover:text-primary transition-colors">
-            Home
-          </Link>
-          <span>/</span>
-          <span className="text-primary font-semibold">Request a Quote</span>
-        </nav>
 
         {/* Clean Header */}
         <div className="flex flex-col gap-2">
@@ -28,7 +20,7 @@ export default function ContactPage() {
             Request a Commercial Quote
           </h1>
           <p className="text-sm sm:text-base text-on-surface-variant">
-            Submit your product and quantity requirements (MOQ: 2 Units). We will review and provide itemized export pricing.
+            Submit your product and quantity requirements (MOQ: 50 Units). We will review and provide itemized export pricing.
           </p>
         </div>
 

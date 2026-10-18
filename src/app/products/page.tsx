@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { products } from '@/data/products';
 import { ProductCatalogView } from '@/components/ProductCatalogView';
 import { Button } from '@/components/ui/Button';
-import { Badge } from '@/components/ui/Badge';
 
 export const metadata: Metadata = {
   title: 'Full Product Catalog | Elvantis Global',
@@ -15,22 +14,15 @@ export const metadata: Metadata = {
 export default function ProductsPage() {
   return (
     <div className="w-full flex flex-col">
-      {/* Breadcrumbs & Header Banner */}
-      <section className="w-full bg-surface-container-lowest border-b border-outline-variant py-8 sm:py-12">
+      {/* Header Banner */}
+      <section className="w-full bg-surface-container-lowest border-b border-outline-variant py-4 sm:py-6">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <nav className="flex items-center gap-2 text-xs font-mono uppercase text-on-surface-variant mb-4">
-            <Link href="/" className="hover:text-primary transition-colors">Home</Link>
-            <span>/</span>
-            <span className="text-primary font-semibold">All Products</span>
-          </nav>
-
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="max-w-2xl">
-              <Badge variant="emerald" className="mb-3">PRODUCT CATALOG</Badge>
-              <h1 className="font-headline font-bold text-3xl sm:text-4xl lg:text-5xl uppercase tracking-tight text-primary">
+              <h1 className="font-headline font-bold text-2xl sm:text-3xl lg:text-4xl uppercase tracking-tight text-primary">
                 Wholesale Sports Equipment
               </h1>
-              <p className="text-sm sm:text-base text-on-surface-variant mt-3 leading-relaxed">
+              <p className="text-xs sm:text-sm text-on-surface-variant mt-2 leading-relaxed">
                 Wholesale export supply of match footballs, carbon graphite badminton rackets, and tournament gear for international distributors, clubs, and sports brands.
               </p>
             </div>
@@ -45,7 +37,7 @@ export default function ProductsPage() {
       </section>
 
       {/* Main Interactive Product Catalog with Search & Category Filters */}
-      <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+      <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-12 sm:pb-16">
         <Suspense fallback={<div className="p-12 text-center font-mono text-sm">Loading catalog...</div>}>
           <ProductCatalogView initialProducts={products} />
         </Suspense>

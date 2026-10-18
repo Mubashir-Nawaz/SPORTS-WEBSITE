@@ -4,10 +4,11 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { HeroMontage } from '@/components/HeroMontage';
 import { ProductCard } from '@/components/ProductCard';
+import { ProductSwipeReel } from '@/components/ProductSwipeReel';
 import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
 import { Icons } from '@/components/ui/Icons';
-import { getFeaturedProducts } from '@/data/products';
+import { getTop6Models } from '@/data/products';
 
 export const metadata: Metadata = {
   title: 'Elvantis Global | Premium Footballs & Badmintons — Wholesale Export',
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
-  const featured = getFeaturedProducts(4);
+  const top6Models = getTop6Models();
 
   return (
     <div className="w-full flex flex-col">
@@ -51,15 +52,12 @@ export default function Home() {
           >
             <div className="relative w-full aspect-[16/10] bg-slate-50 dark:bg-slate-900/60 p-6 flex items-center justify-center border-b border-outline-variant overflow-hidden">
               <Image
-                src="/images/products/football/speedshell-textured-match-ball.jpg"
+                src="/images/products/football/speedshell-textured-match-ball.png"
                 alt="Seamless thermal-bonded match football"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-contain p-4 group-hover:scale-108 transition-transform duration-500 ease-out"
               />
-              <div className="absolute top-4 left-4">
-                <Badge variant="charcoal">CATEGORY 01</Badge>
-              </div>
             </div>
 
             <div className="p-6 flex items-center justify-between">
@@ -84,15 +82,12 @@ export default function Home() {
           >
             <div className="relative w-full aspect-[16/10] bg-slate-50 dark:bg-slate-900/60 p-6 flex items-center justify-center border-b border-outline-variant overflow-hidden">
               <Image
-                src="/images/products/badminton/nanoflare-carbon-racket-yellow.jpg"
+                src="/images/products/badminton/nanoflare-carbon-racket-yellow.png"
                 alt="High-modulus carbon graphite badminton racket"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-contain p-4 group-hover:scale-108 transition-transform duration-500 ease-out"
               />
-              <div className="absolute top-4 left-4">
-                <Badge variant="charcoal">CATEGORY 02</Badge>
-              </div>
             </div>
 
             <div className="p-6 flex items-center justify-between">
@@ -101,7 +96,7 @@ export default function Home() {
                   Badminton Equipment
                 </h3>
                 <p className="text-xs sm:text-sm text-on-surface-variant mt-1">
-                  Carbon graphite frames, tournament shuttlecocks, and protective racket bags.
+                  Carbon graphite frames, tournament sets, and protective racket bags.
                 </p>
               </div>
               <span className="w-10 h-10 rounded-full bg-surface-container-low border border-outline-variant flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-all shrink-0">
@@ -112,32 +107,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 3. Featured Wholesale Products */}
+      {/* 3. Featured Top 6 Models Swipe Reel */}
       <section className="w-full bg-surface-container-lowest border-y border-outline-variant py-12 sm:py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-outline-variant">
-            <div>
-              <span className="text-xs font-mono text-secondary uppercase font-bold tracking-wider">
-                FEATURED PRODUCTS
-              </span>
-              <h2 className="font-headline font-bold text-2xl sm:text-3xl uppercase tracking-tight text-primary mt-1">
-                Popular Wholesale Models
-              </h2>
-            </div>
-            <Link
-              href="/products"
-              className="text-xs sm:text-sm font-headline font-bold text-primary hover:text-secondary uppercase inline-flex items-center gap-1"
-            >
-              <span>View All Models</span>
-              <span>→</span>
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {featured.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <ProductSwipeReel products={top6Models} />
         </div>
       </section>
 
@@ -273,7 +246,7 @@ export default function Home() {
             Request a Wholesale Quote
           </h2>
           <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-xl">
-            Send your required products and quantities (MOQ: 2 Units) for an itemized export quotation.
+            Send your required products and quantities (MOQ: 50 Units) for an itemized export quotation.
           </p>
 
           <Button href="/contact" variant="white" size="lg" className="font-bold shadow-xl">

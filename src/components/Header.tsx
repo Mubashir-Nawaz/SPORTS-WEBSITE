@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/Button';
 import { ThemeToggle } from '@/components/ThemeToggle';
@@ -65,25 +66,33 @@ export const Header: React.FC = () => {
   return (
     <>
       <header className="fixed top-0 left-0 w-full z-40 bg-surface-container-lowest/95 backdrop-blur-md border-b border-outline-variant transition-colors duration-200">
-        <div className="max-w-7xl mx-auto h-20 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
-          {/* Logo / Brand */}
-          <Link href="/" className="flex items-center gap-2.5 group shrink-0">
-            <div className="w-9 h-9 bg-primary text-on-primary rounded flex items-center justify-center font-bold text-lg tracking-tight group-hover:opacity-90 transition-colors">
-              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-              </svg>
-            </div>
-            <div className="flex flex-col">
-              <span className="font-headline font-bold text-lg tracking-tight uppercase text-primary leading-tight">
-                ELVANTIS<span className="text-secondary ml-1">GLOBAL</span>
-              </span>
-              <span className="text-[10px] font-mono uppercase tracking-wider text-on-surface-variant leading-none">
-                Footballs &amp; Badmintons
-              </span>
-            </div>
+        <div className="max-w-7xl mx-auto h-16 sm:h-[68px] px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-4">
+          {/* Official Elvantis Brand Logo */}
+          <Link
+            href="/"
+            className="flex items-center group shrink-0"
+            onClick={() => setMobileMenuOpen(false)}
+            aria-label="Elvantis Global"
+          >
+            <Image
+              src="/logo/elvantis_horizontal_color.svg"
+              alt="Elvantis Global - Sports Equipment Supplier"
+              width={160}
+              height={40}
+              priority
+              className="h-8 sm:h-9 w-auto object-contain dark:hidden"
+            />
+            <Image
+              src="/logo/elvantis_horizontal_reverse.svg"
+              alt="Elvantis Global - Sports Equipment Supplier"
+              width={160}
+              height={40}
+              priority
+              className="h-8 sm:h-9 w-auto object-contain hidden dark:block"
+            />
           </Link>
 
-          {/* Desktop Navigation */}
+          {/* Desktop Navigation (large screens only) */}
           <nav className="hidden xl:flex items-center gap-6" aria-label="Main navigation">
             {navLinks.map((link) => {
               const active = isActive(link.href);
@@ -91,11 +100,10 @@ export const Header: React.FC = () => {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`text-sm font-medium py-1 transition-colors relative ${
-                    active
+                  className={`text-sm font-medium py-1 transition-colors relative ${active
                       ? 'text-primary font-semibold'
                       : 'text-on-surface-variant hover:text-primary'
-                  }`}
+                    }`}
                 >
                   {link.label}
                   {active && (
@@ -106,14 +114,8 @@ export const Header: React.FC = () => {
             })}
           </nav>
 
-          {/* Header Action Buttons & Theme Switcher */}
-          <div className="flex items-center gap-2.5 sm:gap-3">
-            {/* MOQ Pill */}
-            <div className="hidden lg:flex items-center gap-1.5 px-2.5 py-1 text-xs font-mono text-on-surface-variant bg-surface-container-low rounded border border-outline-variant">
-              <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
-              <span>MOQ: 2 Units</span>
-            </div>
-
+          {/* Header Action Controls */}
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             {/* Quick Search Toggle */}
             <div className="relative">
               {searchOpen ? (
@@ -122,14 +124,14 @@ export const Header: React.FC = () => {
                     type="text"
                     value={searchVal}
                     onChange={(e) => setSearchVal(e.target.value)}
-                    placeholder="Search equipment..."
+                    placeholder="Search..."
                     autoFocus
-                    className="w-40 sm:w-56 h-9 px-3 text-xs bg-surface-container-low border border-primary rounded text-primary focus:outline-none"
+                    className="w-32 xs:w-44 sm:w-56 h-8 sm:h-9 px-2 sm:px-3 text-xs bg-surface-container-low border border-primary rounded text-primary focus:outline-none"
                   />
                   <button
                     type="button"
                     onClick={() => setSearchOpen(false)}
-                    className="p-1.5 text-on-surface-variant hover:text-primary cursor-pointer"
+                    className="p-1 text-on-surface-variant hover:text-primary cursor-pointer"
                     aria-label="Close search"
                   >
                     <Icons.Close className="w-4 h-4" />
@@ -139,7 +141,7 @@ export const Header: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setSearchOpen(true)}
-                  className="p-2 rounded border border-outline-variant bg-surface-container-low hover:bg-surface-container text-on-surface transition-colors cursor-pointer flex items-center justify-center"
+                  className="p-1.5 sm:p-2 rounded border border-outline-variant bg-surface-container-low hover:bg-surface-container text-on-surface transition-colors cursor-pointer flex items-center justify-center"
                   aria-label="Search products"
                   title="Search products"
                 >
@@ -151,99 +153,134 @@ export const Header: React.FC = () => {
             {/* Theme Toggle Button (Light / Dark) */}
             <ThemeToggle />
 
-            {/* Quote CTA */}
-            <Button href="/contact" variant="primary" size="sm" className="hidden sm:inline-flex whitespace-nowrap">
-              Request a Quote
-            </Button>
+            {/* Quote CTA for Medium & Desktop */}
+            <div className="hidden md:block">
+              <Button href="/contact" variant="primary" size="sm" className="whitespace-nowrap">
+                Request a Quote
+              </Button>
+            </div>
 
-            {/* Mobile Hamburger Toggle */}
+            {/* Mobile Hamburger Toggle Button (ALWAYS visible on screens < xl) */}
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="xl:hidden p-2 text-primary hover:bg-surface-container rounded transition-colors cursor-pointer"
+              className="xl:hidden p-1.5 sm:p-2 text-primary hover:bg-surface-container-low rounded border border-outline-variant transition-colors cursor-pointer flex items-center justify-center shrink-0"
               aria-label="Toggle navigation menu"
               aria-expanded={mobileMenuOpen}
             >
               {mobileMenuOpen ? (
-                <Icons.Close className="w-6 h-6" />
+                <Icons.Close className="w-5 h-5 sm:w-6 sm:h-6" />
               ) : (
-                <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-                </svg>
+                <Icons.Menu className="w-5 h-5 sm:w-6 sm:h-6" />
               )}
             </button>
           </div>
         </div>
       </header>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Drawer (Accessible, Full Screen / Overlay) */}
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-50 xl:hidden" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
           {/* Backdrop */}
           <div
-            className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity"
+            className="fixed inset-0 bg-slate-950/70 backdrop-blur-sm transition-opacity"
             onClick={() => setMobileMenuOpen(false)}
           />
 
           {/* Drawer content */}
-          <div className="fixed top-20 right-0 w-full max-w-sm h-[calc(100vh-5rem)] bg-surface-container-lowest border-l border-outline-variant p-6 flex flex-col justify-between overflow-y-auto shadow-xl">
-            <div className="flex flex-col gap-3">
-              {/* Mobile Search */}
-              <form onSubmit={handleSearchSubmit} className="flex items-center gap-2 mb-2">
+          <div className="fixed top-16 sm:top-20 right-0 w-full max-w-sm h-[calc(100vh-4rem)] sm:h-[calc(100vh-5rem)] bg-surface-container-lowest border-l border-outline-variant p-5 sm:p-6 flex flex-col justify-between overflow-y-auto shadow-2xl">
+            <div className="flex flex-col gap-4">
+              {/* Mobile Search Bar */}
+              <form onSubmit={handleSearchSubmit} className="flex items-center gap-1.5">
                 <input
                   type="text"
                   value={searchVal}
                   onChange={(e) => setSearchVal(e.target.value)}
-                  placeholder="Search products..."
-                  className="flex-1 h-10 px-3 text-sm bg-surface-container-low border border-outline-variant rounded text-primary focus:outline-none"
+                  placeholder="Search footballs, rackets..."
+                  className="flex-1 h-10 px-3 text-xs bg-surface-container-low border border-outline-variant rounded font-body text-primary focus:outline-none focus:border-primary"
                 />
                 <button
                   type="submit"
-                  className="px-3 h-10 bg-primary text-on-primary rounded text-xs font-mono uppercase font-bold"
+                  className="px-3.5 h-10 bg-primary text-on-primary rounded text-xs font-mono uppercase font-bold hover:opacity-90 transition-opacity"
                 >
                   Search
                 </button>
               </form>
 
-              <span className="text-xs font-mono uppercase tracking-wider text-on-surface-variant">
-                Navigation
-              </span>
-              {navLinks.map((link) => {
-                const active = isActive(link.href);
-                return (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className={`px-3 py-2.5 rounded text-base font-medium transition-colors ${
-                      active
-                        ? 'bg-surface-container-low text-primary font-semibold'
-                        : 'text-on-surface hover:bg-surface-container-low'
-                    }`}
-                  >
-                    {link.label}
-                  </Link>
-                );
-              })}
-            </div>
-
-            <div className="pt-6 border-t border-outline-variant flex flex-col gap-4">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-mono text-on-surface-variant">Color Theme</span>
-                <ThemeToggle />
+              {/* Navigation Section */}
+              <div className="flex flex-col gap-1 pt-2">
+                <span className="text-[11px] font-mono uppercase tracking-wider text-on-surface-variant px-3 pb-1">
+                  Menu Navigation
+                </span>
+                {navLinks.map((link) => {
+                  const active = isActive(link.href);
+                  return (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={`flex items-center justify-between px-3 py-2.5 rounded font-headline text-sm uppercase tracking-wide transition-colors ${active
+                          ? 'bg-surface-container-low text-primary font-bold'
+                          : 'text-on-surface hover:bg-surface-container-low'
+                        }`}
+                    >
+                      <span>{link.label}</span>
+                      <Icons.ChevronRight className="w-3.5 h-3.5 opacity-40" />
+                    </Link>
+                  );
+                })}
               </div>
 
+              {/* Direct Quick Contact Buttons */}
+              <div className="pt-3 border-t border-outline-variant flex flex-col gap-2">
+                <span className="text-[11px] font-mono uppercase tracking-wider text-on-surface-variant px-3">
+                  Direct Inquiries
+                </span>
+                <a
+                  href="https://wa.me/923358020079"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between px-3.5 py-2.5 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 rounded border border-emerald-200 dark:border-emerald-800 text-xs font-mono font-bold"
+                >
+                  <span className="flex items-center gap-2">
+                    <Icons.Phone className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                    <span>WhatsApp: +92 335 8020079</span>
+                  </span>
+                  <Icons.ChevronRight className="w-3.5 h-3.5 opacity-60" />
+                </a>
+
+                <a
+                  href="mailto:maratabnawaz1486@gmail.com"
+                  className="flex items-center justify-between px-3.5 py-2.5 bg-surface-container-low text-primary rounded border border-outline-variant text-xs font-mono font-medium truncate"
+                >
+                  <span className="flex items-center gap-2 truncate">
+                    <Icons.Mail className="w-4 h-4 text-on-surface-variant shrink-0" />
+                    <span className="truncate">maratabnawaz1486@gmail.com</span>
+                  </span>
+                  <Icons.ChevronRight className="w-3.5 h-3.5 opacity-40 shrink-0" />
+                </a>
+              </div>
+            </div>
+
+            {/* Bottom Actions */}
+            <div className="pt-4 border-t border-outline-variant flex flex-col gap-3">
               <Button
                 href="/contact"
                 variant="primary"
                 size="md"
-                className="w-full text-center"
+                className="w-full text-center font-bold"
                 onClick={() => setMobileMenuOpen(false)}
               >
-                Request a Quote
+                Request a Commercial Quote →
               </Button>
-              <div className="text-center font-mono text-xs text-on-surface-variant">
-                Direct B2B Wholesale Export
+
+              <div className="flex items-center justify-between text-xs font-mono text-on-surface-variant px-1">
+                <span>Theme:</span>
+                <ThemeToggle />
+              </div>
+
+              <div className="text-center font-mono text-[10px] uppercase text-on-surface-variant">
+                Elvantis Global • Sialkot Export
               </div>
             </div>
           </div>

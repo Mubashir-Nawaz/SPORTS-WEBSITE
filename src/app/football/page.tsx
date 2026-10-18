@@ -20,20 +20,8 @@ export default function FootballCategoryPage() {
       {/* Category Hero / Header */}
       <section className="w-full bg-slate-950 text-white py-12 sm:py-16 border-b border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <nav className="flex items-center gap-2 text-xs font-mono uppercase text-slate-400 mb-4">
-            <Link href="/" className="hover:text-white transition-colors">Home</Link>
-            <span>/</span>
-            <Link href="/products" className="hover:text-white transition-colors">Products</Link>
-            <span>/</span>
-            <span className="text-white font-semibold">Football Equipment</span>
-          </nav>
-
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-2xl">
-              <div className="flex items-center gap-2 mb-3">
-                <Badge variant="emerald">CATEGORY 01</Badge>
-                <span className="text-xs font-mono text-slate-400">SIALKOT EXPORT</span>
-              </div>
               <h1 className="font-headline font-bold text-3xl sm:text-5xl uppercase tracking-tight text-white leading-tight">
                 Football Equipment
               </h1>
@@ -45,26 +33,6 @@ export default function FootballCategoryPage() {
             <Button href="/contact?category=football" variant="white" size="md" className="font-bold shrink-0">
               Request Football Quote
             </Button>
-          </div>
-
-          {/* Quick Metrics Strip */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 pt-6 border-t border-slate-800 text-xs font-mono text-slate-300">
-            <div className="bg-slate-900/80 p-3 rounded border border-slate-800">
-              <span className="text-slate-400 block text-[10px] uppercase">Seam Tech</span>
-              <span className="text-white font-bold text-sm">Thermal &amp; Hybrid</span>
-            </div>
-            <div className="bg-slate-900/80 p-3 rounded border border-slate-800">
-              <span className="text-slate-400 block text-[10px] uppercase">MOQ</span>
-              <span className="text-secondary font-bold text-sm">2 Units</span>
-            </div>
-            <div className="bg-slate-900/80 p-3 rounded border border-slate-800">
-              <span className="text-slate-400 block text-[10px] uppercase">Sizes</span>
-              <span className="text-white font-bold text-sm">Size 5 &amp; Size 4</span>
-            </div>
-            <div className="bg-slate-900/80 p-3 rounded border border-slate-800">
-              <span className="text-slate-400 block text-[10px] uppercase">Customization</span>
-              <span className="text-white font-bold text-sm">Silk Screen / Pantone</span>
-            </div>
           </div>
         </div>
       </section>

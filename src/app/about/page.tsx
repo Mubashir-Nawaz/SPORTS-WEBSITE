@@ -16,12 +16,6 @@ export default function AboutPage() {
       {/* Banner */}
       <section className="w-full bg-slate-950 text-white py-12 sm:py-16 border-b border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <nav className="flex items-center gap-2 text-xs font-mono uppercase text-slate-400 mb-4">
-            <Link href="/" className="hover:text-white transition-colors">Home</Link>
-            <span>/</span>
-            <span className="text-white font-semibold">About Us</span>
-          </nav>
-
           <div className="max-w-3xl flex flex-col gap-3">
             <Badge variant="emerald" className="self-start">COMPANY OVERVIEW</Badge>
             <h1 className="font-headline font-bold text-3xl sm:text-5xl uppercase tracking-tight text-white leading-tight">
@@ -93,7 +87,7 @@ export default function AboutPage() {
               </div>
               <div>
                 <span className="opacity-70 block uppercase">Minimum Order (MOQ):</span>
-                <span className="font-bold text-secondary">2 Units</span>
+                <span className="font-bold text-secondary">50 Units</span>
               </div>
               <div>
                 <span className="opacity-70 block uppercase">Commercial Terms:</span>

@@ -16,7 +16,7 @@ This file contains only verified business facts confirmed by the owner. Under no
 - **WhatsApp Link:** https://wa.me/923358020079
 
 ## 3. Confirmed Order Parameters
-- **Minimum Order Quantity (MOQ):** 2 Units (Confirmed by Owner)
+- **Minimum Order Quantity (MOQ):** 50 Units (Confirmed by Owner)
 - **Primary Product Categories:**
   1. **Football:** Match footballs (thermal-bonded seamless, star-panel), training balls, futsal balls.
   2. **Badminton:** High-modulus carbon graphite rackets, tournament shuttlecocks, training sets, carry covers.

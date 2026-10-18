@@ -3,12 +3,15 @@ import { z } from 'zod';
 import nodemailer from 'nodemailer';
 
 const QuoteRequestSchema = z.object({
+  quoteType: z.string().optional().default('wholesale'),
   category: z.string().min(1, 'Please select a product category'),
   product: z.string().min(1, 'Product or model is required'),
   quantity: z.string().min(1, 'Quantity is required'),
+  customServices: z.string().optional().default(''),
+  targetDate: z.string().optional().default(''),
   name: z.string().min(2, 'Your name is required'),
-  company: z.string().min(1, 'Company name is required'),
-  email: z.string().email('Please enter a valid business email address'),
+  company: z.string().optional().default('Direct Buyer'),
+  email: z.string().email('Please enter a valid email address'),
   country: z.string().min(1, 'Country is required'),
   phone: z.string().optional().default(''),
   notes: z.string().optional().default(''),
@@ -129,25 +132,31 @@ export async function POST(request: NextRequest) {
     const randomDocket = Math.floor(10000 + Math.random() * 90000);
     const trackingReference = `EG-${year}-${randomDocket}`;
 
-    const { name, company, email, country, phone, product, quantity, category, notes } = parsed.data;
+    const { name, company, email, country, phone, product, quantity, category, notes, quoteType, customServices, targetDate } = parsed.data;
+
+    const isCustom = quoteType === 'custom';
+    const typeLabel = isCustom ? 'Custom OEM / Private Label' : 'Catalog Wholesale Quote';
 
     // Build email HTML
     const emailHtml = `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
         <div style="background: #0f172a; color: white; padding: 20px; border-radius: 8px 8px 0 0;">
-          <h1 style="margin: 0; font-size: 20px;">New Quote Request — ${trackingReference}</h1>
+          <h1 style="margin: 0; font-size: 20px;">${typeLabel} — ${trackingReference}</h1>
           <p style="margin: 4px 0 0; opacity: 0.8; font-size: 13px;">Elvantis Global | elvantis.company</p>
         </div>
         <div style="border: 1px solid #e2e8f0; border-top: none; padding: 20px; border-radius: 0 0 8px 8px;">
           <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
-            <tr><td style="padding: 8px 0; color: #64748b; width: 140px;">Name:</td><td style="padding: 8px 0; font-weight: 600;">${name}</td></tr>
-            <tr><td style="padding: 8px 0; color: #64748b;">Company:</td><td style="padding: 8px 0; font-weight: 600;">${company}</td></tr>
+            <tr><td style="padding: 8px 0; color: #64748b; width: 140px;">Inquiry Type:</td><td style="padding: 8px 0; font-weight: 700; color: #0284c7;">${typeLabel}</td></tr>
+            <tr><td style="padding: 8px 0; color: #64748b;">Contact Name:</td><td style="padding: 8px 0; font-weight: 600;">${name}</td></tr>
+            <tr><td style="padding: 8px 0; color: #64748b;">Company / Club:</td><td style="padding: 8px 0; font-weight: 600;">${company}</td></tr>
             <tr><td style="padding: 8px 0; color: #64748b;">Business Email:</td><td style="padding: 8px 0;"><a href="mailto:${email}">${email}</a></td></tr>
             <tr><td style="padding: 8px 0; color: #64748b;">Country / Port:</td><td style="padding: 8px 0;">${country}</td></tr>
             ${phone ? `<tr><td style="padding: 8px 0; color: #64748b;">Phone / WhatsApp:</td><td style="padding: 8px 0;">${phone}</td></tr>` : ''}
             <tr style="border-top: 1px solid #e2e8f0;"><td style="padding: 12px 0 8px; color: #64748b;">Category:</td><td style="padding: 12px 0 8px; font-weight: 600;">${category}</td></tr>
-            <tr><td style="padding: 8px 0; color: #64748b;">Product / Model:</td><td style="padding: 8px 0; font-weight: 600;">${product}</td></tr>
-            <tr><td style="padding: 8px 0; color: #64748b;">Quantity (MOQ 2):</td><td style="padding: 8px 0; font-weight: 600;">${quantity}</td></tr>
+            <tr><td style="padding: 8px 0; color: #64748b;">Product / Project:</td><td style="padding: 8px 0; font-weight: 600;">${product}</td></tr>
+            <tr><td style="padding: 8px 0; color: #64748b;">Quantity (MOQ 50):</td><td style="padding: 8px 0; font-weight: 600;">${quantity}</td></tr>
+            ${customServices ? `<tr><td style="padding: 8px 0; color: #64748b;">Customization:</td><td style="padding: 8px 0; font-weight: 600;">${customServices}</td></tr>` : ''}
+            ${targetDate ? `<tr><td style="padding: 8px 0; color: #64748b;">Target Timeline:</td><td style="padding: 8px 0;">${targetDate}</td></tr>` : ''}
             ${notes ? `<tr style="border-top: 1px solid #e2e8f0;"><td style="padding: 12px 0 8px; color: #64748b; vertical-align: top;">Notes / Requirements:</td><td style="padding: 12px 0 8px;">${notes.replace(/\n/g, '<br>')}</td></tr>` : ''}
             ${attachedFileName ? `<tr><td style="padding: 8px 0; color: #64748b;">Attachment:</td><td style="padding: 8px 0; font-weight: 600; color: #0284c7;">${attachedFileName}</td></tr>` : ''}
           </table>
@@ -177,7 +186,7 @@ export async function POST(request: NextRequest) {
         from: `"Elvantis Global" <${process.env.SMTP_FROM || 'maratabnawaz1486@gmail.com'}>`,
         to: process.env.SMTP_TO || 'maratabnawaz1486@gmail.com',
         replyTo: email,
-        subject: `Quote Request: ${product} (${quantity} units) — ${company} [${trackingReference}]`,
+        subject: `[${isCustom ? 'CUSTOM OEM' : 'CATALOG'}] Quote Request: ${product} (${quantity} units) — ${company} [${trackingReference}]`,
         html: emailHtml,
         attachments,
       });

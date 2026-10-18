@@ -10,7 +10,7 @@ export const OrganizationJsonLd: React.FC = () => {
     name: 'Elvantis Global',
     alternateName: 'Elvantis Global Sports',
     url: BASE_URL,
-    logo: `${BASE_URL}/images/products/football/speedshell-textured-match-ball.jpg`,
+    logo: `${BASE_URL}/logo/elvantis_horizontal_color.svg`,
     description:
       'Elvantis Global — B2B manufacturer and exporter of premium match footballs and high-modulus badminton equipment based in Sialkot, Pakistan.',
     email: 'maratabnawaz1486@gmail.com',
@@ -25,7 +25,7 @@ export const OrganizationJsonLd: React.FC = () => {
       'Thermal-Bonded Match Footballs',
       'Competition Soccer Balls',
       'High-Modulus Carbon Graphite Badminton Rackets',
-      'Tournament Shuttlecocks',
+      'Badminton Racket Sets',
       'B2B Wholesale Sports Manufacturing',
     ],
   };

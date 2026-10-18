@@ -3,8 +3,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
-import { Placeholder } from '@/components/ui/Placeholder';
 import { Icons } from '@/components/ui/Icons';
+import { CustomQuoteForm } from '@/components/CustomQuoteForm';
 
 export const metadata: Metadata = {
   title: 'Custom Orders & OEM Private Label | Elvantis Global',
@@ -18,12 +18,6 @@ export default function CustomOrdersPage() {
       {/* Banner */}
       <section className="w-full bg-slate-950 text-white py-12 sm:py-16 border-b border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <nav className="flex items-center gap-2 text-xs font-mono uppercase text-slate-400 mb-4">
-            <Link href="/" className="hover:text-white transition-colors">Home</Link>
-            <span>/</span>
-            <span className="text-white font-semibold">Custom Orders</span>
-          </nav>
-
           <div className="max-w-3xl flex flex-col gap-3">
             <Badge variant="emerald" className="self-start">CUSTOM PRODUCTION</Badge>
             <h1 className="font-headline font-bold text-3xl sm:text-5xl uppercase tracking-tight text-white leading-tight">
@@ -99,7 +93,7 @@ export default function CustomOrdersPage() {
               Order Workflow
             </h3>
             <span className="text-xs font-mono text-on-surface-variant">
-              Lead Time: <Placeholder label="CONFIRM LEAD TIME" />
+              Lead Time: Quoted per production batch
             </span>
           </div>
 
@@ -126,22 +120,49 @@ export default function CustomOrdersPage() {
             </div>
           </div>
         </div>
+
+        {/* Direct OEM Quote Form Section */}
+        <div id="custom-quote-section" className="bg-surface-container-lowest p-6 sm:p-10 rounded border border-outline-variant shadow-xs flex flex-col gap-6 mt-8">
+          <div>
+            <span className="text-xs font-mono text-secondary uppercase font-bold tracking-wider">
+              DIRECT OEM INQUIRY
+            </span>
+            <h2 className="font-headline font-bold text-2xl sm:text-3xl uppercase tracking-tight text-primary mt-1">
+              Submit Your Custom / OEM Specifications
+            </h2>
+            <p className="text-sm text-on-surface-variant mt-1">
+              Upload your logo files or tech pack (PNG, PDF, SVG, AI up to 10MB) or specify your target requirements (MOQ: 50 Units).
+            </p>
+          </div>
+
+          <CustomQuoteForm />
+        </div>
       </section>
 
-      {/* CTA */}
+      {/* CTA Bottom Banner */}
       <section className="w-full bg-slate-900 text-white py-12">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="flex flex-col gap-1">
             <h3 className="font-headline font-bold text-xl uppercase text-white">
-              Ready with your logo or artwork?
+              Prefer to discuss your project directly?
             </h3>
             <p className="text-xs sm:text-sm text-slate-300">
-              Submit your requirements for a quote within 24 hours.
+              Message our production desk on WhatsApp or email your tech pack.
             </p>
           </div>
-          <Button href="/contact" variant="white" size="lg" className="whitespace-nowrap font-bold">
-            Request a Quote →
-          </Button>
+          <div className="flex items-center gap-3">
+            <a
+              href="https://wa.me/923358020079"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded bg-[#25D366] text-white font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#20ba59] transition-colors"
+            >
+              WhatsApp Us
+            </a>
+            <Button href="/contact?type=simple" variant="white" size="lg" className="whitespace-nowrap font-bold">
+              Standard Quote →
+            </Button>
+          </div>
         </div>
       </section>
     </div>

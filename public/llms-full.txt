@@ -12,7 +12,7 @@
 - **WhatsApp:** +92 335 8020079 (https://wa.me/923358020079)
 - **Product Specialization:** Footballs (Soccer) & Badminton Equipment exclusively
 - **Target Market:** B2B Wholesale Importers, Sports Equipment Distributors, Sporting Brands, Retail Chains, Clubs, and Academies
-- **Minimum Order Quantity (MOQ):** 2 Units (Supports pre-production evaluation batches and large container orders)
+- **Minimum Order Quantity (MOQ):** 50 Units (Supports pre-production evaluation batches and large container orders)
 - **Trade Terms:** FOB (Karachi Port / Sialkot Dry Port), CIF (Worldwide Destination Seaports), DDP (Delivered Duty Paid Door-to-Door)
 - **Quality Assurance:** Batch sphericity measurement, impact mechanical stress tests, 72-hour air retention chambers. Third-party inspections welcome (SGS, Bureau Veritas, Intertek).
 
@@ -26,7 +26,7 @@
   - Size: Official Size 5
   - Materials: High-grade textured PU, high-density EVA foam cushioning layer, reinforced bladder
   - Customization: Silk-screen crest, Pantone panel matching, retail barcoded polybags
-  - MOQ: 2 Units
+  - MOQ: 50 Units
 
 - **Star-Panel Competition Match Football (SKU: fb-02):**
   - Construction: Seamless Star-Panel interlock geometry
@@ -34,32 +34,32 @@
   - Size: Official Size 5
   - Materials: Premium PU composite, high-elasticity foam backing, butyl bladder
   - Customization: Logo branding, custom panel colors, custom packaging
-  - MOQ: 2 Units
+  - MOQ: 50 Units
 
 - **Classic 14-Panel Thermal Match Ball (SKU: fb-03):**
   - Construction: 14-panel aerodynamic thermal bonded configuration
   - Surface: Textured high-density synthetic leather
   - Size: Official Size 5
   - Materials: Microfiber PU, multi-layer cushioning, reinforced core
-  - MOQ: 2 Units
+  - MOQ: 50 Units
 
 - **Hi-Vis Winter Competition Football (SKU: fb-04):**
   - Construction: Thermal-bonded optic fluorescent panels
   - Surface: Microfiber composite for low-temperature elasticity and fog/snow visibility
   - Size: Official Size 5
-  - MOQ: 2 Units
+  - MOQ: 50 Units
 
 - **Seamless Tournament Match Football (SKU: fb-05):**
   - Construction: Advanced thermal-molded panel architecture
   - Surface: Engineered dimpled surface with moisture-barrier seam seals
   - Size: Official Size 5
-  - MOQ: 2 Units
+  - MOQ: 50 Units
 
 - **Elite Training Hybrid Football (SKU: fb-06):**
   - Construction: Dual-connection hybrid (machine-stitched panels sealed with internal thermal adhesive)
   - Purpose: Institutional training sessions and high-frequency academy drills
   - Size: Official Size 5 & Size 4
-  - MOQ: 2 Units
+  - MOQ: 50 Units
 
 ### 2. Badminton Equipment (Category 2)
 
@@ -68,33 +68,33 @@
   - Weight Class: 4U (approx. 80–84g)
   - String Tension: Factory pre-strung to 24–26 lbs
   - Balance: Head-light / even-balance speed frame
-  - MOQ: 2 Units
+  - MOQ: 50 Units
 
 - **Tournament Carbon Racket Series (SKU: bm-02):**
   - Frame: High-tension carbon composite with isometric head shape for enlarged sweet spot
   - Weight Class: 3U / 4U
   - Customization: Shaft logo, custom grip colors, custom full-cover bag
-  - MOQ: 2 Units
+  - MOQ: 50 Units
 
 - **Club Training Badminton Racket (SKU: bm-03):**
   - Frame: Reinforced carbon-aluminum composite for institutional durability
   - Weight Class: 3U (approx. 85–89g)
   - Purpose: Sports clubs, school programs, and training academies
-  - MOQ: 2 Units
+  - MOQ: 50 Units
 
 - **Offensive Power Badminton Racket (SKU: bm-04):**
   - Frame: Full high-modulus carbon graphite with head-heavy balance for smash power
   - Weight Class: 3U / 4U
-  - MOQ: 2 Units
+  - MOQ: 50 Units
 
 - **Twin Badminton Racket Set with Bag (SKU: bm-05):**
   - Package: 2x strung graphite rackets + 1x padded zipper carry case
   - Purpose: Club team sets, retail packages, and academy training packs
-  - MOQ: 2 Units
+  - MOQ: 50 Units
 
 ## B2B Frequently Asked Questions
 - **Q: What is the Minimum Order Quantity (MOQ)?**
-  - A: The confirmed MOQ is 2 Units. This enables international buyers to test physical samples before committing to full container orders.
+  - A: The confirmed MOQ is 50 Units. This enables international buyers to test physical samples before committing to full container orders.
 - **Q: Do you offer custom branding and OEM private labeling?**
   - A: Yes. We offer custom logo silkscreen printing, heat transfer graphics, official Pantone color matching, barcoded polybags, and custom padded racket carry covers.
 - **Q: What export shipping terms are supported?**

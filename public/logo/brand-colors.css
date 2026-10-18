@@ -1,0 +1,7 @@
+:root{
+  --elv-navy:#111B26;   /* text, headings, dark backgrounds */
+  --elv-blue:#0A559F;   /* buttons, links, accents on light */
+  --elv-blue-light:#3D8FE0; /* accents on dark backgrounds */
+  --elv-white:#FFFFFF;
+  --elv-grey:#F3F5F8;   /* light section background */
+}

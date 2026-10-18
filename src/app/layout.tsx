@@ -28,17 +28,29 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/',
   },
+  icons: {
+    icon: [
+      { url: '/favicon/favicon.ico', sizes: '48x48' },
+      { url: '/favicon/favicon.svg', type: 'image/svg+xml' },
+      { url: '/favicon/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/favicon/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
+    ],
+    apple: [
+      { url: '/favicon/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
+    ],
+  },
+  manifest: '/favicon/site.webmanifest',
   openGraph: {
     type: 'website',
     locale: 'en_US',
     url: 'https://elvantis.company',
     siteName: 'Elvantis Global',
-    title: 'Elvantis Global | Premium Footballs & Badmintons',
+    title: 'Elvantis Global | Sports Equipment Supplier',
     description:
       'B2B wholesale supplier of match footballs and carbon badminton equipment. Direct export from Sialkot, Pakistan.',
     images: [
       {
-        url: '/images/products/football/speedshell-textured-match-ball.jpg',
+        url: '/og-image.png',
         width: 1200,
         height: 630,
         alt: 'Elvantis Global — Match Footballs & Badminton Equipment',
@@ -47,10 +59,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Elvantis Global | Premium Footballs & Badmintons',
+    title: 'Elvantis Global | Sports Equipment Supplier',
     description:
       'B2B wholesale export supplier of match footballs and carbon badminton equipment.',
-    images: ['/images/products/football/speedshell-textured-match-ball.jpg'],
+    images: ['/og-image.png'],
   },
 };
 
@@ -88,7 +100,7 @@ export default function RootLayout({
         <OrganizationJsonLd />
         <WebSiteJsonLd />
         <Header />
-        <main className="flex-1 pt-20">{children}</main>
+        <main className="flex-1 pt-16 sm:pt-[68px]">{children}</main>
         <Footer />
       </body>
     </html>
