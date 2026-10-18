@@ -1,0 +1,4 @@
+# Dependencies for image processing script (scripts/process_all_catalog.py)
+pillow>=10.0.0
+numpy>=1.24.0
+rembg>=2.0.50

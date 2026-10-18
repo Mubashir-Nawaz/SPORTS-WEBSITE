@@ -7,9 +7,9 @@ import { Badge } from '@/components/ui/Badge';
 import { Placeholder } from '@/components/ui/Placeholder';
 
 export const metadata: Metadata = {
-  title: 'Quality Control & Product Evidence | Testing Rigor',
+  title: 'Quality Standards & Product Testing | Elvantis Global',
   description:
-    'Evidence-based quality control procedures: football sphericity laser measurement, impact seam endurance, air retention tests, and carbon racket balance calibration.',
+    'Evidence-based quality control from Elvantis Global: football sphericity checks, seam endurance tests, air retention, and carbon racket calibration.',
 };
 
 export default function QualityPage() {
@@ -25,12 +25,12 @@ export default function QualityPage() {
           </nav>
 
           <div className="max-w-3xl flex flex-col gap-3">
-            <Badge variant="emerald" className="self-start">EVIDENCE OVER ADJECTIVES</Badge>
+            <Badge variant="emerald" className="self-start">TESTED QUALITY</Badge>
             <h1 className="font-headline font-bold text-3xl sm:text-5xl uppercase tracking-tight text-white leading-tight">
-              Quality Assurance &amp; Testing Rigor
+              Quality Standards &amp; Product Testing
             </h1>
             <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-              We prioritize verifiable manufacturing standards, calibrated dimensional tolerances, and independent pre-shipment auditing over empty marketing claims.
+              We check every batch for durability, accurate dimensions, and seam strength before it leaves the factory.
             </p>
           </div>
         </div>
@@ -44,10 +44,10 @@ export default function QualityPage() {
               01
             </div>
             <h3 className="font-headline font-bold text-lg uppercase text-primary">
-              Multi-Axis Sphericity &amp; Weight
+              Roundness &amp; Weight Checks
             </h3>
             <p className="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
-              Every production batch undergoes multi-point diameter checks across 16 geometric axes. This ensures zero panel lopsidedness, true roll consistency, and tight weight tolerances (±5g) matching international match regulations.
+              Every football batch is measured across multiple points to ensure consistent roundness, true bounce, and official match weight (±5g).
             </p>
           </div>
 
@@ -56,10 +56,10 @@ export default function QualityPage() {
               02
             </div>
             <h3 className="font-headline font-bold text-lg uppercase text-primary">
-              Mechanical Impact Stress Testing
+              Impact &amp; Seam Strength
             </h3>
             <p className="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
-              Thermal-bonded footballs are subject to high-cycle mechanical shooting drum tests at 50 km/h against steel backboards to confirm that heat-sealed seam joints do not delaminate under continuous impact.
+              Thermal-bonded footballs undergo repetitive mechanical shooting tests to verify that seams remain tightly sealed under heavy use.
             </p>
           </div>
 
@@ -68,10 +68,10 @@ export default function QualityPage() {
               03
             </div>
             <h3 className="font-headline font-bold text-lg uppercase text-primary">
-              Air Retention &amp; Moisture Barrier
+              Air Retention &amp; Water Resistance
             </h3>
             <p className="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
-              Inflated balls are placed in 72-hour pressure-drop chambers to test butyl valve core seals. Thermal-bonded balls are submerged under pressurized water baths to guarantee water absorption below 1.0%.
+              Inflated balls undergo 72-hour pressure loss tests, and thermal seams are submerged in water baths to verify low moisture absorption.
             </p>
           </div>
         </div>
@@ -80,50 +80,50 @@ export default function QualityPage() {
         <div className="bg-surface-container-lowest p-6 sm:p-8 rounded border border-outline-variant flex flex-col gap-6">
           <div className="border-b border-outline-variant pb-3 flex items-center justify-between">
             <h3 className="font-headline font-bold text-base sm:text-lg uppercase text-primary">
-              Physical Product Evidence
+              Workshop Photos &amp; Inspection
             </h3>
-            <span className="text-xs font-mono text-secondary font-semibold">Genuine Workshop Assets</span>
+            <span className="text-xs font-mono text-secondary font-semibold">Real Workshop Photos</span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="flex flex-col gap-3">
-              <div className="relative w-full h-64 bg-slate-100 rounded overflow-hidden border border-outline-variant">
+              <div className="relative w-full h-64 bg-slate-100 dark:bg-slate-900 rounded overflow-hidden border border-outline-variant p-2 flex items-center justify-center">
                 <Image
                   src="/images/products/football/star-panel-match-football-green.jpg"
                   alt="Seam inspection of star-panel thermal bonded match football"
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover"
+                  className="object-contain p-2 hover:scale-105 transition-transform duration-300"
                 />
               </div>
               <div className="text-xs font-mono text-on-surface-variant">
-                <strong>Football Inspection:</strong> Seamless thermal bond inspection showing uniform adhesive groove margins.
+                <strong>Football Inspection:</strong> Thermal seam check showing clean, uniform adhesive joins.
               </div>
             </div>
 
             <div className="flex flex-col gap-3">
-              <div className="relative w-full h-64 bg-slate-100 rounded overflow-hidden border border-outline-variant">
+              <div className="relative w-full h-64 bg-slate-100 dark:bg-slate-900 rounded overflow-hidden border border-outline-variant p-2 flex items-center justify-center">
                 <Image
                   src="/images/products/badminton/nanoflare-isometric-frame.jpg"
                   alt="Isometric head frame and grommet inspection of high-modulus carbon racket"
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover"
+                  className="object-contain p-2 hover:scale-105 transition-transform duration-300"
                 />
               </div>
               <div className="text-xs font-mono text-on-surface-variant">
-                <strong>Badminton Inspection:</strong> High-modulus carbon graphite frame mold inspection prior to stringing.
+                <strong>Badminton Inspection:</strong> Carbon graphite frame and grommet inspection.
               </div>
             </div>
           </div>
 
           <div className="p-4 bg-surface-container-low rounded border border-outline-variant text-xs font-mono flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <div>
-              <span className="text-slate-400 block uppercase">Test Reports &amp; Certification Status:</span>
+              <span className="opacity-70 block uppercase">Quality Testing &amp; Certifications:</span>
               <span className="text-primary font-bold"><Placeholder label="CONFIRM CERTIFICATIONS WITH OWNER" /></span>
             </div>
             <Button href="/contact" variant="primary" size="sm">
-              Request Lab Test Dossier
+              Request Test Reports
             </Button>
           </div>
         </div>

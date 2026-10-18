@@ -3,12 +3,12 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
-import { Placeholder } from '@/components/ui/Placeholder';
+import { Icons } from '@/components/ui/Icons';
 
 export const metadata: Metadata = {
-  title: 'Wholesale & Global Export Information | Terms, Incoterms, MOQs',
+  title: 'Wholesale & Global Export Terms | Elvantis Global',
   description:
-    'Commercial export terms for international sports equipment buyers: supported Incoterms (FOB, CIF, DDP), container loading, tiered volume discounts, and payment methods.',
+    'Commercial export terms from Elvantis Global: supported Incoterms (FOB, CIF, DDP), container loading, MOQ from 2 units, and quality inspection support.',
 };
 
 export default function WholesalePage() {
@@ -20,16 +20,16 @@ export default function WholesalePage() {
           <nav className="flex items-center gap-2 text-xs font-mono uppercase text-slate-400 mb-4">
             <Link href="/" className="hover:text-white transition-colors">Home</Link>
             <span>/</span>
-            <span className="text-white font-semibold">Wholesale &amp; Export</span>
+            <span className="text-white font-semibold">Wholesale</span>
           </nav>
 
           <div className="max-w-3xl flex flex-col gap-3">
-            <Badge variant="emerald" className="self-start">COMMERCIAL SUPPLY</Badge>
+            <Badge variant="emerald" className="self-start">WHOLESALE EXPORT</Badge>
             <h1 className="font-headline font-bold text-3xl sm:text-5xl uppercase tracking-tight text-white leading-tight">
-              Wholesale &amp; International Export
+              Export Terms &amp; Wholesale Supply
             </h1>
             <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-              Structured trade workflow designed for high-volume distributors, sporting chains, sports academies, and container buyers worldwide.
+              Export supply from Elvantis Global for international distributors, clubs, and sports brands with order quantities starting from 2 units.
             </p>
           </div>
         </div>
@@ -39,101 +39,110 @@ export default function WholesalePage() {
       <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
           {/* Card 1 */}
-          <div className="p-6 bg-surface-container-lowest border border-outline-variant rounded flex flex-col gap-3">
-            <span className="text-xs font-mono text-secondary uppercase font-bold">Incoterms</span>
+          <div className="p-6 sm:p-8 bg-surface-container-lowest border border-outline-variant rounded flex flex-col gap-3">
+            <span className="text-xs font-mono text-secondary uppercase font-bold">SHIPPING TERMS</span>
             <h3 className="font-headline font-bold text-lg uppercase text-primary">
-              Global Shipping Terms
+              Global Incoterms
             </h3>
-            <p className="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
-              We handle export fulfillment under standard Incoterms to match your logistics framework:
-            </p>
-            <ul className="text-xs font-mono text-slate-700 flex flex-col gap-1.5 pt-2">
-              <li>• <strong>FOB</strong> (Karachi Port / Sialkot Dry Port)</li>
-              <li>• <strong>CIF</strong> (Destination Seaport of Choice)</li>
-              <li>• <strong>DDP</strong> (Delivered Duty Paid via Air or Courier)</li>
-              <li>• <strong>EXW</strong> (Ex-Works Factory Pickup)</li>
+            <ul className="text-xs sm:text-sm text-on-surface-variant flex flex-col gap-2 pt-2">
+              <li className="flex items-center gap-2">
+                <Icons.Check className="w-4 h-4 text-secondary shrink-0" />
+                <span><strong>FOB:</strong> Karachi Port &amp; Sialkot Dry Port</span>
+              </li>
+              <li className="flex items-center gap-2">
+                <Icons.Check className="w-4 h-4 text-secondary shrink-0" />
+                <span><strong>CIF:</strong> Direct to your destination seaport</span>
+              </li>
+              <li className="flex items-center gap-2">
+                <Icons.Check className="w-4 h-4 text-secondary shrink-0" />
+                <span><strong>DDP:</strong> Door-to-door delivery with customs cleared</span>
+              </li>
             </ul>
           </div>
 
           {/* Card 2 */}
-          <div className="p-6 bg-surface-container-lowest border border-outline-variant rounded flex flex-col gap-3">
-            <span className="text-xs font-mono text-secondary uppercase font-bold">Volumes &amp; MOQs</span>
+          <div className="p-6 sm:p-8 bg-surface-container-lowest border border-outline-variant rounded flex flex-col gap-3">
+            <span className="text-xs font-mono text-secondary uppercase font-bold">VOLUMES &amp; MOQ</span>
             <h3 className="font-headline font-bold text-lg uppercase text-primary">
-              Order Volume &amp; Tiers
+              Order Quantities
             </h3>
-            <p className="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
-              Transparent tier pricing calculated based on aggregate shipment volume:
-            </p>
-            <ul className="text-xs font-mono text-slate-700 flex flex-col gap-1.5 pt-2">
-              <li>• <strong>Evaluation Batch:</strong> <Placeholder label="CONFIRM MOQ" /></li>
-              <li>• <strong>Wholesale Volume:</strong> 1,000 – 5,000 units</li>
-              <li>• <strong>Container Allocations:</strong> 20ft FCL / 40ft HQ</li>
-              <li>• <strong>Mixed Containers:</strong> Footballs + Badminton Gear</li>
+            <ul className="text-xs sm:text-sm text-on-surface-variant flex flex-col gap-2 pt-2">
+              <li className="flex items-center gap-2">
+                <Icons.Check className="w-4 h-4 text-secondary shrink-0" />
+                <span><strong>Sample Order:</strong> MOQ from 2 Units</span>
+              </li>
+              <li className="flex items-center gap-2">
+                <Icons.Check className="w-4 h-4 text-secondary shrink-0" />
+                <span><strong>Standard Batch:</strong> 100 – 5,000 units</span>
+              </li>
+              <li className="flex items-center gap-2">
+                <Icons.Check className="w-4 h-4 text-secondary shrink-0" />
+                <span><strong>FCL Containers:</strong> 20ft &amp; 40ft HQ loads</span>
+              </li>
+              <li className="flex items-center gap-2">
+                <Icons.Check className="w-4 h-4 text-secondary shrink-0" />
+                <span><strong>Mixed Orders:</strong> Footballs + Rackets in one shipment</span>
+              </li>
             </ul>
           </div>
 
           {/* Card 3 */}
-          <div className="p-6 bg-surface-container-lowest border border-outline-variant rounded flex flex-col gap-3">
-            <span className="text-xs font-mono text-secondary uppercase font-bold">Assurance</span>
+          <div className="p-6 sm:p-8 bg-surface-container-lowest border border-outline-variant rounded flex flex-col gap-3">
+            <span className="text-xs font-mono text-secondary uppercase font-bold">QUALITY ASSURANCE</span>
             <h3 className="font-headline font-bold text-lg uppercase text-primary">
-              Pre-Shipment Checks
+              Inspections
             </h3>
-            <p className="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
-              Factory open to independent third-party inspection agencies prior to balance payment:
-            </p>
-            <ul className="text-xs font-mono text-slate-700 flex flex-col gap-1.5 pt-2">
-              <li>• Pre-shipment AQL 2.5 random sampling</li>
-              <li>• Weight, sphericity &amp; seam stress audit</li>
-              <li>• Third-party agencies: SGS, Bureau Veritas, Intertek</li>
-              <li>• Comprehensive pre-shipment photo dossier</li>
+            <ul className="text-xs sm:text-sm text-on-surface-variant flex flex-col gap-2 pt-2">
+              <li className="flex items-center gap-2">
+                <Icons.Check className="w-4 h-4 text-secondary shrink-0" />
+                <span>Third-party inspection friendly (SGS, BV, Intertek)</span>
+              </li>
+              <li className="flex items-center gap-2">
+                <Icons.Check className="w-4 h-4 text-secondary shrink-0" />
+                <span>Pre-shipment batch photo reports</span>
+              </li>
+              <li className="flex items-center gap-2">
+                <Icons.Check className="w-4 h-4 text-secondary shrink-0" />
+                <span>Roundness, weight, and seam checks</span>
+              </li>
+              <li className="flex items-center gap-2">
+                <Icons.Check className="w-4 h-4 text-secondary shrink-0" />
+                <span>Transparent export documentation</span>
+              </li>
             </ul>
           </div>
         </div>
 
-        {/* Packaging & Logistics Details */}
-        <div className="bg-surface-container-lowest p-6 sm:p-8 rounded border border-outline-variant flex flex-col gap-6">
-          <div className="border-b border-outline-variant pb-3 flex items-center justify-between">
-            <h3 className="font-headline font-bold text-base sm:text-lg uppercase text-primary">
-              Master Packaging &amp; Container Staging
+        {/* Master Packaging Strip */}
+        <div className="bg-surface-container-lowest p-6 sm:p-8 rounded border border-outline-variant flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="max-w-xl">
+            <h3 className="font-headline font-bold text-lg uppercase text-primary">
+              Palletized Export Packaging
             </h3>
-            <span className="text-xs font-mono text-secondary font-semibold">CBM Optimization</span>
+            <p className="text-xs sm:text-sm text-on-surface-variant mt-1">
+              All goods are packed in heavy-duty 5-ply double-wall corrugated master cartons, optimized for CBM container loading to reduce shipping cost per unit.
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-xs sm:text-sm text-on-surface-variant leading-relaxed">
-            <div className="flex flex-col gap-2">
-              <h4 className="font-headline font-bold text-sm uppercase text-primary">
-                Football Packaging Standards
-              </h4>
-              <p>
-                Footballs are deflated, cleaned, and sealed in individual polybags with inflation care leaflets. Packed in heavy-duty 5-ply double-wall corrugated master cartons (typically 25–50 units per carton depending on model). This minimizes wasted cubic space (CBM) and reduces international ocean freight costs per unit.
-              </p>
-            </div>
-
-            <div className="flex flex-col gap-2">
-              <h4 className="font-headline font-bold text-sm uppercase text-primary">
-                Badminton Racket Packaging Standards
-              </h4>
-              <p>
-                Rackets are wrapped in protective polyethylene sleeves or individual padded thermal zipper bags, then layered with bubble wrap cushions into reinforced master export cartons (25–30 rackets per master). Shuttlecocks are shipped in 50-tube master cartons with foil barrier seals to prevent feather moisture loss.
-              </p>
-            </div>
-          </div>
+          <Button href="/contact" variant="primary" size="md">
+            Request Shipping Quote
+          </Button>
         </div>
       </section>
 
-      {/* CTA */}
+      {/* Final CTA */}
       <section className="w-full bg-slate-900 text-white py-12">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="flex flex-col gap-1">
             <h3 className="font-headline font-bold text-xl uppercase text-white">
-              Request a Formal Wholesale Quotation
+              Get an Itemized Wholesale Quote
             </h3>
             <p className="text-xs sm:text-sm text-slate-300">
-              Submit your target destination port and estimated quantities for a 24–48h itemized price matrix.
+              Tell us your destination port and required items for commercial export terms.
             </p>
           </div>
-          <Button href="/contact" variant="secondary" size="lg" className="whitespace-nowrap">
-            Request Price Matrix →
+          <Button href="/contact" variant="white" size="lg" className="whitespace-nowrap font-bold">
+            Request Quote →
           </Button>
         </div>
       </section>

@@ -1,6 +1,5 @@
 import React from 'react';
 import Link from 'next/link';
-import { Placeholder } from '@/components/ui/Placeholder';
 
 export const Footer: React.FC = () => {
   return (
@@ -16,45 +15,39 @@ export const Footer: React.FC = () => {
                 </svg>
               </div>
               <span className="font-headline font-bold text-lg tracking-tight uppercase text-primary">
-                SPORTS<span className="text-secondary ml-0.5">MFG</span>
+                ELVANTIS<span className="text-secondary ml-1">GLOBAL</span>
               </span>
             </Link>
 
             <p className="text-sm text-on-surface-variant leading-relaxed max-w-sm">
-              Direct B2B sports supplier specializing in match &amp; training footballs and high-modulus badminton equipment for international wholesale buyers, sporting brands, academies, and clubs.
+              B2B supplier of premium match footballs and carbon badminton equipment for international wholesale buyers, sporting brands, academies, and clubs.
             </p>
 
-            <div className="flex flex-wrap items-center gap-2 pt-2 text-xs font-mono text-on-surface-variant">
+            <div className="flex flex-wrap items-center gap-2 pt-1 text-xs font-mono text-on-surface-variant">
               <span>Origin:</span>
               <span className="font-semibold text-primary">Sialkot, Pakistan</span>
-              <Placeholder label="CONFIRM FACTORY LOCATION" />
             </div>
           </div>
 
           {/* Column 2: Equipment Lines */}
           <div className="flex flex-col gap-3">
             <h4 className="font-headline font-bold text-xs uppercase tracking-wider text-primary">
-              Equipment Lines
+              Equipment
             </h4>
             <ul className="flex flex-col gap-2 text-sm text-on-surface-variant">
               <li>
                 <Link href="/football" className="hover:text-primary transition-colors">
-                  Football Equipment
-                </Link>
-              </li>
-              <li>
-                <Link href="/football" className="hover:text-primary transition-colors">
-                  Match &amp; Training Balls
+                  Match &amp; Training Footballs
                 </Link>
               </li>
               <li>
                 <Link href="/badminton" className="hover:text-primary transition-colors">
-                  Badminton Rackets
+                  Carbon Badminton Rackets
                 </Link>
               </li>
               <li>
                 <Link href="/badminton" className="hover:text-primary transition-colors">
-                  Shuttlecocks &amp; Accessories
+                  Tournament Shuttlecocks
                 </Link>
               </li>
               <li>
@@ -73,7 +66,7 @@ export const Footer: React.FC = () => {
             <ul className="flex flex-col gap-2 text-sm text-on-surface-variant">
               <li>
                 <Link href="/custom-orders" className="hover:text-primary transition-colors">
-                  Custom OEM Branding
+                  Custom Branding &amp; OEM
                 </Link>
               </li>
               <li>
@@ -83,42 +76,50 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <Link href="/quality" className="hover:text-primary transition-colors">
-                  Quality Control &amp; Testing
+                  Quality &amp; Inspection
                 </Link>
               </li>
               <li>
                 <Link href="/about" className="hover:text-primary transition-colors">
-                  About the Supplier
+                  About Elvantis Global
                 </Link>
               </li>
               <li>
                 <Link href="/contact" className="hover:text-primary transition-colors font-medium text-secondary">
-                  Request Commercial Quote
+                  Request a Quote
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Column 4: Direct Export Desk */}
+          {/* Column 4: Direct Inquiries */}
           <div className="flex flex-col gap-3">
             <h4 className="font-headline font-bold text-xs uppercase tracking-wider text-primary">
-              Direct Trade Desk
+              Contact &amp; Inquiries
             </h4>
             <p className="text-xs text-on-surface-variant leading-relaxed">
-              Wholesale inquiry handling for international container shipments (FCL/LCL).
+              Export inquiry handling for global shipments and wholesale orders.
             </p>
             <div className="flex flex-col gap-2 pt-1 font-mono text-xs">
               <div>
                 <span className="text-on-surface-variant block">Email:</span>
-                <Placeholder label="CONFIRM EMAIL" />
+                <a
+                  href="mailto:maratabnawaz1486@gmail.com"
+                  className="font-medium text-primary hover:text-secondary transition-colors underline break-all"
+                >
+                  maratabnawaz1486@gmail.com
+                </a>
               </div>
               <div>
                 <span className="text-on-surface-variant block">WhatsApp / Phone:</span>
-                <Placeholder label="CONFIRM WHATSAPP" />
-              </div>
-              <div>
-                <span className="text-on-surface-variant block">Response Time:</span>
-                <span className="text-secondary font-semibold">24–48 Hours</span>
+                <a
+                  href="https://wa.me/923358020079"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-primary hover:text-secondary transition-colors underline inline-flex items-center gap-1"
+                >
+                  +92 335 8020079
+                </a>
               </div>
             </div>
           </div>
@@ -127,17 +128,17 @@ export const Footer: React.FC = () => {
         {/* Bottom Bar */}
         <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs font-mono text-on-surface-variant">
           <div>
-            © 2026 Sports Supplier. All international wholesale rights reserved.
+            © 2026 Elvantis Global. All international wholesale rights reserved.
           </div>
           <div className="flex items-center gap-6">
             <Link href="/privacy" className="hover:text-primary transition-colors">
               Privacy Policy
             </Link>
             <Link href="/terms" className="hover:text-primary transition-colors">
-              Wholesale Terms
+              Terms
             </Link>
             <Link href="/contact" className="hover:text-primary transition-colors">
-              Inquiry Docket
+              Request a Quote
             </Link>
           </div>
         </div>

@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
-import { Space_Grotesk, Inter, JetBrains_Mono } from 'next/font/google';
+import { Space_Grotesk, Inter } from 'next/font/google';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
-import { OrganizationJsonLd } from '@/components/seo/JsonLd';
+import { OrganizationJsonLd, WebSiteJsonLd } from '@/components/seo/JsonLd';
 import './globals.css';
 
 const spaceGrotesk = Space_Grotesk({
@@ -17,21 +17,58 @@ const inter = Inter({
   display: 'swap',
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  variable: '--font-jetbrains-mono',
-  display: 'swap',
-});
-
 export const metadata: Metadata = {
   title: {
-    template: '%s | B2B Sports Supplier',
-    default: 'B2B Sports Supplier | Match Footballs & Badminton Equipment Wholesale',
+    template: '%s | Elvantis Global',
+    default: 'Elvantis Global | Premium Footballs & Badmintons — Wholesale Export',
   },
   description:
-    'Direct B2B supplier of match & training footballs, high-modulus carbon badminton rackets, and tournament shuttlecocks for international distributors, clubs, and sports brands.',
-  metadataBase: new URL('https://sportswebsite.com'), // Replace with confirmed domain
+    'Elvantis Global — B2B supplier of premium match footballs and carbon badminton equipment. Direct wholesale export from Sialkot, Pakistan for distributors, clubs, and sports brands.',
+  metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL || 'https://elvantis.company'),
+  alternates: {
+    canonical: '/',
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    url: 'https://elvantis.company',
+    siteName: 'Elvantis Global',
+    title: 'Elvantis Global | Premium Footballs & Badmintons',
+    description:
+      'B2B wholesale supplier of match footballs and carbon badminton equipment. Direct export from Sialkot, Pakistan.',
+    images: [
+      {
+        url: '/images/products/football/speedshell-textured-match-ball.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'Elvantis Global — Match Footballs & Badminton Equipment',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Elvantis Global | Premium Footballs & Badmintons',
+    description:
+      'B2B wholesale export supplier of match footballs and carbon badminton equipment.',
+    images: ['/images/products/football/speedshell-textured-match-ball.jpg'],
+  },
 };
+
+const themeScript = `
+  (function() {
+    try {
+      var stored = localStorage.getItem('theme');
+      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (stored === 'dark' || (!stored && prefersDark)) {
+        document.documentElement.classList.add('dark');
+        document.documentElement.setAttribute('data-theme', 'dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    } catch (e) {}
+  })();
+`;
 
 export default function RootLayout({
   children,
@@ -41,10 +78,15 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      suppressHydrationWarning
+      className={`${spaceGrotesk.variable} ${inter.variable}`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="min-h-screen flex flex-col bg-surface text-on-surface antialiased font-body">
         <OrganizationJsonLd />
+        <WebSiteJsonLd />
         <Header />
         <main className="flex-1 pt-20">{children}</main>
         <Footer />

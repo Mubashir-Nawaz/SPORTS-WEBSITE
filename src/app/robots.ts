@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next';
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = 'https://sportswebsite.com'; // Replace with confirmed production domain
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://elvantis.company';
 
   return {
     rules: {

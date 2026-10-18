@@ -8,7 +8,8 @@ import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
 import { Placeholder } from '@/components/ui/Placeholder';
 import { ProductCard } from '@/components/ProductCard';
-import { ProductJsonLd } from '@/components/seo/JsonLd';
+import { ProductJsonLd, BreadcrumbJsonLd, FAQJsonLd } from '@/components/seo/JsonLd';
+import { Icons } from '@/components/ui/Icons';
 
 interface ProductDetailViewProps {
   product: Product;
@@ -23,9 +24,18 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
   const activeImage = product.images[selectedImageIndex] || product.images[0];
   const quoteUrl = `/contact?product=${encodeURIComponent(product.name)}&sku=${product.id}&category=${product.category}`;
 
+  const breadcrumbs = [
+    { name: 'Home', url: '/' },
+    { name: product.category === 'football' ? 'Football' : 'Badminton', url: `/${product.category}` },
+    { name: product.name, url: `/${product.category}/${product.slug}` },
+  ];
+
   return (
     <div className="w-full flex flex-col">
       <ProductJsonLd product={product} />
+      <BreadcrumbJsonLd items={breadcrumbs} />
+      {product.faq && product.faq.length > 0 && <FAQJsonLd faq={product.faq} />}
+
       {/* Top Breadcrumbs & SKU Bar */}
       <section className="w-full bg-surface-container-low border-b border-outline-variant py-3 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono">
@@ -43,33 +53,38 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
 
           <div className="flex items-center gap-3 shrink-0">
             <div className="flex items-center gap-1.5 bg-surface-container-lowest px-2.5 py-1 rounded border border-outline-variant">
-              <span className="text-slate-400">SKU:</span>
+              <span className="opacity-70">SKU:</span>
               <span className="font-bold text-primary">{product.id.toUpperCase()}</span>
             </div>
-            <Badge variant="emerald">FACTORY DIRECT</Badge>
+            {product.confidence === 'verified' && (
+              <Badge variant="emerald">VERIFIED SPEC</Badge>
+            )}
           </div>
         </div>
       </section>
 
-      {/* Main Commercial Product Overview */}
-      <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      {/* Main Product Overview */}
+      <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          {/* Left Column: Gallery (7 Cols on desktop) */}
+          {/* Left Column: Gallery with Smooth Hover Zoom */}
           <div className="lg:col-span-7 flex flex-col gap-4">
-            {/* Primary Viewport */}
-            <div className="relative w-full aspect-square sm:aspect-[4/3] bg-surface-container-lowest border border-outline-variant rounded overflow-hidden shadow-xs flex items-center justify-center">
+            <div className="group relative w-full aspect-square bg-surface-container-lowest border border-outline-variant rounded overflow-hidden shadow-xs flex items-center justify-center p-2 sm:p-4">
               <Image
                 src={activeImage.src}
                 alt={activeImage.alt}
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 55vw"
-                className="object-contain p-4 transition-all duration-300"
+                className="object-contain p-2 transition-transform duration-500 ease-out group-hover:scale-[1.08]"
               />
-              <div className="absolute top-3 left-3 flex flex-col gap-1.5 z-10">
-                <span className="px-2.5 py-1 text-xs font-mono uppercase font-bold bg-primary text-on-primary rounded">
+              <div className="absolute top-4 left-4 z-10">
+                <span className="px-2.5 py-1 text-xs font-mono uppercase font-bold bg-primary text-on-primary rounded shadow-xs">
                   {product.subcategory}
                 </span>
+              </div>
+              <div className="absolute bottom-3 right-3 bg-surface-container-lowest/80 backdrop-blur-xs px-2.5 py-1 rounded border border-outline-variant text-[11px] font-mono text-on-surface-variant flex items-center gap-1.5 pointer-events-none opacity-80 group-hover:opacity-100 transition-opacity">
+                <Icons.ZoomIn className="w-3.5 h-3.5" />
+                <span>Hover to zoom</span>
               </div>
             </div>
 
@@ -81,7 +96,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                     key={img.src}
                     type="button"
                     onClick={() => setSelectedImageIndex(idx)}
-                    className={`relative aspect-square rounded overflow-hidden border transition-all cursor-pointer bg-surface-container-lowest ${
+                    className={`relative aspect-square rounded overflow-hidden border transition-all cursor-pointer bg-surface-container-lowest p-1 ${
                       selectedImageIndex === idx
                         ? 'border-primary ring-2 ring-primary/20'
                         : 'border-outline-variant hover:border-slate-400 opacity-70 hover:opacity-100'
@@ -92,63 +107,54 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                       alt={img.alt}
                       fill
                       sizes="120px"
-                      className="object-cover p-1"
+                      className="object-contain p-1"
                     />
                   </button>
                 ))}
               </div>
             )}
-
-            {activeImage.caption && (
-              <div className="text-xs font-mono text-on-surface-variant flex items-center gap-2 p-2 bg-slate-50 border border-slate-200 rounded">
-                <span className="text-secondary font-bold">•</span>
-                <span>{activeImage.caption}</span>
-              </div>
-            )}
           </div>
 
-          {/* Right Column: Commercial Specifications & Ordering Block (5 Cols on desktop) */}
+          {/* Right Column: Key Details & Purchasing Parameters */}
           <div className="lg:col-span-5 flex flex-col gap-6">
             <div>
-              <div className="text-xs font-mono text-secondary uppercase font-bold tracking-wider mb-1">
+              <span className="text-xs font-mono text-secondary uppercase font-bold tracking-wider">
                 {product.category.toUpperCase()} • {product.subcategory.toUpperCase()}
-              </div>
-              <h1 className="font-headline font-bold text-2xl sm:text-3xl uppercase tracking-tight text-primary leading-tight">
+              </span>
+              <h1 className="font-headline font-bold text-2xl sm:text-3xl uppercase tracking-tight text-primary leading-tight mt-1">
                 {product.name}
               </h1>
-              <p className="text-sm text-on-surface-variant mt-3 leading-relaxed">
+              <p className="text-sm text-on-surface-variant mt-2 leading-relaxed">
                 {product.shortDescription}
               </p>
             </div>
 
-            {/* Order Terms Quick Grid */}
+            {/* Quick Order Parameters */}
             <div className="grid grid-cols-2 gap-3 p-4 bg-surface-container-low rounded border border-outline-variant font-mono text-xs">
               <div>
-                <span className="text-slate-400 block text-[10px] uppercase">Minimum Order</span>
-                <span className="font-bold text-primary"><Placeholder label="CONFIRM MOQ" /></span>
+                <span className="opacity-70 block text-[10px] uppercase">MOQ</span>
+                <span className="font-bold text-secondary text-sm">2 Units</span>
               </div>
               <div>
-                <span className="text-slate-400 block text-[10px] uppercase">Batch Lead Time</span>
-                <span className="font-bold text-primary">{product.leadTime || <Placeholder label="CONFIRM LEAD TIME" />}</span>
+                <span className="opacity-70 block text-[10px] uppercase">Lead Time</span>
+                <span className="font-bold text-primary">{product.leadTime || 'Available upon Quote'}</span>
               </div>
               <div>
-                <span className="text-slate-400 block text-[10px] uppercase">Export Incoterms</span>
+                <span className="opacity-70 block text-[10px] uppercase">Shipping Terms</span>
                 <span className="font-bold text-primary">FOB, CIF, DDP</span>
               </div>
               <div>
-                <span className="text-slate-400 block text-[10px] uppercase">Sample Availability</span>
-                <span className="font-bold text-secondary">Upon Formal Inquiry</span>
+                <span className="opacity-70 block text-[10px] uppercase">Origin</span>
+                <span className="font-bold text-primary">Sialkot, PK</span>
               </div>
             </div>
 
-            {/* Primary Action Buttons */}
-            <div className="flex flex-col sm:flex-row gap-3 pt-2">
-              <Button href={quoteUrl} variant="primary" size="lg" className="w-full text-center">
-                Request a Quote for this Item →
-              </Button>
-            </div>
+            {/* Primary Action Button */}
+            <Button href={quoteUrl} variant="primary" size="lg" className="w-full text-center font-bold">
+              Request a Quote for this Item →
+            </Button>
 
-            {/* Specifications Matrix Table */}
+            {/* Specifications Matrix */}
             <div className="flex flex-col gap-2">
               <h3 className="font-headline font-bold text-xs uppercase tracking-wider text-primary border-b border-outline-variant pb-2">
                 Technical Specifications
@@ -161,10 +167,10 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                         key={key}
                         className={idx % 2 === 0 ? 'bg-surface-container-lowest' : 'bg-surface-container-low'}
                       >
-                        <td className="py-2.5 px-3 text-slate-500 font-medium uppercase border-r border-outline-variant/60 w-1/2">
+                        <td className="py-2 px-3 opacity-70 font-medium uppercase border-r border-outline-variant/60 w-1/2">
                           {key}
                         </td>
-                        <td className="py-2.5 px-3 text-slate-900 font-bold w-1/2">
+                        <td className="py-2 px-3 text-primary font-bold w-1/2">
                           {val.includes('[CONFIRM') ? (
                             <Placeholder label={val.replace(/\[|\]/g, '')} />
                           ) : (
@@ -178,89 +184,78 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
               </div>
             </div>
 
-            {/* Materials & Colors */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-              <div className="flex flex-col gap-1.5 p-3 bg-surface-container-lowest border border-outline-variant rounded">
-                <span className="font-mono text-slate-400 uppercase font-semibold text-[10px]">Confirmed Materials</span>
-                <ul className="flex flex-col gap-1 text-on-surface font-medium">
+            {/* Confirmed Materials & Options */}
+            <div className="p-4 bg-surface-container-lowest border border-outline-variant rounded flex flex-col gap-3 text-xs">
+              <div>
+                <span className="font-mono opacity-70 uppercase font-semibold text-[10px] block mb-1">
+                  Materials
+                </span>
+                <div className="flex flex-wrap gap-1.5">
                   {product.materials.map((m) => (
-                    <li key={m} className="flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-secondary"></span>
-                      <span>{m}</span>
+                    <span
+                      key={m}
+                      className="px-2 py-0.5 rounded bg-surface-container-low border border-outline-variant font-medium"
+                    >
+                      {m}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <span className="font-mono opacity-70 uppercase font-semibold text-[10px] block mb-1">
+                  Custom Options
+                </span>
+                <ul className="flex flex-col gap-1 text-on-surface">
+                  {product.customizationOptions.map((opt) => (
+                    <li key={opt} className="flex items-center gap-1.5">
+                      <Icons.Check className="w-3.5 h-3.5 text-secondary shrink-0" />
+                      <span>{opt}</span>
                     </li>
                   ))}
                 </ul>
               </div>
-
-              <div className="flex flex-col gap-1.5 p-3 bg-surface-container-lowest border border-outline-variant rounded">
-                <span className="font-mono text-slate-400 uppercase font-semibold text-[10px]">Colorways &amp; Finish</span>
-                <ul className="flex flex-col gap-1 text-on-surface font-medium">
-                  {product.colors.map((c) => (
-                    <li key={c} className="flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-primary"></span>
-                      <span>{c}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-
-            {/* OEM Customization Options */}
-            <div className="p-4 bg-surface-container-lowest border border-outline-variant rounded flex flex-col gap-2">
-              <span className="font-headline font-bold text-xs uppercase text-secondary tracking-wider">
-                Custom OEM &amp; Private Label Options
-              </span>
-              <ul className="grid grid-cols-1 gap-1.5 text-xs text-on-surface">
-                {product.customizationOptions.map((opt) => (
-                  <li key={opt} className="flex items-start gap-2">
-                    <span className="text-secondary font-bold">✓</span>
-                    <span>{opt}</span>
-                  </li>
-                ))}
-              </ul>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Description & Export Packaging Deep Dive */}
-      <section className="w-full bg-surface-container-lowest border-y border-outline-variant py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <div className="lg:col-span-7 flex flex-col gap-4">
-            <h3 className="font-headline font-bold text-lg uppercase tracking-tight text-primary">
-              Detailed Product Description
+      {/* Packaging & Shipping Strip */}
+      <section className="w-full bg-surface-container-lowest border-y border-outline-variant py-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div>
+            <h3 className="font-headline font-bold text-base uppercase text-primary">
+              Wholesale Packaging
             </h3>
-            <p className="text-sm sm:text-base text-on-surface-variant leading-relaxed">
-              {product.description}
+            <p className="text-xs sm:text-sm text-on-surface-variant mt-0.5">
+              Reinforced export cartons and individual protective polybags/bags.
             </p>
           </div>
 
-          <div className="lg:col-span-5 flex flex-col gap-4">
-            <h3 className="font-headline font-bold text-lg uppercase tracking-tight text-primary">
-              Wholesale Packaging &amp; Shipping
-            </h3>
-            <ul className="flex flex-col gap-2 text-xs sm:text-sm text-on-surface-variant font-mono">
-              {product.packagingOptions.map((pkg) => (
-                <li key={pkg} className="p-2.5 bg-surface-container-low rounded border border-outline-variant flex items-center gap-2">
-                  <span className="text-primary font-bold">📦</span>
-                  <span>{pkg}</span>
-                </li>
-              ))}
-            </ul>
+          <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
+            {product.packagingOptions.map((pkg) => (
+              <span
+                key={pkg}
+                className="px-3 py-1.5 bg-surface-container-low rounded border border-outline-variant flex items-center gap-2"
+              >
+                <Icons.Package className="w-3.5 h-3.5 text-primary shrink-0" />
+                <span>{pkg}</span>
+              </span>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* FAQ Section (Rendered only when FAQs exist) */}
+      {/* FAQ Section (If Present) */}
       {product.faq && product.faq.length > 0 && (
-        <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <div className="max-w-3xl flex flex-col gap-6">
-            <h3 className="font-headline font-bold text-xl uppercase tracking-tight text-primary pb-2 border-b border-outline-variant">
-              Commercial FAQ for this Item
+        <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <div className="max-w-3xl flex flex-col gap-4">
+            <h3 className="font-headline font-bold text-lg uppercase tracking-tight text-primary pb-2 border-b border-outline-variant">
+              Frequently Asked Questions
             </h3>
-            <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-3">
               {product.faq.map((item) => (
-                <div key={item.q} className="p-4 bg-surface-container-lowest border border-outline-variant rounded flex flex-col gap-1.5">
+                <div key={item.q} className="p-4 bg-surface-container-lowest border border-outline-variant rounded flex flex-col gap-1">
                   <h4 className="font-headline font-bold text-sm uppercase text-primary">
                     {item.q}
                   </h4>

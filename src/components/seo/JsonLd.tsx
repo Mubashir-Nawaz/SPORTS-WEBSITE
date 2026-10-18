@@ -1,22 +1,51 @@
 import React from 'react';
 import { Product } from '@/data/schema';
 
+const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'https://elvantis.company';
+
 export const OrganizationJsonLd: React.FC = () => {
   const schema = {
     '@context': 'https://schema.org',
-    '@type': 'SportsGoodsStore',
-    name: 'B2B Sports Supplier',
+    '@type': 'Organization',
+    name: 'Elvantis Global',
+    alternateName: 'Elvantis Global Sports',
+    url: BASE_URL,
+    logo: `${BASE_URL}/images/products/football/speedshell-textured-match-ball.jpg`,
     description:
-      'Direct B2B exporter and manufacturer of competition match footballs, training balls, and high-modulus carbon badminton rackets.',
-    url: 'https://sportswebsite.com',
+      'Elvantis Global — B2B manufacturer and exporter of premium match footballs and high-modulus badminton equipment based in Sialkot, Pakistan.',
+    email: 'maratabnawaz1486@gmail.com',
+    telephone: '+923358020079',
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Sialkot',
       addressRegion: 'Punjab',
       addressCountry: 'PK',
     },
-    currenciesAccepted: 'USD, EUR, GBP',
-    paymentAccepted: 'T/T, L/C',
+    knowsAbout: [
+      'Thermal-Bonded Match Footballs',
+      'Competition Soccer Balls',
+      'High-Modulus Carbon Graphite Badminton Rackets',
+      'Tournament Shuttlecocks',
+      'B2B Wholesale Sports Manufacturing',
+    ],
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+    />
+  );
+};
+
+export const WebSiteJsonLd: React.FC = () => {
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Elvantis Global',
+    url: BASE_URL,
+    description:
+      'Premium Footballs & Badmintons — B2B Wholesale Export by Elvantis Global.',
   };
 
   return (
@@ -35,12 +64,12 @@ export const ProductJsonLd: React.FC<{ product: Product }> = ({ product }) => {
     '@type': 'Product',
     name: product.name,
     description: product.shortDescription,
-    image: `https://sportswebsite.com${primaryImg.src}`,
+    image: `${BASE_URL}${primaryImg.src}`,
     sku: product.id,
     category: product.category,
     brand: {
       '@type': 'Brand',
-      name: 'OEM / Sports Supplier',
+      name: 'Elvantis Global',
     },
   };
 
@@ -62,7 +91,33 @@ export const BreadcrumbJsonLd: React.FC<{
       '@type': 'ListItem',
       position: index + 1,
       name: item.name,
-      item: `https://sportswebsite.com${item.url}`,
+      item: `${BASE_URL}${item.url}`,
+    })),
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+    />
+  );
+};
+
+export const FAQJsonLd: React.FC<{
+  faq: { q: string; a: string }[];
+}> = ({ faq }) => {
+  if (!faq || faq.length === 0) return null;
+
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a,
+      },
     })),
   };
 

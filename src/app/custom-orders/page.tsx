@@ -4,11 +4,12 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
 import { Placeholder } from '@/components/ui/Placeholder';
+import { Icons } from '@/components/ui/Icons';
 
 export const metadata: Metadata = {
-  title: 'Custom Orders & OEM Private Label | Sports Equipment Manufacturing',
+  title: 'Custom Orders & OEM Private Label | Elvantis Global',
   description:
-    'Private label and OEM manufacturing services for footballs and badminton equipment. Custom silkscreen printing, Pantone color matching, and custom packaging.',
+    'Private label and OEM manufacturing services for footballs and badminton equipment from Elvantis Global. Custom silkscreen printing, Pantone color matching, and custom packaging.',
 };
 
 export default function CustomOrdersPage() {
@@ -20,16 +21,16 @@ export default function CustomOrdersPage() {
           <nav className="flex items-center gap-2 text-xs font-mono uppercase text-slate-400 mb-4">
             <Link href="/" className="hover:text-white transition-colors">Home</Link>
             <span>/</span>
-            <span className="text-white font-semibold">Custom Orders &amp; OEM</span>
+            <span className="text-white font-semibold">Custom Orders</span>
           </nav>
 
           <div className="max-w-3xl flex flex-col gap-3">
-            <Badge variant="emerald" className="self-start">OEM &amp; PRIVATE LABEL</Badge>
+            <Badge variant="emerald" className="self-start">CUSTOM PRODUCTION</Badge>
             <h1 className="font-headline font-bold text-3xl sm:text-5xl uppercase tracking-tight text-white leading-tight">
-              Bespoke Sports Equipment Production
+              Custom Branding &amp; OEM
             </h1>
             <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-              We engineer custom-branded footballs, custom-liveried badminton rackets, and tailored retail packaging for international sporting brands, leagues, school districts, and sports retail chains.
+              We manufacture footballs and badminton gear with your club logo, custom brand colors, and custom retail packaging.
             </p>
           </div>
         </div>
@@ -38,52 +39,54 @@ export default function CustomOrdersPage() {
       {/* Capabilities Grid */}
       <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
-          <div className="p-6 sm:p-8 bg-surface-container-lowest border border-outline-variant rounded flex flex-col gap-3">
-            <Badge variant="charcoal" className="self-start">CAPABILITY 01</Badge>
+          {/* Football Customization */}
+          <div className="p-6 sm:p-8 bg-surface-container-lowest border border-outline-variant rounded flex flex-col gap-4">
+            <Badge variant="charcoal" className="self-start">FOOTBALL OEM</Badge>
             <h3 className="font-headline font-bold text-xl uppercase text-primary">
-              Football Customization Options
+              Football Options
             </h3>
-            <ul className="flex flex-col gap-2 text-xs sm:text-sm text-on-surface-variant pt-2">
-              <li className="flex items-start gap-2">
-                <span className="text-secondary font-bold">✓</span>
-                <span><strong>Multi-Color Silkscreen &amp; Heat Transfer:</strong> High-adhesion graphics tested against turf friction.</span>
+            <ul className="flex flex-col gap-3 text-xs sm:text-sm text-on-surface-variant">
+              <li className="flex items-center gap-2.5">
+                <Icons.Check className="w-4 h-4 text-secondary shrink-0" />
+                <span><strong>Logo Printing:</strong> Silk-screen and durable heat-transfer printing.</span>
               </li>
-              <li className="flex items-start gap-2">
-                <span className="text-secondary font-bold">✓</span>
-                <span><strong>Pantone Panel Matching:</strong> Custom casing colors matched to official club or federation guidelines.</span>
+              <li className="flex items-center gap-2.5">
+                <Icons.Check className="w-4 h-4 text-secondary shrink-0" />
+                <span><strong>Pantone Matching:</strong> Panel colors matched to official club palettes.</span>
               </li>
-              <li className="flex items-start gap-2">
-                <span className="text-secondary font-bold">✓</span>
-                <span><strong>Casing &amp; Bladder Specification:</strong> Select from textured PU, micro-dimple composite, or heavy-duty training TPU.</span>
+              <li className="flex items-center gap-2.5">
+                <Icons.Check className="w-4 h-4 text-secondary shrink-0" />
+                <span><strong>Materials:</strong> Textured PU, composite foam, and custom bladders.</span>
               </li>
-              <li className="flex items-start gap-2">
-                <span className="text-secondary font-bold">✓</span>
-                <span><strong>Custom Polybag &amp; Barcode:</strong> Deflated retail polybags with custom barcodes and inflation guides.</span>
+              <li className="flex items-center gap-2.5">
+                <Icons.Check className="w-4 h-4 text-secondary shrink-0" />
+                <span><strong>Packaging:</strong> Custom polybags with your barcode and care tags.</span>
               </li>
             </ul>
           </div>
 
-          <div className="p-6 sm:p-8 bg-surface-container-lowest border border-outline-variant rounded flex flex-col gap-3">
-            <Badge variant="charcoal" className="self-start">CAPABILITY 02</Badge>
+          {/* Badminton Customization */}
+          <div className="p-6 sm:p-8 bg-surface-container-lowest border border-outline-variant rounded flex flex-col gap-4">
+            <Badge variant="charcoal" className="self-start">BADMINTON OEM</Badge>
             <h3 className="font-headline font-bold text-xl uppercase text-primary">
-              Badminton Customization Options
+              Badminton Options
             </h3>
-            <ul className="flex flex-col gap-2 text-xs sm:text-sm text-on-surface-variant pt-2">
-              <li className="flex items-start gap-2">
-                <span className="text-secondary font-bold">✓</span>
-                <span><strong>Water-Slide Decal Transfers:</strong> Precision frame liveries with matte, gloss, or metallic clear coats.</span>
+            <ul className="flex flex-col gap-3 text-xs sm:text-sm text-on-surface-variant">
+              <li className="flex items-center gap-2.5">
+                <Icons.Check className="w-4 h-4 text-secondary shrink-0" />
+                <span><strong>Frame Decals:</strong> Matte, gloss, and metallic custom frame designs.</span>
               </li>
-              <li className="flex items-start gap-2">
-                <span className="text-secondary font-bold">✓</span>
-                <span><strong>Frame &amp; Shaft Tuning:</strong> High-modulus carbon weight classes (3U, 4U) and flex profiles.</span>
+              <li className="flex items-center gap-2.5">
+                <Icons.Check className="w-4 h-4 text-secondary shrink-0" />
+                <span><strong>Frame Weight:</strong> Carbon 3U and 4U weight specifications.</span>
               </li>
-              <li className="flex items-start gap-2">
-                <span className="text-secondary font-bold">✓</span>
-                <span><strong>Branded End Caps &amp; Grips:</strong> Molded logo butt caps and custom-printed synthetic overgrips.</span>
+              <li className="flex items-center gap-2.5">
+                <Icons.Check className="w-4 h-4 text-secondary shrink-0" />
+                <span><strong>Grips &amp; Caps:</strong> Custom printed grips and molded logo butt caps.</span>
               </li>
-              <li className="flex items-start gap-2">
-                <span className="text-secondary font-bold">✓</span>
-                <span><strong>Padded Zippered Covers:</strong> Full-length thermal-padded carry cases with custom embroidery or screen print.</span>
+              <li className="flex items-center gap-2.5">
+                <Icons.Check className="w-4 h-4 text-secondary shrink-0" />
+                <span><strong>Racket Covers:</strong> Padded carry bags with custom embroidery.</span>
               </li>
             </ul>
           </div>
@@ -93,41 +96,33 @@ export default function CustomOrdersPage() {
         <div className="bg-surface-container-lowest p-6 sm:p-8 rounded border border-outline-variant flex flex-col gap-6">
           <div className="flex items-center justify-between pb-3 border-b border-outline-variant">
             <h3 className="font-headline font-bold text-base sm:text-lg uppercase text-primary">
-              Step-by-Step OEM Workflow
+              Order Workflow
             </h3>
             <span className="text-xs font-mono text-on-surface-variant">
               Lead Time: <Placeholder label="CONFIRM LEAD TIME" />
             </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 font-mono text-xs">
-            <div className="flex flex-col gap-1.5 p-4 bg-surface-container-low rounded border border-outline-variant">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 font-mono text-xs">
+            <div className="p-4 bg-surface-container-low rounded border border-outline-variant flex flex-col gap-1">
               <span className="text-secondary font-bold text-sm">01</span>
-              <span className="font-headline font-bold text-sm uppercase text-primary">Tech Pack Review</span>
-              <p className="text-on-surface-variant font-sans text-xs">
-                Provide vector logos (AI, EPS, PDF), target dimensions, Pantone codes, and estimated order quantities.
-              </p>
+              <strong className="text-primary text-sm font-sans font-bold uppercase">Submit Design</strong>
+              <span className="text-on-surface-variant font-sans text-xs">Send logo files, Pantone codes, and quantities.</span>
             </div>
-            <div className="flex flex-col gap-1.5 p-4 bg-surface-container-low rounded border border-outline-variant">
+            <div className="p-4 bg-surface-container-low rounded border border-outline-variant flex flex-col gap-1">
               <span className="text-secondary font-bold text-sm">02</span>
-              <span className="font-headline font-bold text-sm uppercase text-primary">Pre-Production Sample</span>
-              <p className="text-on-surface-variant font-sans text-xs">
-                A physical prototype is manufactured for your inspection, touch test, and sign-off before mass batch allocation.
-              </p>
+              <strong className="text-primary text-sm font-sans font-bold uppercase">Sample Check</strong>
+              <span className="text-on-surface-variant font-sans text-xs">Physical sample produced for your review.</span>
             </div>
-            <div className="flex flex-col gap-1.5 p-4 bg-surface-container-low rounded border border-outline-variant">
+            <div className="p-4 bg-surface-container-low rounded border border-outline-variant flex flex-col gap-1">
               <span className="text-secondary font-bold text-sm">03</span>
-              <span className="font-headline font-bold text-sm uppercase text-primary">Batch Production</span>
-              <p className="text-on-surface-variant font-sans text-xs">
-                Scheduled batch manufacturing with continuous in-line quality, weight, and sphericity checks.
-              </p>
+              <strong className="text-primary text-sm font-sans font-bold uppercase">Production</strong>
+              <span className="text-on-surface-variant font-sans text-xs">Batch manufacturing with in-line checks.</span>
             </div>
-            <div className="flex flex-col gap-1.5 p-4 bg-surface-container-low rounded border border-outline-variant">
+            <div className="p-4 bg-surface-container-low rounded border border-outline-variant flex flex-col gap-1">
               <span className="text-secondary font-bold text-sm">04</span>
-              <span className="font-headline font-bold text-sm uppercase text-primary">Palletized Export</span>
-              <p className="text-on-surface-variant font-sans text-xs">
-                Master cartons palletized, wrapped, and exported under agreed Incoterms with third-party inspection sign-off.
-              </p>
+              <strong className="text-primary text-sm font-sans font-bold uppercase">Export Shipping</strong>
+              <span className="text-on-surface-variant font-sans text-xs">Cartons palletized for FOB, CIF, or DDP.</span>
             </div>
           </div>
         </div>
@@ -138,14 +133,14 @@ export default function CustomOrdersPage() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="flex flex-col gap-1">
             <h3 className="font-headline font-bold text-xl uppercase text-white">
-              Have a tech pack or design ready?
+              Ready with your logo or artwork?
             </h3>
             <p className="text-xs sm:text-sm text-slate-300">
-              Submit your files for an itemized OEM quotation within 24–48 hours.
+              Submit your requirements for a quote within 24 hours.
             </p>
           </div>
-          <Button href="/contact" variant="secondary" size="lg" className="whitespace-nowrap">
-            Submit Custom Inquiry →
+          <Button href="/contact" variant="white" size="lg" className="whitespace-nowrap font-bold">
+            Request a Quote →
           </Button>
         </div>
       </section>

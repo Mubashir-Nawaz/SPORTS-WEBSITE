@@ -2,19 +2,20 @@
 
 import React, { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
+import Link from 'next/link';
 import { Button } from '@/components/ui/Button';
+import { Icons } from '@/components/ui/Icons';
 
 function QuoteFormContent() {
   const searchParams = useSearchParams();
 
   const [category, setCategory] = useState('football');
   const [product, setProduct] = useState('');
-  const [quantity, setQuantity] = useState('moq');
-  const [destination, setDestination] = useState('');
-  const [incoterm, setIncoterm] = useState('fob');
+  const [quantity, setQuantity] = useState('');
   const [name, setName] = useState('');
   const [company, setCompany] = useState('');
   const [email, setEmail] = useState('');
+  const [country, setCountry] = useState('');
   const [phone, setPhone] = useState('');
   const [notes, setNotes] = useState('');
   const [file, setFile] = useState<File | null>(null);
@@ -22,14 +23,15 @@ function QuoteFormContent() {
 
   const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState<string[]>([]);
-  const [successReference, setSuccessReference] = useState<string | null>(null);
+  const [submitted, setSubmitted] = useState(false);
+  const [trackingReference, setTrackingReference] = useState('');
 
   // Pre-populate if query parameters exist
   useEffect(() => {
     const qProduct = searchParams.get('product');
     const qCategory = searchParams.get('category');
     if (qProduct) setProduct(qProduct);
-    if (qCategory === 'badminton' || qCategory === 'football') {
+    if (qCategory === 'badminton' || qCategory === 'football' || qCategory === 'other') {
       setCategory(qCategory);
     }
   }, [searchParams]);
@@ -44,17 +46,16 @@ function QuoteFormContent() {
       formData.append('category', category);
       formData.append('product', product);
       formData.append('quantity', quantity);
-      formData.append('destination', destination);
-      formData.append('incoterm', incoterm);
       formData.append('name', name);
       formData.append('company', company);
       formData.append('email', email);
+      formData.append('country', country);
       formData.append('phone', phone);
       formData.append('notes', notes);
-      formData.append('website_trap', honeyTrap);
       if (file) {
         formData.append('file', file);
       }
+      formData.append('_hp_field', honeyTrap);
 
       const res = await fetch('/api/quote', {
         method: 'POST',
@@ -64,316 +65,300 @@ function QuoteFormContent() {
       const result = await res.json();
 
       if (!res.ok || !result.success) {
-        setErrors(result.errors || ['Failed to submit quotation request.']);
+        setErrors(result.errors || ['Failed to submit quote request. Please try again.']);
       } else {
-        setSuccessReference(result.reference || 'RFQ-2026-CONFIRMED');
+        setTrackingReference(result.reference || '');
+        setSubmitted(true);
       }
     } catch {
-      setErrors(['Network error submitting quote. Please connect directly via WhatsApp or email.']);
+      setErrors(['Network error submitting quote. Please contact us directly on WhatsApp at +923358020079.']);
     } finally {
       setLoading(false);
     }
   };
 
-  return (
-    <>
-      <form onSubmit={handleSubmit} className="flex flex-col gap-6">
-        {errors.length > 0 && (
-          <div className="p-4 bg-red-50 border border-red-300 rounded text-red-800 text-xs font-mono">
-            <strong>Please resolve the following:</strong>
-            <ul className="list-disc pl-5 mt-1 space-y-0.5">
-              {errors.map((err, i) => (
-                <li key={i}>{err}</li>
-              ))}
-            </ul>
-          </div>
-        )}
+  if (submitted) {
+    const whatsappText = encodeURIComponent(
+      `Hello Elvantis Global, I submitted quote request ${trackingReference ? `[${trackingReference}]` : ''} for ${product} (${quantity} units).`
+    );
 
-        {/* Hidden Honeypot for spam bot mitigation */}
-        <div className="hidden" aria-hidden="true">
-          <label htmlFor="website_trap">Leave this blank</label>
+    return (
+      <div className="flex flex-col items-center text-center p-6 sm:p-8 gap-5 bg-emerald-50 dark:bg-emerald-950/30 rounded border border-emerald-200 dark:border-emerald-800">
+        <div className="w-12 h-12 rounded-full bg-emerald-100 dark:bg-emerald-900 text-emerald-700 dark:text-emerald-300 flex items-center justify-center">
+          <Icons.Check className="w-6 h-6" />
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <h2 className="font-headline font-bold text-xl uppercase tracking-tight text-primary">
+            Quote Request Received
+          </h2>
+          {trackingReference && (
+            <span className="font-mono text-xs bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200 px-2.5 py-1 rounded font-semibold self-center">
+              Ref: {trackingReference}
+            </span>
+          )}
+          <p className="text-sm text-on-surface-variant max-w-md mt-2">
+            Thank you, <strong>{name}</strong> from <strong>{company}</strong>. We have received your request for <strong>{product}</strong> and sent a copy to our sales desk.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <a
+            href={`https://wa.me/923358020079?text=${whatsappText}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded bg-[#25D366] text-white font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#20ba59] transition-colors"
+          >
+            Chat on WhatsApp
+          </a>
+
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={() => {
+              setSubmitted(false);
+              setProduct('');
+              setQuantity('');
+              setNotes('');
+            }}
+          >
+            Submit Another Request
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+      {errors.length > 0 && (
+        <div className="p-3 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900 rounded text-red-700 dark:text-red-300 text-xs flex flex-col gap-1">
+          {errors.map((err, i) => (
+            <p key={i}>{err}</p>
+          ))}
+        </div>
+      )}
+
+      {/* Honeypot field (hidden offscreen for anti-spam bots) */}
+      <div style={{ position: 'absolute', left: '-9999px', opacity: 0 }} aria-hidden="true">
+        <label htmlFor="_hp_field">Leave this empty</label>
+        <input
+          id="_hp_field"
+          name="_hp_field"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={honeyTrap}
+          onChange={(e) => setHoneyTrap(e.target.value)}
+        />
+      </div>
+
+      {/* Equipment Category */}
+      <div className="flex flex-col gap-1">
+        <label htmlFor="quote-category" className="text-xs font-mono uppercase font-bold text-primary">
+          Category <span className="text-red-500">*</span>
+        </label>
+        <select
+          id="quote-category"
+          value={category}
+          onChange={(e) => setCategory(e.target.value)}
+          required
+          className="w-full h-10 px-3 bg-surface-container-low border border-outline-variant rounded font-body text-sm text-primary focus:bg-surface-container-lowest focus:border-primary focus:outline-none transition-colors cursor-pointer"
+        >
+          <option value="football">Football Equipment</option>
+          <option value="badminton">Badminton Equipment</option>
+          <option value="other">Custom Sourcing / Both</option>
+        </select>
+      </div>
+
+      {/* Product / Model */}
+      <div className="flex flex-col gap-1">
+        <label htmlFor="quote-product" className="text-xs font-mono uppercase font-bold text-primary">
+          Product / Model Name <span className="text-red-500">*</span>
+        </label>
+        <input
+          id="quote-product"
+          type="text"
+          required
+          value={product}
+          onChange={(e) => setProduct(e.target.value)}
+          placeholder="e.g. Thermal-Bonded Match Football or Carbon Racket"
+          className="w-full h-10 px-3 bg-surface-container-low border border-outline-variant rounded font-body text-sm text-primary focus:bg-surface-container-lowest focus:border-primary focus:outline-none transition-colors"
+        />
+      </div>
+
+      {/* Quantity & Country in 2 cols */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="flex flex-col gap-1">
+          <label htmlFor="quote-quantity" className="text-xs font-mono uppercase font-bold text-primary">
+            Target Quantity <span className="text-red-500">*</span>
+          </label>
           <input
-            id="website_trap"
+            id="quote-quantity"
             type="text"
-            tabIndex={-1}
-            autoComplete="off"
-            value={honeyTrap}
-            onChange={(e) => setHoneyTrap(e.target.value)}
+            required
+            value={quantity}
+            onChange={(e) => setQuantity(e.target.value)}
+            placeholder="e.g. 100 (MOQ: 2 Units)"
+            className="w-full h-10 px-3 bg-surface-container-low border border-outline-variant rounded font-body text-sm text-primary focus:bg-surface-container-lowest focus:border-primary focus:outline-none transition-colors"
           />
         </div>
 
-        {/* Section 1: Equipment & Volume Specifications */}
-        <div className="flex flex-col gap-4">
-          <div className="flex items-center justify-between pb-2 border-b border-outline-variant">
-            <h3 className="font-headline font-bold text-sm uppercase text-primary tracking-wide">
-              1. Procurement Requirements
-            </h3>
-            <span className="text-[11px] font-mono text-secondary font-semibold">Direct Factory Intake</span>
-          </div>
+        <div className="flex flex-col gap-1">
+          <label htmlFor="quote-country" className="text-xs font-mono uppercase font-bold text-primary">
+            Destination Country / Port <span className="text-red-500">*</span>
+          </label>
+          <input
+            id="quote-country"
+            type="text"
+            required
+            value={country}
+            onChange={(e) => setCountry(e.target.value)}
+            placeholder="e.g. United Kingdom / Southampton"
+            className="w-full h-10 px-3 bg-surface-container-low border border-outline-variant rounded font-body text-sm text-primary focus:bg-surface-container-lowest focus:border-primary focus:outline-none transition-colors"
+          />
+        </div>
+      </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-mono uppercase font-bold text-primary">
-                Category <span className="text-red-500">*</span>
-              </label>
-              <select
-                value={category}
-                onChange={(e) => setCategory(e.target.value)}
-                required
-                className="w-full h-11 px-3 bg-surface-container-low border border-outline-variant rounded font-body text-sm text-primary focus:bg-white focus:border-primary focus:outline-none transition-colors cursor-pointer"
-              >
-                <option value="football">Football / Soccer Equipment</option>
-                <option value="badminton">Badminton Rackets &amp; Equipment</option>
-                <option value="both">Multi-Category Container Sourcing</option>
-                <option value="oem">Custom OEM &amp; Private Label Project</option>
-              </select>
-            </div>
-
-            <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-mono uppercase font-bold text-primary">
-                Target Model / SKU <span className="text-red-500">*</span>
-              </label>
-              <input
-                type="text"
-                required
-                value={product}
-                onChange={(e) => setProduct(e.target.value)}
-                placeholder="e.g. Pro Match Thermal-Bonded Football or Nanoflare Carbon Racket"
-                className="w-full h-11 px-3 bg-surface-container-low border border-outline-variant rounded font-body text-sm text-primary focus:bg-white focus:border-primary focus:outline-none transition-colors"
-              />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-mono uppercase font-bold text-primary">
-                Estimated Volume <span className="text-red-500">*</span>
-              </label>
-              <select
-                value={quantity}
-                onChange={(e) => setQuantity(e.target.value)}
-                required
-                className="w-full h-11 px-3 bg-surface-container-low border border-outline-variant rounded font-body text-sm text-primary focus:bg-white focus:border-primary focus:outline-none transition-colors cursor-pointer"
-              >
-                <option value="moq">Evaluation Batch / Standard MOQ</option>
-                <option value="1000-5000">1,000 – 5,000 units</option>
-                <option value="5000-20000">5,000 – 20,000 units</option>
-                <option value="20ft-fcl">20ft Container (FCL)</option>
-                <option value="40ft-hq">40ft HQ Container (FCL)</option>
-              </select>
-            </div>
-
-            <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-mono uppercase font-bold text-primary">
-                Preferred Incoterm <span className="text-red-500">*</span>
-              </label>
-              <select
-                value={incoterm}
-                onChange={(e) => setIncoterm(e.target.value)}
-                required
-                className="w-full h-11 px-3 bg-surface-container-low border border-outline-variant rounded font-body text-sm text-primary focus:bg-white focus:border-primary focus:outline-none transition-colors cursor-pointer"
-              >
-                <option value="fob">FOB (Karachi Port / Sialkot Dry Port)</option>
-                <option value="cif">CIF (Destination Seaport of Choice)</option>
-                <option value="ddp">DDP (Delivered Duty Paid Door-to-Door)</option>
-                <option value="exw">EXW (Factory Warehouse Pickup)</option>
-              </select>
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-mono uppercase font-bold text-primary">
-              Destination Country &amp; Port <span className="text-red-500">*</span>
-            </label>
-            <input
-              type="text"
-              required
-              value={destination}
-              onChange={(e) => setDestination(e.target.value)}
-              placeholder="e.g. Rotterdam Seaport (Netherlands) or Los Angeles, CA (USA)"
-              className="w-full h-11 px-3 bg-surface-container-low border border-outline-variant rounded font-body text-sm text-primary focus:bg-white focus:border-primary focus:outline-none transition-colors"
-            />
-          </div>
+      {/* Contact Name & Company in 2 cols */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="flex flex-col gap-1">
+          <label htmlFor="quote-name" className="text-xs font-mono uppercase font-bold text-primary">
+            Your Full Name <span className="text-red-500">*</span>
+          </label>
+          <input
+            id="quote-name"
+            type="text"
+            required
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            placeholder="Full Name"
+            className="w-full h-10 px-3 bg-surface-container-low border border-outline-variant rounded font-body text-sm text-primary focus:bg-surface-container-lowest focus:border-primary focus:outline-none transition-colors"
+          />
         </div>
 
-        {/* Section 2: Contact Information */}
-        <div className="flex flex-col gap-4 pt-4 border-t border-outline-variant">
-          <div className="flex items-center justify-between pb-2 border-b border-outline-variant">
-            <h3 className="font-headline font-bold text-sm uppercase text-primary tracking-wide">
-              2. Commercial Account Details
-            </h3>
-            <span className="text-[11px] font-mono text-on-surface-variant">B2B Trade Accounts Only</span>
-          </div>
+        <div className="flex flex-col gap-1">
+          <label htmlFor="quote-company" className="text-xs font-mono uppercase font-bold text-primary">
+            Company / Club Name <span className="text-red-500">*</span>
+          </label>
+          <input
+            id="quote-company"
+            type="text"
+            required
+            value={company}
+            onChange={(e) => setCompany(e.target.value)}
+            placeholder="Company or Club Name"
+            className="w-full h-10 px-3 bg-surface-container-low border border-outline-variant rounded font-body text-sm text-primary focus:bg-surface-container-lowest focus:border-primary focus:outline-none transition-colors"
+          />
+        </div>
+      </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-mono uppercase font-bold text-primary">
-                Company / Club Name <span className="text-red-500">*</span>
-              </label>
-              <input
-                type="text"
-                required
-                value={company}
-                onChange={(e) => setCompany(e.target.value)}
-                placeholder="e.g. Apex Sports Imports Ltd."
-                className="w-full h-11 px-3 bg-surface-container-low border border-outline-variant rounded font-body text-sm text-primary focus:bg-white focus:border-primary focus:outline-none transition-colors"
-              />
-            </div>
-
-            <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-mono uppercase font-bold text-primary">
-                Contact Person Name <span className="text-red-500">*</span>
-              </label>
-              <input
-                type="text"
-                required
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="e.g. John Henderson, Procurement Director"
-                className="w-full h-11 px-3 bg-surface-container-low border border-outline-variant rounded font-body text-sm text-primary focus:bg-white focus:border-primary focus:outline-none transition-colors"
-              />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-mono uppercase font-bold text-primary">
-                Corporate Work Email <span className="text-red-500">*</span>
-              </label>
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="procurement@yourcompany.com"
-                className="w-full h-11 px-3 bg-surface-container-low border border-outline-variant rounded font-body text-sm text-primary focus:bg-white focus:border-primary focus:outline-none transition-colors"
-              />
-            </div>
-
-            <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-mono uppercase font-bold text-primary">
-                WhatsApp / Direct Telephone (Optional)
-              </label>
-              <input
-                type="tel"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                placeholder="+1 (555) 000-0000 or country code"
-                className="w-full h-11 px-3 bg-surface-container-low border border-outline-variant rounded font-body text-sm text-primary focus:bg-white focus:border-primary focus:outline-none transition-colors"
-              />
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-mono uppercase font-bold text-primary">
-              Custom Branding / Packaging Notes (Optional)
-            </label>
-            <textarea
-              rows={3}
-              value={notes}
-              onChange={(e) => setNotes(e.target.value)}
-              placeholder="Specify custom logo requirements, target test standards, bladder/casing thickness, or packaging barcoding..."
-              className="w-full p-3 bg-surface-container-low border border-outline-variant rounded font-body text-sm text-primary focus:bg-white focus:border-primary focus:outline-none transition-colors resize-y"
-            />
-          </div>
-
-          {/* Optional File Attachment */}
-          <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-mono uppercase font-bold text-primary">
-              Tech Pack / Artwork Attachment (Optional, Max 15MB)
-            </label>
-            <div className="p-4 bg-surface-container-low border border-dashed border-outline-variant rounded flex flex-col items-center justify-center gap-2 text-center cursor-pointer hover:bg-slate-50 transition-colors relative">
-              <input
-                type="file"
-                accept=".pdf,.ai,.eps,.zip,.png,.jpg,.jpeg"
-                onChange={(e) => {
-                  if (e.target.files && e.target.files[0]) {
-                    setFile(e.target.files[0]);
-                  }
-                }}
-                className="absolute inset-0 opacity-0 cursor-pointer w-full h-full"
-              />
-              <span className="text-xs font-mono text-primary font-bold">
-                {file ? `Attached: ${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)` : 'Click or drag PDF, AI, EPS, ZIP, or image here'}
-              </span>
-              <span className="text-[11px] font-mono text-on-surface-variant">
-                Confidential tech pack review under standard factory NDA.
-              </span>
-            </div>
-          </div>
+      {/* Email & Phone in 2 cols */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="flex flex-col gap-1">
+          <label htmlFor="quote-email" className="text-xs font-mono uppercase font-bold text-primary">
+            Business Email <span className="text-red-500">*</span>
+          </label>
+          <input
+            id="quote-email"
+            type="email"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="name@company.com"
+            className="w-full h-10 px-3 bg-surface-container-low border border-outline-variant rounded font-body text-sm text-primary focus:bg-surface-container-lowest focus:border-primary focus:outline-none transition-colors"
+          />
         </div>
 
-        {/* Submit Button */}
-        <div className="pt-4 flex flex-col gap-3">
-          <Button
-            type="submit"
-            variant="primary"
-            size="lg"
-            disabled={loading}
-            className="w-full text-center font-bold tracking-wider"
-          >
-            {loading ? 'Routing Procurement Docket...' : 'Submit Commercial Quote Request →'}
-          </Button>
-
-          <div className="flex items-center justify-center gap-2 text-xs font-mono text-on-surface-variant text-center">
-            <span className="text-secondary font-bold">🔒</span>
-            <span>Covered by mutual factory NDA. Itemized FOB/CIF response guaranteed within 24–48 hours.</span>
-          </div>
+        <div className="flex flex-col gap-1">
+          <label htmlFor="quote-phone" className="text-xs font-mono uppercase font-bold text-primary">
+            WhatsApp / Phone <span className="text-on-surface-variant font-normal">(Optional)</span>
+          </label>
+          <input
+            id="quote-phone"
+            type="tel"
+            value={phone}
+            onChange={(e) => setPhone(e.target.value)}
+            placeholder="+1 555 123 4567"
+            className="w-full h-10 px-3 bg-surface-container-low border border-outline-variant rounded font-body text-sm text-primary focus:bg-surface-container-lowest focus:border-primary focus:outline-none transition-colors"
+          />
         </div>
-      </form>
+      </div>
 
-      {/* Success Modal */}
-      {successReference && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-          <div className="bg-surface-container-lowest max-w-lg w-full rounded border border-outline-variant p-6 sm:p-8 shadow-2xl flex flex-col gap-6">
-            <div className="w-12 h-12 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-2xl font-bold">
-              ✓
-            </div>
+      {/* Specifications / Notes */}
+      <div className="flex flex-col gap-1">
+        <label htmlFor="quote-notes" className="text-xs font-mono uppercase font-bold text-primary">
+          Specifications / Customization <span className="text-on-surface-variant font-normal">(Optional)</span>
+        </label>
+        <textarea
+          id="quote-notes"
+          rows={3}
+          value={notes}
+          onChange={(e) => setNotes(e.target.value)}
+          placeholder="Panel specs, custom logo requirements, packaging, or target delivery timeframe."
+          className="w-full p-3 bg-surface-container-low border border-outline-variant rounded font-body text-sm text-primary focus:bg-surface-container-lowest focus:border-primary focus:outline-none transition-colors resize-y"
+        />
+      </div>
 
-            <div className="flex flex-col gap-2">
-              <span className="text-xs font-mono text-secondary uppercase font-bold">
-                COMMERCIAL INQUIRY REGISTERED
-              </span>
-              <h3 className="font-headline font-bold text-2xl uppercase tracking-tight text-primary">
-                RFQ Docket Generated
-              </h3>
-              <p className="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
-                Your procurement dossier has been logged and assigned to our export sales division. An itemized FOB/CIF price matrix docket will be delivered to <strong>{email}</strong> within 24 to 48 hours.
-              </p>
-            </div>
+      {/* Logo / Design Upload (Optional) */}
+      <div className="flex flex-col gap-1">
+        <label htmlFor="quote-file" className="text-xs font-mono uppercase font-bold text-primary">
+          Attach Logo / Tech Pack <span className="text-on-surface-variant font-normal">(Optional, max 10MB)</span>
+        </label>
+        <input
+          id="quote-file"
+          type="file"
+          accept=".png,.jpg,.jpeg,.pdf,.svg,.ai"
+          onChange={(e) => {
+            const selected = e.target.files?.[0];
+            if (selected && selected.size > 10 * 1024 * 1024) {
+              setErrors(['File exceeds 10MB limit. Please attach a smaller file.']);
+              e.target.value = '';
+              setFile(null);
+            } else {
+              setFile(selected || null);
+            }
+          }}
+          className="w-full text-xs font-mono file:mr-3 file:py-1.5 file:px-3 file:rounded file:border file:border-outline-variant file:text-xs file:font-semibold file:bg-surface-container-high file:text-primary hover:file:bg-surface-container cursor-pointer text-on-surface-variant"
+        />
+        <span className="text-[10px] font-mono text-on-surface-variant">
+          Supported: PNG, JPG, PDF, SVG, AI (max 10MB).
+        </span>
+      </div>
 
-            <div className="p-3 bg-surface-container-low rounded border border-outline-variant font-mono text-xs flex flex-col gap-1">
-              <span className="text-slate-400 uppercase text-[10px]">Tracking Reference:</span>
-              <span className="font-bold text-primary text-sm">{successReference}</span>
-              <span className="text-secondary text-[11px]">Direct Factory Export Desk (Sialkot Origin)</span>
-            </div>
+      {/* Privacy Notice & Submit */}
+      <div className="flex flex-col gap-2 pt-2">
+        <Button
+          type="submit"
+          variant="primary"
+          size="lg"
+          disabled={loading}
+          className="w-full text-center font-bold"
+        >
+          {loading ? 'Submitting Quote Request...' : 'Submit Quote Request →'}
+        </Button>
 
-            <Button
-              variant="primary"
-              size="md"
-              onClick={() => {
-                setSuccessReference(null);
-                setProduct('');
-                setDestination('');
-                setCompany('');
-                setEmail('');
-                setNotes('');
-                setFile(null);
-              }}
-              className="w-full text-center"
-            >
-              Return to Catalog
-            </Button>
-          </div>
-        </div>
-      )}
-    </>
+        <p className="text-[11px] font-mono text-center text-on-surface-variant">
+          By submitting, you agree to our{' '}
+          <Link href="/privacy" className="underline hover:text-primary transition-colors">
+            Privacy Policy
+          </Link>
+          . No spam, ever.
+        </p>
+      </div>
+    </form>
   );
 }
 
 export function QuoteForm() {
   return (
-    <Suspense fallback={<div className="p-8 text-center font-mono text-xs text-slate-500">Loading procurement docket...</div>}>
+    <Suspense
+      fallback={
+        <div className="p-6 text-center font-mono text-xs text-on-surface-variant">
+          Loading quote form...
+        </div>
+      }
+    >
       <QuoteFormContent />
     </Suspense>
   );

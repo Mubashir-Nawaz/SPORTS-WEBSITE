@@ -35,3 +35,9 @@ pnpm-debug.log*
 # TypeScript
 *.tsbuildinfo
 next-env.d.ts
+
+# Test artifacts & backups
+test_*.png
+test_*.jpg
+public/images/products_backup/
+/images/

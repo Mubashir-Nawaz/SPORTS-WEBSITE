@@ -2,7 +2,7 @@ import { MetadataRoute } from 'next';
 import { products } from '@/data/products';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://sportswebsite.com'; // Replace with confirmed domain
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://elvantis.company';
   const lastModified = new Date();
 
   // Static marketing & informational routes
