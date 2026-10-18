@@ -19,12 +19,10 @@ function CustomQuoteFormContent() {
   const searchParams = useSearchParams();
 
   const [category, setCategory] = useState('football');
-  const [product, setProduct] = useState('Custom OEM Production');
+  const [product, setProduct] = useState('');
   const [quantity, setQuantity] = useState('');
   const [targetDate, setTargetDate] = useState('');
-  const [selectedServices, setSelectedServices] = useState<string[]>([
-    'Club Crest / Brand Logo Silkscreen',
-  ]);
+  const [selectedServices, setSelectedServices] = useState<string[]>([]);
   const [name, setName] = useState('');
   const [company, setCompany] = useState('');
   const [email, setEmail] = useState('');
@@ -199,9 +197,9 @@ function CustomQuoteFormContent() {
 
       {/* OEM Category & Project Name in 2 cols */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div className="flex flex-col gap-1">
-          <label htmlFor="custom-category" className="text-xs font-mono uppercase font-bold text-primary">
-            Custom Production Line <span className="text-red-500">*</span>
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor="custom-category" className="text-xs font-mono uppercase font-bold text-primary h-5 flex items-center">
+            Custom Production Line <span className="text-red-500 ml-1">*</span>
           </label>
           <select
             id="custom-category"
@@ -216,9 +214,9 @@ function CustomQuoteFormContent() {
           </select>
         </div>
 
-        <div className="flex flex-col gap-1">
-          <label htmlFor="custom-product" className="text-xs font-mono uppercase font-bold text-primary">
-            Project / Model Description <span className="text-red-500">*</span>
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor="custom-product" className="text-xs font-mono uppercase font-bold text-primary h-5 flex items-center">
+            Project Description <span className="text-red-500 ml-1">*</span>
           </label>
           <input
             id="custom-product"
@@ -226,7 +224,7 @@ function CustomQuoteFormContent() {
             required
             value={product}
             onChange={(e) => setProduct(e.target.value)}
-            placeholder="e.g. Club Crest Match Ball Size 5 or 3U Carbon Racket"
+            placeholder="e.g. Custom Match Football or Racket"
             className="w-full h-10 px-3 bg-surface-container-low border border-outline-variant rounded font-body text-sm text-primary focus:bg-surface-container-lowest focus:border-primary focus:outline-none transition-colors"
           />
         </div>
@@ -234,9 +232,9 @@ function CustomQuoteFormContent() {
 
       {/* Quantity & Target Timeline in 2 cols */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div className="flex flex-col gap-1">
-          <label htmlFor="custom-quantity" className="text-xs font-mono uppercase font-bold text-primary">
-            Target Batch Quantity <span className="text-red-500">*</span>
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor="custom-quantity" className="text-xs font-mono uppercase font-bold text-primary h-5 flex items-center">
+            Target Batch Quantity <span className="text-red-500 ml-1">*</span>
           </label>
           <input
             id="custom-quantity"
@@ -244,21 +242,21 @@ function CustomQuoteFormContent() {
             required
             value={quantity}
             onChange={(e) => setQuantity(e.target.value)}
-            placeholder="e.g. 250 Units (MOQ: 50 Units)"
+            placeholder="e.g. 100"
             className="w-full h-10 px-3 bg-surface-container-low border border-outline-variant rounded font-body text-sm text-primary focus:bg-surface-container-lowest focus:border-primary focus:outline-none transition-colors"
           />
         </div>
 
-        <div className="flex flex-col gap-1">
-          <label htmlFor="custom-target-date" className="text-xs font-mono uppercase font-bold text-primary">
-            Target Delivery Timeline <span className="text-on-surface-variant font-normal">(Optional)</span>
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor="custom-target-date" className="text-xs font-mono uppercase font-bold text-primary h-5 flex items-center">
+            Target Delivery Timeline
           </label>
           <input
             id="custom-target-date"
             type="text"
             value={targetDate}
             onChange={(e) => setTargetDate(e.target.value)}
-            placeholder="e.g. Q3 Season Start / Within 60 Days"
+            placeholder="e.g. Within 60 days"
             className="w-full h-10 px-3 bg-surface-container-low border border-outline-variant rounded font-body text-sm text-primary focus:bg-surface-container-lowest focus:border-primary focus:outline-none transition-colors"
           />
         </div>
@@ -314,9 +312,9 @@ function CustomQuoteFormContent() {
       </div>
 
       {/* Destination Country / Port */}
-      <div className="flex flex-col gap-1">
-        <label htmlFor="custom-country" className="text-xs font-mono uppercase font-bold text-primary">
-          Destination Country &amp; Port of Entry <span className="text-red-500">*</span>
+      <div className="flex flex-col gap-1.5">
+        <label htmlFor="custom-country" className="text-xs font-mono uppercase font-bold text-primary h-5 flex items-center">
+          Destination Country <span className="text-red-500 ml-1">*</span>
         </label>
         <input
           id="custom-country"
@@ -324,16 +322,16 @@ function CustomQuoteFormContent() {
           required
           value={country}
           onChange={(e) => setCountry(e.target.value)}
-          placeholder="e.g. United Kingdom / Port of Southampton"
+          placeholder="e.g. United Kingdom"
           className="w-full h-10 px-3 bg-surface-container-low border border-outline-variant rounded font-body text-sm text-primary focus:bg-surface-container-lowest focus:border-primary focus:outline-none transition-colors"
         />
       </div>
 
       {/* Contact Name & Company in 2 cols */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div className="flex flex-col gap-1">
-          <label htmlFor="custom-name" className="text-xs font-mono uppercase font-bold text-primary">
-            Contact Full Name <span className="text-red-500">*</span>
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor="custom-name" className="text-xs font-mono uppercase font-bold text-primary h-5 flex items-center">
+            Contact Name <span className="text-red-500 ml-1">*</span>
           </label>
           <input
             id="custom-name"
@@ -346,16 +344,16 @@ function CustomQuoteFormContent() {
           />
         </div>
 
-        <div className="flex flex-col gap-1">
-          <label htmlFor="custom-company" className="text-xs font-mono uppercase font-bold text-primary">
-            Brand / Organization / Club <span className="text-on-surface-variant font-normal">(Optional)</span>
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor="custom-company" className="text-xs font-mono uppercase font-bold text-primary h-5 flex items-center">
+            Brand / Club
           </label>
           <input
             id="custom-company"
             type="text"
             value={company}
             onChange={(e) => setCompany(e.target.value)}
-            placeholder="Brand or Club Name"
+            placeholder="Brand or club name"
             className="w-full h-10 px-3 bg-surface-container-low border border-outline-variant rounded font-body text-sm text-primary focus:bg-surface-container-lowest focus:border-primary focus:outline-none transition-colors"
           />
         </div>
@@ -363,9 +361,9 @@ function CustomQuoteFormContent() {
 
       {/* Email & WhatsApp in 2 cols */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div className="flex flex-col gap-1">
-          <label htmlFor="custom-email" className="text-xs font-mono uppercase font-bold text-primary">
-            Email <span className="text-red-500">*</span>
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor="custom-email" className="text-xs font-mono uppercase font-bold text-primary h-5 flex items-center">
+            Email <span className="text-red-500 ml-1">*</span>
           </label>
           <input
             id="custom-email"
@@ -376,14 +374,14 @@ function CustomQuoteFormContent() {
             spellCheck="false"
             value={email}
             onChange={(e) => setEmail(e.target.value.trim())}
-            placeholder="name@company.com"
+            placeholder="name@example.com"
             className="w-full h-10 px-3 bg-surface-container-low border border-outline-variant rounded font-body text-sm text-primary focus:bg-surface-container-lowest focus:border-primary focus:outline-none transition-colors"
           />
         </div>
 
-        <div className="flex flex-col gap-1">
-          <label htmlFor="custom-phone" className="text-xs font-mono uppercase font-bold text-primary">
-            WhatsApp / Direct Phone <span className="text-on-surface-variant font-normal">(Numbers Only, Recommended)</span>
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor="custom-phone" className="text-xs font-mono uppercase font-bold text-primary h-5 flex items-center">
+            WhatsApp / Phone
           </label>
           <input
             id="custom-phone"
@@ -391,23 +389,23 @@ function CustomQuoteFormContent() {
             inputMode="tel"
             value={phone}
             onChange={(e) => setPhone(sanitizePhoneInput(e.target.value))}
-            placeholder="+92 335 8020079"
+            placeholder="+1 234 567 8900"
             className="w-full h-10 px-3 bg-surface-container-low border border-outline-variant rounded font-body text-sm text-primary focus:bg-surface-container-lowest focus:border-primary focus:outline-none transition-colors"
           />
         </div>
       </div>
 
       {/* Specifications / Tech Notes */}
-      <div className="flex flex-col gap-1">
-        <label htmlFor="custom-notes" className="text-xs font-mono uppercase font-bold text-primary">
-          Detailed Project Notes / Pantone Codes / Sizing <span className="text-on-surface-variant font-normal">(Optional)</span>
+      <div className="flex flex-col gap-1.5">
+        <label htmlFor="custom-notes" className="text-xs font-mono uppercase font-bold text-primary h-5 flex items-center">
+          Project Notes &amp; Specifications
         </label>
         <textarea
           id="custom-notes"
           rows={3}
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
-          placeholder="Include Pantone color codes, panel textures, racket weight targets (3U/4U), or packaging requirements."
+          placeholder="Any specific colors, logos, materials, or packaging requirements"
           className="w-full p-3 bg-surface-container-low border border-outline-variant rounded font-body text-sm text-primary focus:bg-surface-container-lowest focus:border-primary focus:outline-none transition-colors resize-y"
         />
       </div>

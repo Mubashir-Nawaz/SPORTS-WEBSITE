@@ -173,9 +173,9 @@ function SimpleQuoteFormContent() {
       </div>
 
       {/* Equipment Category */}
-      <div className="flex flex-col gap-1">
-        <label htmlFor="simple-category" className="text-xs font-mono uppercase font-bold text-primary">
-          Equipment Category <span className="text-red-500">*</span>
+      <div className="flex flex-col gap-1.5">
+        <label htmlFor="simple-category" className="text-xs font-mono uppercase font-bold text-primary h-5 flex items-center">
+          Equipment Category <span className="text-red-500 ml-1">*</span>
         </label>
         <select
           id="simple-category"
@@ -191,9 +191,9 @@ function SimpleQuoteFormContent() {
       </div>
 
       {/* Product / Model */}
-      <div className="flex flex-col gap-1">
-        <label htmlFor="simple-product" className="text-xs font-mono uppercase font-bold text-primary">
-          Catalog Product / Model <span className="text-red-500">*</span>
+      <div className="flex flex-col gap-1.5">
+        <label htmlFor="simple-product" className="text-xs font-mono uppercase font-bold text-primary h-5 flex items-center">
+          Catalog Product <span className="text-red-500 ml-1">*</span>
         </label>
         <input
           id="simple-product"
@@ -201,16 +201,16 @@ function SimpleQuoteFormContent() {
           required
           value={product}
           onChange={(e) => setProduct(e.target.value)}
-          placeholder="e.g. Pro Match Thermal-Bonded Football or Tournament Racket"
+          placeholder="e.g. Match Football or Badminton Racket"
           className="w-full h-10 px-3 bg-surface-container-low border border-outline-variant rounded font-body text-sm text-primary focus:bg-surface-container-lowest focus:border-primary focus:outline-none transition-colors"
         />
       </div>
 
       {/* Quantity & Country in 2 cols */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div className="flex flex-col gap-1">
-          <label htmlFor="simple-quantity" className="text-xs font-mono uppercase font-bold text-primary">
-            Target Quantity <span className="text-red-500">*</span>
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor="simple-quantity" className="text-xs font-mono uppercase font-bold text-primary h-5 flex items-center">
+            Target Quantity <span className="text-red-500 ml-1">*</span>
           </label>
           <input
             id="simple-quantity"
@@ -218,14 +218,14 @@ function SimpleQuoteFormContent() {
             required
             value={quantity}
             onChange={(e) => setQuantity(e.target.value)}
-            placeholder="e.g. 100 Units (MOQ: 50 Units)"
+            placeholder="e.g. 100"
             className="w-full h-10 px-3 bg-surface-container-low border border-outline-variant rounded font-body text-sm text-primary focus:bg-surface-container-lowest focus:border-primary focus:outline-none transition-colors"
           />
         </div>
 
-        <div className="flex flex-col gap-1">
-          <label htmlFor="simple-country" className="text-xs font-mono uppercase font-bold text-primary">
-            Destination Country / Port <span className="text-red-500">*</span>
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor="simple-country" className="text-xs font-mono uppercase font-bold text-primary h-5 flex items-center">
+            Destination Country <span className="text-red-500 ml-1">*</span>
           </label>
           <input
             id="simple-country"
@@ -233,7 +233,7 @@ function SimpleQuoteFormContent() {
             required
             value={country}
             onChange={(e) => setCountry(e.target.value)}
-            placeholder="e.g. United Kingdom / Southampton"
+            placeholder="e.g. United Kingdom"
             className="w-full h-10 px-3 bg-surface-container-low border border-outline-variant rounded font-body text-sm text-primary focus:bg-surface-container-lowest focus:border-primary focus:outline-none transition-colors"
           />
         </div>
@@ -241,9 +241,9 @@ function SimpleQuoteFormContent() {
 
       {/* Contact Name & Company in 2 cols */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div className="flex flex-col gap-1">
-          <label htmlFor="simple-name" className="text-xs font-mono uppercase font-bold text-primary">
-            Full Name <span className="text-red-500">*</span>
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor="simple-name" className="text-xs font-mono uppercase font-bold text-primary h-5 flex items-center">
+            Full Name <span className="text-red-500 ml-1">*</span>
           </label>
           <input
             id="simple-name"
@@ -256,16 +256,16 @@ function SimpleQuoteFormContent() {
           />
         </div>
 
-        <div className="flex flex-col gap-1">
-          <label htmlFor="simple-company" className="text-xs font-mono uppercase font-bold text-primary">
-            Company / Club <span className="text-on-surface-variant font-normal">(Optional)</span>
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor="simple-company" className="text-xs font-mono uppercase font-bold text-primary h-5 flex items-center">
+            Company / Club
           </label>
           <input
             id="simple-company"
             type="text"
             value={company}
             onChange={(e) => setCompany(e.target.value)}
-            placeholder="Company or Club Name"
+            placeholder="Company or club name"
             className="w-full h-10 px-3 bg-surface-container-low border border-outline-variant rounded font-body text-sm text-primary focus:bg-surface-container-lowest focus:border-primary focus:outline-none transition-colors"
           />
         </div>
@@ -273,9 +273,9 @@ function SimpleQuoteFormContent() {
 
       {/* Email & Phone in 2 cols */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div className="flex flex-col gap-1">
-          <label htmlFor="simple-email" className="text-xs font-mono uppercase font-bold text-primary">
-            Email <span className="text-red-500">*</span>
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor="simple-email" className="text-xs font-mono uppercase font-bold text-primary h-5 flex items-center">
+            Email <span className="text-red-500 ml-1">*</span>
           </label>
           <input
             id="simple-email"
@@ -286,14 +286,14 @@ function SimpleQuoteFormContent() {
             spellCheck="false"
             value={email}
             onChange={(e) => setEmail(e.target.value.trim())}
-            placeholder="name@company.com"
+            placeholder="name@example.com"
             className="w-full h-10 px-3 bg-surface-container-low border border-outline-variant rounded font-body text-sm text-primary focus:bg-surface-container-lowest focus:border-primary focus:outline-none transition-colors"
           />
         </div>
 
-        <div className="flex flex-col gap-1">
-          <label htmlFor="simple-phone" className="text-xs font-mono uppercase font-bold text-primary">
-            WhatsApp / Phone <span className="text-on-surface-variant font-normal">(Numbers Only, Optional)</span>
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor="simple-phone" className="text-xs font-mono uppercase font-bold text-primary h-5 flex items-center">
+            WhatsApp / Phone
           </label>
           <input
             id="simple-phone"
@@ -301,23 +301,23 @@ function SimpleQuoteFormContent() {
             inputMode="tel"
             value={phone}
             onChange={(e) => setPhone(sanitizePhoneInput(e.target.value))}
-            placeholder="+92 335 8020079"
+            placeholder="+1 234 567 8900"
             className="w-full h-10 px-3 bg-surface-container-low border border-outline-variant rounded font-body text-sm text-primary focus:bg-surface-container-lowest focus:border-primary focus:outline-none transition-colors"
           />
         </div>
       </div>
 
       {/* Message / Specifications */}
-      <div className="flex flex-col gap-1">
-        <label htmlFor="simple-notes" className="text-xs font-mono uppercase font-bold text-primary">
-          Order Instructions / Packaging Terms <span className="text-on-surface-variant font-normal">(Optional)</span>
+      <div className="flex flex-col gap-1.5">
+        <label htmlFor="simple-notes" className="text-xs font-mono uppercase font-bold text-primary h-5 flex items-center">
+          Order Instructions
         </label>
         <textarea
           id="simple-notes"
           rows={2}
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
-          placeholder="Shipping terms preferred (FOB, CIF, DDP) or special packing instructions."
+          placeholder="Any special packing or shipping notes"
           className="w-full p-3 bg-surface-container-low border border-outline-variant rounded font-body text-sm text-primary focus:bg-surface-container-lowest focus:border-primary focus:outline-none transition-colors resize-y"
         />
       </div>
