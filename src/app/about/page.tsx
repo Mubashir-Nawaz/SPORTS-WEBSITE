@@ -2,7 +2,6 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Button } from '@/components/ui/Button';
-import { Badge } from '@/components/ui/Badge';
 
 export const metadata: Metadata = {
   title: 'About Elvantis Global | Sports Equipment Export & Manufacturing',
@@ -17,11 +16,10 @@ export default function AboutPage() {
       <section className="w-full bg-slate-950 text-white py-12 sm:py-16 border-b border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl flex flex-col gap-3">
-            <Badge variant="emerald" className="self-start">COMPANY OVERVIEW</Badge>
             <h1 className="font-headline font-bold text-3xl sm:text-5xl uppercase tracking-tight text-white leading-tight">
               Elvantis Global
             </h1>
-            <p className="text-base sm:text-lg text-emerald-400 font-medium">
+            <p className="text-base sm:text-lg text-[#3D8FE0] font-medium">
               Premium Footballs &amp; Badmintons
             </p>
             <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
@@ -105,7 +103,7 @@ export default function AboutPage() {
               </div>
               <div>
                 <span className="opacity-70 block uppercase">WhatsApp:</span>
-                <a href="https://wa.me/923358020079" target="_blank" rel="noopener noreferrer" className="font-bold text-emerald-600 dark:text-emerald-400 hover:underline">
+                <a href="https://wa.me/923358020079" target="_blank" rel="noopener noreferrer" className="font-bold text-primary hover:text-secondary hover:underline">
                   +92 335 8020079
                 </a>
               </div>

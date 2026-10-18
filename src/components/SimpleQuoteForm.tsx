@@ -80,8 +80,8 @@ function SimpleQuoteFormContent() {
     );
 
     return (
-      <div className="flex flex-col items-center text-center p-6 sm:p-8 gap-5 bg-emerald-50 dark:bg-emerald-950/30 rounded border border-emerald-200 dark:border-emerald-800">
-        <div className="w-12 h-12 rounded-full bg-emerald-100 dark:bg-emerald-900 text-emerald-700 dark:text-emerald-300 flex items-center justify-center">
+      <div className="flex flex-col items-center text-center p-6 sm:p-8 gap-5 bg-blue-50 dark:bg-blue-950/30 rounded border border-blue-200 dark:border-blue-800">
+        <div className="w-12 h-12 rounded-full bg-blue-100 dark:bg-blue-900 text-[#0A559F] dark:text-[#3D8FE0] flex items-center justify-center">
           <Icons.Check className="w-6 h-6" />
         </div>
         <div className="flex flex-col gap-1.5">
@@ -89,7 +89,7 @@ function SimpleQuoteFormContent() {
             Wholesale Quote Request Received
           </h2>
           {trackingReference && (
-            <span className="font-mono text-xs bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200 px-2.5 py-1 rounded font-semibold self-center">
+            <span className="font-mono text-xs bg-blue-100 dark:bg-blue-900/60 text-[#0A559F] dark:text-[#85BDFC] px-2.5 py-1 rounded font-semibold self-center">
               Ref: {trackingReference}
             </span>
           )}

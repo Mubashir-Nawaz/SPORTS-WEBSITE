@@ -239,7 +239,7 @@ export default function Home() {
       {/* 6. Clean Final Quote CTA */}
       <section className="w-full bg-slate-950 text-white py-14 sm:py-18">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center gap-5">
-          <span className="text-xs font-mono text-emerald-400 uppercase tracking-widest font-bold">
+          <span className="text-xs font-mono text-[#3D8FE0] uppercase tracking-widest font-bold">
             WHOLESALE EXPORT
           </span>
           <h2 className="font-headline font-bold text-3xl sm:text-5xl uppercase tracking-tight text-white leading-tight">

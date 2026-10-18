@@ -240,10 +240,10 @@ export const Header: React.FC = () => {
                   href="https://wa.me/923358020079"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between px-3.5 py-2.5 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 rounded border border-emerald-200 dark:border-emerald-800 text-xs font-mono font-bold"
+                  className="flex items-center justify-between px-3.5 py-2.5 bg-blue-50 dark:bg-blue-950/40 text-[#0A559F] dark:text-[#3D8FE0] rounded border border-blue-200 dark:border-blue-900/60 text-xs font-mono font-bold hover:bg-blue-100 dark:hover:bg-blue-900/40 transition-colors"
                 >
                   <span className="flex items-center gap-2">
-                    <Icons.Phone className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                    <Icons.Phone className="w-4 h-4 text-[#0A559F] dark:text-[#3D8FE0]" />
                     <span>WhatsApp: +92 335 8020079</span>
                   </span>
                   <Icons.ChevronRight className="w-3.5 h-3.5 opacity-60" />

@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { getProductsByCategory } from '@/data/products';
 import { ProductCard } from '@/components/ProductCard';
 import { Button } from '@/components/ui/Button';
-import { Badge } from '@/components/ui/Badge';
 
 export const metadata: Metadata = {
   title: 'Football Equipment Wholesale | Elvantis Global',

@@ -2,7 +2,6 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Button } from '@/components/ui/Button';
-import { Badge } from '@/components/ui/Badge';
 import { Icons } from '@/components/ui/Icons';
 
 export const metadata: Metadata = {
@@ -18,7 +17,6 @@ export default function WholesalePage() {
       <section className="w-full bg-slate-950 text-white py-12 sm:py-16 border-b border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl flex flex-col gap-3">
-            <Badge variant="emerald" className="self-start">WHOLESALE EXPORT</Badge>
             <h1 className="font-headline font-bold text-3xl sm:text-5xl uppercase tracking-tight text-white leading-tight">
               Export Terms &amp; Wholesale Supply
             </h1>

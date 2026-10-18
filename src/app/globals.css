@@ -7,11 +7,11 @@
   --color-on-primary: #ffffff;
   --color-primary-container: #1e293b;
   --color-on-primary-container: #f1f5f9;
-  --color-secondary: #006c53;
+  --color-secondary: #0a559f;
   --color-on-secondary: #ffffff;
-  --color-secondary-container: #95f1d0;
-  --color-on-secondary-container: #007057;
-  --color-secondary-fixed: #006c53;
+  --color-secondary-container: #e9f2fa;
+  --color-on-secondary-container: #0a559f;
+  --color-secondary-fixed: #0a559f;
   --color-on-secondary-fixed: #ffffff;
   --color-surface: #f8fafc;
   --color-surface-dim: #e2e8f0;
@@ -35,12 +35,12 @@
   --color-on-primary: #090d16;
   --color-primary-container: #1e293b;
   --color-on-primary-container: #f8fafc;
-  --color-secondary: #10b981;
-  --color-on-secondary: #022c22;
-  --color-secondary-container: #064e3b;
-  --color-on-secondary-container: #6ee7b7;
-  --color-secondary-fixed: #34d399;
-  --color-on-secondary-fixed: #022c22;
+  --color-secondary: #3d8fe0;
+  --color-on-secondary: #09131f;
+  --color-secondary-container: #112842;
+  --color-on-secondary-container: #85bdfc;
+  --color-secondary-fixed: #3d8fe0;
+  --color-on-secondary-fixed: #09131f;
   --color-surface: #0b0f19;
   --color-surface-dim: #060910;
   --color-surface-bright: #141b2d;
@@ -99,6 +99,10 @@
     font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
     transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
   }
 
   /* Distinct visual highlight for development placeholders */

@@ -42,7 +42,7 @@ export default function ContactPage() {
               href="https://wa.me/923358020079"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-bold text-emerald-600 dark:text-emerald-400 hover:underline transition-colors text-xs"
+              className="font-bold text-primary hover:text-secondary transition-colors underline text-xs"
             >
               +92 335 8020079
             </a>

@@ -2,7 +2,6 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Button } from '@/components/ui/Button';
-import { Badge } from '@/components/ui/Badge';
 import { Icons } from '@/components/ui/Icons';
 import { CustomQuoteForm } from '@/components/CustomQuoteForm';
 
@@ -19,7 +18,6 @@ export default function CustomOrdersPage() {
       <section className="w-full bg-slate-950 text-white py-12 sm:py-16 border-b border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl flex flex-col gap-3">
-            <Badge variant="emerald" className="self-start">CUSTOM PRODUCTION</Badge>
             <h1 className="font-headline font-bold text-3xl sm:text-5xl uppercase tracking-tight text-white leading-tight">
               Custom Branding &amp; OEM
             </h1>
@@ -35,9 +33,8 @@ export default function CustomOrdersPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
           {/* Football Customization */}
           <div className="p-6 sm:p-8 bg-surface-container-lowest border border-outline-variant rounded flex flex-col gap-4">
-            <Badge variant="charcoal" className="self-start">FOOTBALL OEM</Badge>
             <h3 className="font-headline font-bold text-xl uppercase text-primary">
-              Football Options
+              Football Customization
             </h3>
             <ul className="flex flex-col gap-3 text-xs sm:text-sm text-on-surface-variant">
               <li className="flex items-center gap-2.5">
@@ -61,9 +58,8 @@ export default function CustomOrdersPage() {
 
           {/* Badminton Customization */}
           <div className="p-6 sm:p-8 bg-surface-container-lowest border border-outline-variant rounded flex flex-col gap-4">
-            <Badge variant="charcoal" className="self-start">BADMINTON OEM</Badge>
             <h3 className="font-headline font-bold text-xl uppercase text-primary">
-              Badminton Options
+              Badminton Customization
             </h3>
             <ul className="flex flex-col gap-3 text-xs sm:text-sm text-on-surface-variant">
               <li className="flex items-center gap-2.5">

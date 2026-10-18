@@ -19,7 +19,7 @@ export const Button: React.FC<ButtonProps> = ({
   ...props
 }) => {
   const baseStyles =
-    'inline-flex items-center justify-center font-headline uppercase tracking-wider font-semibold rounded transition-all focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none cursor-pointer';
+    'inline-flex items-center justify-center font-headline uppercase tracking-wider font-semibold rounded transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none disabled:transform-none cursor-pointer';
 
   const sizeStyles = {
     sm: 'text-xs px-3 py-1.5 gap-1.5',
@@ -29,13 +29,13 @@ export const Button: React.FC<ButtonProps> = ({
 
   const variantStyles = {
     primary:
-      'bg-primary text-on-primary hover:opacity-90 border border-transparent shadow-sm',
+      'bg-primary text-on-primary hover:opacity-95 border border-transparent shadow-sm',
     secondary:
-      'bg-secondary text-on-secondary hover:opacity-90 border border-transparent shadow-sm',
+      'bg-secondary text-on-secondary hover:opacity-95 border border-transparent shadow-sm',
     white:
       'bg-white text-slate-900 hover:bg-slate-100 border border-transparent shadow-md font-bold',
     accent:
-      'bg-emerald-500 text-slate-950 hover:bg-emerald-400 border border-transparent shadow-md font-bold',
+      'bg-[#0A559F] text-white hover:bg-[#084580] border border-transparent shadow-md font-bold',
     outline:
       'bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low',
     ghost:

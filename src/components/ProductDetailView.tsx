@@ -91,7 +91,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
               <span className="font-bold text-primary">{product.id.toUpperCase()}</span>
             </div>
             {product.confidence === 'verified' && (
-              <Badge variant="emerald">VERIFIED SPEC</Badge>
+              <Badge variant="blue">VERIFIED SPEC</Badge>
             )}
           </div>
         </div>

@@ -2,7 +2,7 @@ import React from 'react';
 
 interface BadgeProps {
   children: React.ReactNode;
-  variant?: 'emerald' | 'charcoal' | 'amber' | 'slate';
+  variant?: 'blue' | 'charcoal' | 'amber' | 'slate' | 'emerald';
   className?: string;
 }
 
@@ -12,8 +12,10 @@ export const Badge: React.FC<BadgeProps> = ({
   className = '',
 }) => {
   const variantStyles = {
+    blue:
+      'bg-blue-50 dark:bg-blue-950/40 text-[#0A559F] dark:text-[#3D8FE0] border-blue-200 dark:border-blue-900/60',
     emerald:
-      'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800',
+      'bg-blue-50 dark:bg-blue-950/40 text-[#0A559F] dark:text-[#3D8FE0] border-blue-200 dark:border-blue-900/60',
     charcoal:
       'bg-slate-900 text-slate-100 border-slate-700',
     amber:

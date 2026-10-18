@@ -47,7 +47,7 @@ export default function ProductsPage() {
       <section className="w-full bg-slate-900 text-white py-12 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="max-w-xl flex flex-col gap-2">
-            <span className="text-xs font-mono text-emerald-400 uppercase font-bold tracking-widest">
+            <span className="text-xs font-mono text-[#3D8FE0] uppercase font-bold tracking-widest">
               CUSTOM ORDERS &amp; BRANDING
             </span>
             <h3 className="font-headline font-bold text-2xl sm:text-3xl uppercase tracking-tight text-white">

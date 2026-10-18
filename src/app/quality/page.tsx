@@ -3,7 +3,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Button } from '@/components/ui/Button';
-import { Badge } from '@/components/ui/Badge';
 
 export const metadata: Metadata = {
   title: 'Quality Standards & Product Testing | Elvantis Global',
@@ -18,7 +17,6 @@ export default function QualityPage() {
       <section className="w-full bg-slate-950 text-white py-12 sm:py-16 border-b border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl flex flex-col gap-3">
-            <Badge variant="emerald" className="self-start">TESTED QUALITY</Badge>
             <h1 className="font-headline font-bold text-3xl sm:text-5xl uppercase tracking-tight text-white leading-tight">
               Quality Standards &amp; Product Testing
             </h1>
