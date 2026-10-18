@@ -14,6 +14,9 @@ export const metadata: Metadata = {
   title: 'Elvantis Global | Premium Footballs & Badmintons — Wholesale Export',
   description:
     'Elvantis Global — B2B sports supplier of match footballs and carbon badminton equipment based in Sialkot, Pakistan. Wholesale export for clubs, brands, and distributors.',
+  alternates: {
+    canonical: '/',
+  },
 };
 
 export default function Home() {
@@ -174,7 +177,7 @@ export default function Home() {
                   Packaging Options
                 </h3>
                 <p className="text-xs text-on-surface-variant mt-1 leading-relaxed">
-                  Barcoded deflated polybags, printed shuttlecock tubes, and custom padded racket bags.
+                  Barcoded deflated polybags, printed retail display boxes, and custom padded racket bags.
                 </p>
               </div>
             </div>

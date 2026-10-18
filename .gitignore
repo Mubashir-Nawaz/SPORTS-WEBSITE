@@ -43,3 +43,9 @@ public/images/products_backup/
 /images/
 .taste-skill/
 
+# Local IDE agents, scripts & design source
+.agents/
+scripts/
+stitch_b2b_sports_equipment_design_system/
+Plan.md
+IMPLEMENTATION_PLAN.md

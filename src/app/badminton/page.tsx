@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   title: 'Badminton Equipment Wholesale | Elvantis Global',
   description:
     'High-modulus carbon graphite badminton rackets, tournament racket series, and protective bags from Elvantis Global. Direct export from Sialkot, Pakistan.',
+  alternates: {
+    canonical: '/badminton',
+  },
 };
 
 export default function BadmintonCategoryPage() {

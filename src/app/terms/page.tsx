@@ -5,6 +5,9 @@ import Link from 'next/link';
 export const metadata: Metadata = {
   title: 'Wholesale Terms of Supply | Export Quotations',
   description: 'Commercial wholesale supply terms covering quotations, Incoterms, and inspection procedures.',
+  alternates: {
+    canonical: '/terms',
+  },
 };
 
 export default function TermsPage() {

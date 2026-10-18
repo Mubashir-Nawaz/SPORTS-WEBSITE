@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   title: 'Football Equipment Wholesale | Elvantis Global',
   description:
     'Wholesale supply of thermal-bonded match footballs, star-panel competition balls, winter high-vis footballs, and hybrid training equipment from Elvantis Global.',
+  alternates: {
+    canonical: '/football',
+  },
 };
 
 export default function FootballCategoryPage() {

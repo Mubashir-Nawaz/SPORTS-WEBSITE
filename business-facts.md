@@ -19,12 +19,12 @@ This file contains only verified business facts confirmed by the owner. Under no
 - **Minimum Order Quantity (MOQ):** 50 Units (Confirmed by Owner)
 - **Primary Product Categories:**
   1. **Football:** Match footballs (thermal-bonded seamless, star-panel), training balls, futsal balls.
-  2. **Badminton:** High-modulus carbon graphite rackets, tournament shuttlecocks, training sets, carry covers.
+  2. **Badminton:** High-modulus carbon graphite rackets, training racket pairs, protective carry covers.
 - **Export Terms:** FOB, CIF, DDP
 - **Export Clearance Ports:** Karachi Port, Sialkot Dry Port
 - **Custom Branding Support:** Yes (Silk screen logo transfer, Pantone color matching, custom packaging/polybags)
 
 ## 4. In-Progress / To Confirm With Owner
-- Exact factory address / street registration: `[CONFIRM FACTORY ADDRESS]`
+- Specific industrial registration / street address: `[CONFIRM STREET ADDRESS]`
 - Production lead time per batch size: `[CONFIRM LEAD TIME]`
 - Specific ISO / FIFA / BWF test certificates: `[CONFIRM CERTIFICATIONS]`

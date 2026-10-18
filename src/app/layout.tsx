@@ -25,9 +25,6 @@ export const metadata: Metadata = {
   description:
     'Elvantis Global — B2B supplier of premium match footballs and carbon badminton equipment. Direct wholesale export from Sialkot, Pakistan for distributors, clubs, and sports brands.',
   metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL || 'https://elvantis.company'),
-  alternates: {
-    canonical: '/',
-  },
   icons: {
     icon: [
       { url: '/favicon/favicon.ico', sizes: '48x48' },

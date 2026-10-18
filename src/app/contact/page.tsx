@@ -7,6 +7,9 @@ export const metadata: Metadata = {
   title: 'Request a Quote | Elvantis Global',
   description:
     'Request an itemized wholesale quote for match footballs and badminton equipment from Elvantis Global. Direct export from Sialkot, Pakistan.',
+  alternates: {
+    canonical: '/contact',
+  },
 };
 
 export default function ContactPage() {

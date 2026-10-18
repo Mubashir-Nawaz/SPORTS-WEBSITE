@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   title: 'Custom Orders & OEM Private Label | Elvantis Global',
   description:
     'Private label and OEM manufacturing services for footballs and badminton equipment from Elvantis Global. Custom silkscreen printing, Pantone color matching, and custom packaging.',
+  alternates: {
+    canonical: '/custom-orders',
+  },
 };
 
 export default function CustomOrdersPage() {

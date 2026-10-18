@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   title: 'Full Product Catalog | Elvantis Global',
   description:
     'Explore the complete B2B wholesale range from Elvantis Global: seamless thermal-bonded match balls, training footballs, high-modulus carbon badminton rackets, and tournament gear.',
+  alternates: {
+    canonical: '/products',
+  },
 };
 
 export default function ProductsPage() {

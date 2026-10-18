@@ -8,6 +8,9 @@ export const metadata: Metadata = {
   title: 'Quality Standards & Product Testing | Elvantis Global',
   description:
     'Evidence-based quality control from Elvantis Global: football sphericity checks, seam endurance tests, air retention, and carbon racket calibration.',
+  alternates: {
+    canonical: '/quality',
+  },
 };
 
 export default function QualityPage() {

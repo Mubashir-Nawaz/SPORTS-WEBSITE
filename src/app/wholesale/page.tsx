@@ -8,6 +8,9 @@ export const metadata: Metadata = {
   title: 'Wholesale & Global Export Terms | Elvantis Global',
   description:
     'Commercial export terms from Elvantis Global: supported Incoterms (FOB, CIF, DDP), container loading, MOQ from 50 units, and quality inspection support.',
+  alternates: {
+    canonical: '/wholesale',
+  },
 };
 
 export default function WholesalePage() {

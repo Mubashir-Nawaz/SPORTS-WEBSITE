@@ -7,6 +7,9 @@ export const metadata: Metadata = {
   title: 'About Elvantis Global | Sports Equipment Export & Manufacturing',
   description:
     'Elvantis Global is a B2B sports supplier located in Sialkot, Pakistan. Exporting competition footballs and tournament badminton equipment to wholesale buyers globally.',
+  alternates: {
+    canonical: '/about',
+  },
 };
 
 export default function AboutPage() {

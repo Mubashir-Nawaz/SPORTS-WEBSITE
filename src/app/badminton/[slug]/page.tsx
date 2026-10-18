@@ -30,6 +30,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: product.seoTitle,
     description: product.seoDescription,
+    alternates: {
+      canonical: `/badminton/${product.slug}`,
+    },
     openGraph: {
       title: product.seoTitle,
       description: product.seoDescription,

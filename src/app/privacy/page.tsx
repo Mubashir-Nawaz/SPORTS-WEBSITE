@@ -5,6 +5,9 @@ import Link from 'next/link';
 export const metadata: Metadata = {
   title: 'Privacy Policy | B2B Commercial Data Handling',
   description: 'B2B commercial privacy policy detailing inquiry data protection and NDA handling.',
+  alternates: {
+    canonical: '/privacy',
+  },
 };
 
 export default function PrivacyPage() {
