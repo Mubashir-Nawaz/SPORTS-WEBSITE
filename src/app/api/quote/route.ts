@@ -1,19 +1,46 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import nodemailer from 'nodemailer';
+import { isValidEmail, isValidPhone } from '@/lib/validation';
 
 const QuoteRequestSchema = z.object({
   quoteType: z.string().optional().default('wholesale'),
   category: z.string().min(1, 'Please select a product category'),
   product: z.string().min(1, 'Product or model is required'),
-  quantity: z.string().min(1, 'Quantity is required'),
+  quantity: z
+    .string()
+    .trim()
+    .min(1, 'Order quantity is required')
+    .refine(
+      (val) => {
+        const num = parseInt(val.replace(/\D/g, ''), 10);
+        return !isNaN(num) && num > 0;
+      },
+      { message: 'Please enter a valid numeric quantity (e.g. 50, 100, 500)' }
+    ),
   customServices: z.string().optional().default(''),
   targetDate: z.string().optional().default(''),
-  name: z.string().min(2, 'Your name is required'),
-  company: z.string().optional().default('Direct Buyer'),
-  email: z.string().email('Please enter a valid email address'),
-  country: z.string().min(1, 'Country is required'),
-  phone: z.string().optional().default(''),
+  name: z.string().trim().min(2, 'Contact person name is required (minimum 2 characters)'),
+  company: z.string().trim().optional().default('Direct Buyer'),
+  email: z
+    .string()
+    .trim()
+    .min(1, 'Business email is required')
+    .min(5, 'Email address is too short')
+    .max(100, 'Email address cannot exceed 100 characters')
+    .refine((val) => isValidEmail(val), {
+      message: 'Please enter a valid corporate or business email address (e.g. name@company.com)',
+    }),
+  country: z.string().trim().min(2, 'Destination country is required'),
+  phone: z
+    .string()
+    .trim()
+    .optional()
+    .default('')
+    .refine((val) => isValidPhone(val), {
+      message:
+        'Please enter a valid phone or WhatsApp number containing only digits and country code (minimum 7 digits, e.g. +92 335 8020079)',
+    }),
   notes: z.string().optional().default(''),
   // Anti-spam honeypot
   _hp_field: z.string().max(0, 'Spam detected').optional(),

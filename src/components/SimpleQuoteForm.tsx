@@ -5,6 +5,7 @@ import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { Button } from '@/components/ui/Button';
 import { Icons } from '@/components/ui/Icons';
+import { isValidEmail, isValidPhone, sanitizePhoneInput } from '@/lib/validation';
 
 function SimpleQuoteFormContent() {
   const searchParams = useSearchParams();
@@ -38,6 +39,27 @@ function SimpleQuoteFormContent() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrors([]);
+
+    // Client-side validation pipeline
+    const validationErrors: string[] = [];
+    const cleanEmail = email.trim();
+    const cleanPhone = phone.trim();
+
+    if (!cleanEmail) {
+      validationErrors.push('Corporate or business email address is required.');
+    } else if (!isValidEmail(cleanEmail)) {
+      validationErrors.push('Please enter a valid business email address (e.g. name@company.com).');
+    }
+
+    if (cleanPhone && !isValidPhone(cleanPhone)) {
+      validationErrors.push('Phone/WhatsApp number must contain valid digits and country code (minimum 7 digits, e.g. +92 335 8020079).');
+    }
+
+    if (validationErrors.length > 0) {
+      setErrors(validationErrors);
+      return;
+    }
+
     setLoading(true);
 
     try {
@@ -48,9 +70,9 @@ function SimpleQuoteFormContent() {
       formData.append('quantity', quantity);
       formData.append('name', name);
       formData.append('company', company);
-      formData.append('email', email);
+      formData.append('email', cleanEmail);
       formData.append('country', country);
-      formData.append('phone', phone);
+      formData.append('phone', cleanPhone);
       formData.append('notes', notes);
       formData.append('_hp_field', honeyTrap);
 
@@ -259,23 +281,27 @@ function SimpleQuoteFormContent() {
             id="simple-email"
             type="email"
             required
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck="false"
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="name@example.com"
+            onChange={(e) => setEmail(e.target.value.trim())}
+            placeholder="name@company.com"
             className="w-full h-10 px-3 bg-surface-container-low border border-outline-variant rounded font-body text-sm text-primary focus:bg-surface-container-lowest focus:border-primary focus:outline-none transition-colors"
           />
         </div>
 
         <div className="flex flex-col gap-1">
           <label htmlFor="simple-phone" className="text-xs font-mono uppercase font-bold text-primary">
-            WhatsApp / Phone <span className="text-on-surface-variant font-normal">(Optional)</span>
+            WhatsApp / Phone <span className="text-on-surface-variant font-normal">(Numbers Only, Optional)</span>
           </label>
           <input
             id="simple-phone"
             type="tel"
+            inputMode="tel"
             value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-            placeholder="+1 555 123 4567"
+            onChange={(e) => setPhone(sanitizePhoneInput(e.target.value))}
+            placeholder="+92 335 8020079"
             className="w-full h-10 px-3 bg-surface-container-low border border-outline-variant rounded font-body text-sm text-primary focus:bg-surface-container-lowest focus:border-primary focus:outline-none transition-colors"
           />
         </div>
